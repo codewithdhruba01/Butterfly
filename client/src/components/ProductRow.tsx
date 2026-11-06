@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ShoppingBag, Check, AlertCircle, Info } from 'lucide-react';
-import { Product, ProductSize } from '../types';
+import type { Product, ProductSize } from '../types';
 import { useCart } from '../context/CartContext';
 
 interface ProductRowProps {
@@ -12,7 +12,6 @@ interface ProductRowProps {
 export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDetails }) => {
   const { addToCart } = useCart();
   const [selectedSize, setSelectedSize] = useState<ProductSize>(() => {
-    // Pick the first size with stock, or the first size available
     const inStock = product.sizes.find(s => s.stock_quantity > 0);
     return inStock || product.sizes[0] || {
       id: 0,
@@ -46,10 +45,10 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
   };
 
   return (
-    <div className="relative group border-b border-monochrome-200 dark:border-monochrome-850 hover:bg-white dark:hover:bg-monochrome-900/60 transition-colors py-4 px-3 sm:px-6 rounded-xl my-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      {/* Toast popup if limit or stock issue */}
+    <div className="relative group bg-white dark:bg-monochrome-900/60 hover:bg-monochrome-100/70 dark:hover:bg-monochrome-900 transition-all duration-200 py-4 px-4 sm:px-6 rounded-2xl my-2 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-subtle hover:shadow-premium dark:hover:shadow-premium-dark">
+      {/* Toast popup */}
       {toastMessage && (
-        <div className="absolute top-2 right-4 z-20 bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 text-xs px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5 border border-monochrome-800">
+        <div className="absolute top-2 right-4 z-20 bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 text-xs px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5">
           <AlertCircle className="w-3.5 h-3.5 text-monochrome-400" />
           <span>{toastMessage}</span>
         </div>
@@ -57,21 +56,21 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
 
       {/* Left Column: Numbered Badge / Thumbnail & Product Name / Details */}
       <div className="flex items-center space-x-4 min-w-[240px]">
-        {/* Number badge matching sketch circle ① */}
-        <div className="w-8 h-8 rounded-full border border-monochrome-300 dark:border-monochrome-700 bg-monochrome-100 dark:bg-monochrome-800 flex items-center justify-center font-mono font-bold text-xs text-monochrome-700 dark:text-monochrome-300 flex-shrink-0">
+        {/* Number badge matching sketch circle ① - borderless */}
+        <div className="w-8 h-8 rounded-full bg-monochrome-100 dark:bg-monochrome-800 flex items-center justify-center font-mono font-bold text-xs text-monochrome-700 dark:text-monochrome-300 flex-shrink-0">
           {index + 1}
         </div>
 
-        {/* Thumbnail Image */}
+        {/* Thumbnail Image - borderless */}
         {product.image_url ? (
           <img
             src={product.image_url}
             alt={product.name}
             loading="lazy"
-            className="w-12 h-12 object-cover rounded-lg border border-monochrome-200 dark:border-monochrome-800 flex-shrink-0"
+            className="w-12 h-12 object-cover rounded-xl flex-shrink-0"
           />
         ) : (
-          <div className="w-12 h-12 rounded-lg bg-monochrome-100 dark:bg-monochrome-800 border border-monochrome-200 dark:border-monochrome-700 flex items-center justify-center text-xs font-bold text-monochrome-400">
+          <div className="w-12 h-12 rounded-xl bg-monochrome-100 dark:bg-monochrome-800 flex items-center justify-center text-xs font-bold text-monochrome-400">
             DD
           </div>
         )}
@@ -86,7 +85,7 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
               {product.name}
             </h3>
             {product.abv && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded border border-monochrome-200 dark:border-monochrome-800 bg-monochrome-100 dark:bg-monochrome-850 font-mono text-monochrome-600 dark:text-monochrome-400">
+              <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-monochrome-100 dark:bg-monochrome-800 font-mono text-monochrome-600 dark:text-monochrome-400">
                 {product.abv}% ABV
               </span>
             )}
@@ -107,9 +106,9 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
               key={size.id}
               type="button"
               onClick={() => setSelectedSize(size)}
-              className={`text-xs px-2.5 py-1 rounded-md font-medium transition-all ${
+              className={`text-xs px-3 py-1 rounded-lg font-medium transition-all ${
                 isSelected
-                  ? 'bg-monochrome-900 text-white dark:bg-white dark:text-monochrome-950 shadow-sm'
+                  ? 'bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 shadow-sm'
                   : 'bg-monochrome-100 dark:bg-monochrome-800 text-monochrome-700 dark:text-monochrome-300 hover:bg-monochrome-200 dark:hover:bg-monochrome-700'
               } ${out ? 'opacity-40 line-through' : ''}`}
             >
@@ -119,8 +118,8 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
         })}
       </div>
 
-      {/* Right Column: Price & Action matching Prototype "Price 250 [Cart icon]" */}
-      <div className="flex items-center justify-between md:justify-end space-x-6 pt-2 md:pt-0 border-t md:border-t-0 border-monochrome-100 dark:border-monochrome-800">
+      {/* Right Column: Price & Action matching Prototype - borderless */}
+      <div className="flex items-center justify-between md:justify-end space-x-6 pt-2 md:pt-0">
         <div className="text-left md:text-right">
           <div className="flex items-baseline space-x-1 md:justify-end">
             <span className="text-xs text-monochrome-500 font-sans">₹</span>
@@ -154,12 +153,12 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
             onClick={handleAddToCart}
             disabled={isOutOfStock}
             title={isOutOfStock ? 'Currently out of stock' : 'Add to Reservation Cart'}
-            className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 border ${
+            className={`w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-200 ${
               isOutOfStock
-                ? 'border-monochrome-200 dark:border-monochrome-800 bg-monochrome-100 dark:bg-monochrome-900 text-monochrome-400 cursor-not-allowed'
+                ? 'bg-monochrome-100 dark:bg-monochrome-900 text-monochrome-400 cursor-not-allowed'
                 : addedAnimation
-                ? 'bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 scale-105 border-monochrome-950 dark:border-white shadow-md'
-                : 'bg-white dark:bg-monochrome-900 text-monochrome-950 dark:text-white border-monochrome-300 dark:border-monochrome-700 hover:bg-monochrome-950 hover:text-white dark:hover:bg-white dark:hover:text-monochrome-950 active:scale-95 shadow-sm'
+                ? 'bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 scale-105 shadow-md'
+                : 'bg-monochrome-100 dark:bg-monochrome-800 text-monochrome-950 dark:text-white hover:bg-monochrome-950 hover:text-white dark:hover:bg-white dark:hover:text-monochrome-950 active:scale-95 shadow-subtle'
             }`}
           >
             {addedAnimation ? (
@@ -182,4 +181,3 @@ export const ProductRow: React.FC<ProductRowProps> = ({ product, index, onOpenDe
     </div>
   );
 };
-

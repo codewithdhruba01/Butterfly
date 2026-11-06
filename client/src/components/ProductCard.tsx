@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Check, AlertCircle, Info } from 'lucide-react';
-import { Product, ProductSize } from '../types';
+import { ShoppingBag, Check, AlertCircle } from 'lucide-react';
+import type { Product, ProductSize } from '../types';
 import { useCart } from '../context/CartContext';
 
 interface ProductCardProps {
@@ -44,18 +44,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
   };
 
   return (
-    <div className="relative group bg-white dark:bg-monochrome-900/60 rounded-2xl border border-monochrome-200 dark:border-monochrome-800 hover:border-monochrome-400 dark:hover:border-monochrome-600 transition-all duration-300 p-4 flex flex-col justify-between shadow-subtle hover:shadow-premium dark:hover:shadow-premium-dark">
+    <div className="relative group bg-white dark:bg-monochrome-900/80 rounded-2xl p-4 flex flex-col justify-between shadow-subtle hover:shadow-premium dark:hover:shadow-premium-dark transition-all duration-300">
       {/* Toast message */}
       {toastMessage && (
-        <div className="absolute top-3 left-3 right-3 z-20 bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 text-xs px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5 border border-monochrome-800">
+        <div className="absolute top-3 left-3 right-3 z-20 bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 text-xs px-3 py-1.5 rounded-lg shadow-lg flex items-center space-x-1.5">
           <AlertCircle className="w-3.5 h-3.5 text-monochrome-400 flex-shrink-0" />
           <span className="truncate">{toastMessage}</span>
         </div>
       )}
 
       <div>
-        {/* Product Image & Badges */}
-        <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-monochrome-100 dark:bg-monochrome-800 mb-3 border border-monochrome-100 dark:border-monochrome-800">
+        {/* Product Image & Badges - completely borderless */}
+        <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-monochrome-100 dark:bg-monochrome-800 mb-3">
           {product.image_url ? (
             <img
               src={product.image_url}
@@ -77,7 +77,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           )}
 
           {/* Category Pill */}
-          <span className="absolute bottom-2 left-2 text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/90 text-monochrome-900 dark:bg-monochrome-900/90 dark:text-monochrome-200 backdrop-blur-sm border border-monochrome-200 dark:border-monochrome-700">
+          <span className="absolute bottom-2 left-2 text-[10px] font-medium px-2 py-0.5 rounded-md bg-white/90 text-monochrome-900 dark:bg-monochrome-900/90 dark:text-monochrome-200 backdrop-blur-sm">
             {product.category_name}
           </span>
         </div>
@@ -104,7 +104,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
                 key={size.id}
                 type="button"
                 onClick={() => setSelectedSize(size)}
-                className={`text-[11px] px-2 py-0.5 rounded font-medium whitespace-nowrap transition-all ${
+                className={`text-[11px] px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition-all ${
                   isSelected
                     ? 'bg-monochrome-900 text-white dark:bg-white dark:text-monochrome-950 shadow-sm'
                     : 'bg-monochrome-100 dark:bg-monochrome-800 text-monochrome-700 dark:text-monochrome-300'
@@ -117,8 +117,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
         </div>
       </div>
 
-      {/* Bottom Footer: Price & Add to Cart button */}
-      <div className="pt-3 border-t border-monochrome-100 dark:border-monochrome-800 flex items-center justify-between">
+      {/* Bottom Footer: Price & Add to Cart button - border removed */}
+      <div className="pt-3 flex items-center justify-between">
         <div>
           <div className="flex items-baseline space-x-0.5">
             <span className="text-xs text-monochrome-500 font-sans">₹</span>
@@ -146,10 +146,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
           disabled={isOutOfStock}
           className={`px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-all ${
             isOutOfStock
-              ? 'bg-monochrome-100 dark:bg-monochrome-800 text-monochrome-400 border border-monochrome-200 dark:border-monochrome-800 cursor-not-allowed'
+              ? 'bg-monochrome-100 dark:bg-monochrome-800 text-monochrome-400 cursor-not-allowed'
               : addedAnimation
               ? 'bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950'
-              : 'bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 hover:opacity-90 active:scale-95'
+              : 'bg-monochrome-950 text-white dark:bg-white dark:text-monochrome-950 hover:opacity-90 active:scale-95 shadow-sm'
           }`}
         >
           {addedAnimation ? (
@@ -168,4 +168,3 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetails
     </div>
   );
 };
-

@@ -264,10 +264,10 @@ export const HomePage: React.FC = () => {
         {!loading && !error && products.length > 0 && (
           <>
             {viewMode === 'list' ? (
-              /* Signature List View matching the hand-drawn sketch */
-              <div className="space-y-2 bg-monochrome-50/50 dark:bg-monochrome-950/40 rounded-2xl p-2 sm:p-4 border border-monochrome-200/80 dark:border-monochrome-850">
+              /* Signature List View matching the hand-drawn sketch - completely borderless */
+              <div className="space-y-2.5">
                 {/* List Table Header */}
-                <div className="hidden md:flex items-center justify-between px-6 py-2 text-[11px] font-bold uppercase tracking-wider text-monochrome-400 dark:text-monochrome-500 border-b border-monochrome-200 dark:border-monochrome-800">
+                <div className="hidden md:flex items-center justify-between px-6 py-2 text-[11px] font-bold uppercase tracking-wider text-monochrome-400 dark:text-monochrome-500">
                   <div className="min-w-[240px]"># Brand & Spirit Name</div>
                   <div>Available Sizes</div>
                   <div className="text-right pr-6">MRP Price & Reserve</div>
