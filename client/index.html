@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && systemDark)) {
+            document.documentElement.classList.add('dark');
+            document.querySelector('meta[name="color-scheme"]').content = 'dark';
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.querySelector('meta[name="color-scheme"]').content = 'light';
+          }
+        } catch(e) {}
+      })();
+    </script>
+    <title>Deshi Daru — Premium Liquor Catalogue & Counter Booking</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@700;800;900&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-monochrome-50 text-monochrome-900 dark:bg-monochrome-950 dark:text-monochrome-50 min-h-screen antialiased selection:bg-monochrome-900 selection:text-white dark:selection:bg-white dark:selection:text-monochrome-950 transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

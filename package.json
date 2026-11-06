@@ -1,0 +1,27 @@
+{
+  "name": "deshi_daru",
+  "version": "1.0.0",
+  "description": "Deshi Daru — Modern Liquor Catalogue & Booking Management Web App",
+  "main": "server/dist/index.js",
+  "scripts": {
+    "dev:server": "cd server && npm run dev",
+    "dev:client": "cd client && npm run dev",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "build": "cd client && npm run build && cd ../server && npm run build",
+    "start": "cd server && npm start",
+    "setup": "cd server && npm install && cd ../client && npm install"
+  },
+  "keywords": [
+    "react",
+    "typescript",
+    "liquor",
+    "excise",
+    "booking",
+    "reservation",
+    "vite",
+    "tailwind"
+  ],
+  "author": "Deshi Daru",
+  "license": "ISC"
+}
