@@ -6,7 +6,7 @@ Designed with a **pure monochrome black & white aesthetic** matching the hand-dr
 
 ---
 
-## 📸 Prototype Layout Implementation
+## Prototype Layout Implementation
 
 The application mirrors the hand-drawn wireframe provided:
 
@@ -28,9 +28,7 @@ The application mirrors the hand-drawn wireframe provided:
 +-------------------------------------------------------------------+
 ```
 
----
-
-## ⚡ Tech Stack
+## Tech Stack
 
 ### Frontend (`client/`)
 - **React 18** with **TypeScript**
@@ -47,9 +45,7 @@ The application mirrors the hand-drawn wireframe provided:
 - **bcryptjs** for credential hashing
 - **CORS** & input sanitization
 
----
-
-## 🏛️ System Architecture & Database Structure
+## System Architecture & Database Structure
 
 The database maintains 8 interconnected tables with foreign key cascades and audit tracking:
 
@@ -62,9 +58,7 @@ The database maintains 8 interconnected tables with foreign key cascades and aud
 7. **`reservation_items`**: Line items linked to reservations with bottle sizes, quantities, and prices.
 8. **`store_settings`**: Key-value configuration for store name, state excise license, jurisdiction, operating timings, maximum bottle limits, permitted service pincodes, and dry day announcements.
 
----
-
-## ⚖️ Legal & Excise Compliance Features
+## Legal & Excise Compliance Features
 
 This application operates strictly within state retail excise laws:
 
@@ -77,7 +71,7 @@ This application operates strictly within state retail excise laws:
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - **Node.js v18+** (Tested on v24)
