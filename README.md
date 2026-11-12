@@ -69,8 +69,6 @@ This application operates strictly within state retail excise laws:
 - **Physical ID Verification at Counter**: Final payment and handover occurs strictly in person upon physical verification of original Government Photo ID (Aadhaar, Driving License, Voter ID, Passport).
 - **Dry Day Pause Toggle**: One-click admin toggle to pause reservation intake on national holidays and gazetted dry days.
 
----
-
 ## Getting Started
 
 ### Prerequisites
@@ -113,16 +111,12 @@ npm start
 ```
 The entire application will be accessible at **http://localhost:5000**.
 
----
-
 ## 🔐 Admin Dashboard Credentials
 
 - **URL**: `http://localhost:5000/admin/login`
 - **Email**: `admin@deshidaru.com`
 - **Password**: `admin123`
 - *(A convenient 1-click **Demo Fill** button is also available on the login page)*
-
----
 
 ## 📡 API Reference
 
@@ -158,9 +152,8 @@ The entire application will be accessible at **http://localhost:5000**.
 | `GET` | `/api/settings/admin/all` | Read store settings |
 | `PUT` | `/api/settings/admin` | Update store settings |
 
----
 
-## 🎨 Design System
+## Design System
 
 - **Color Palette**: Pure monochrome `#000000`, `#09090b` (zinc-950), `#18181b` (zinc-900), `#27272a` (zinc-800), `#fafafa`, `#ffffff`.
 - **Typography**: `Inter` for clean tabular data and readability, `Cabinet Grotesk` for bold brand headlines, and `Playfair Display` for the prototype's handwritten style accents.
