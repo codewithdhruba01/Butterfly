@@ -4,8 +4,6 @@ A modern, full-stack liquor catalogue and counter reservation platform built wit
 
 Designed with a **pure monochrome black & white aesthetic** matching the hand-drawn prototype layout, featuring list & grid catalogue browsing, persistent cart, 21+ age verification gate, state excise compliance, and a separate protected admin dashboard.
 
----
-
 ## Prototype Layout Implementation
 
 The application mirrors the hand-drawn wireframe provided:
@@ -118,7 +116,7 @@ The entire application will be accessible at **http://localhost:5000**.
 - **Password**: `admin123`
 - *(A convenient 1-click **Demo Fill** button is also available on the login page)*
 
-## 📡 API Reference
+## API Reference
 
 ### Public Endpoints
 | Method | Endpoint | Description |
