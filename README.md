@@ -109,7 +109,7 @@ npm start
 ```
 The entire application will be accessible at **http://localhost:5000**.
 
-## 🔐 Admin Dashboard Credentials
+## Admin Dashboard Credentials
 
 - **URL**: `http://localhost:5000/admin/login`
 - **Email**: `admin@deshidaru.com`
