@@ -150,11 +150,3 @@ The entire application will be accessible at **http://localhost:5000**.
 | `GET` | `/api/settings/admin/all` | Read store settings |
 | `PUT` | `/api/settings/admin` | Update store settings |
 
-
-## Design System
-
-- **Color Palette**: Pure monochrome `#000000`, `#09090b` (zinc-950), `#18181b` (zinc-900), `#27272a` (zinc-800), `#fafafa`, `#ffffff`.
-- **Typography**: `Inter` for clean tabular data and readability, `Cabinet Grotesk` for bold brand headlines, and `Playfair Display` for the prototype's handwritten style accents.
-- **Glassmorphism**: Subtle translucent blur panels with high-contrast borders.
-- **Theme Switching**: FOUC-prevented Dark / Light mode toggle respecting system preferences and manual overrides.
-
