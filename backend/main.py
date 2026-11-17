@@ -99,7 +99,7 @@ from src.ingest import MAX_UPLOAD_BYTES, load_uploaded_file, load_url_content
 # App setup
 # ---------------------------------------------------------------------------
 
-_DATA_ROOT = Path(os.getenv("RAGKNO_DATA_DIR", str(_PROJECT_ROOT))).expanduser()
+_DATA_ROOT = Path(os.getenv("BUTTERFLY_DATA_DIR", str(_PROJECT_ROOT))).expanduser()
 STORE_DIR = str(
     Path(
         os.getenv(
@@ -109,14 +109,14 @@ STORE_DIR = str(
     ).expanduser()
 )
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:5173").rstrip("/")
-SESSION_COOKIE_NAME = "ragkno_session"
+SESSION_COOKIE_NAME = "butterfly_session"
 SESSION_TTL_SECONDS = 60 * 60 * 24 * 7
 APP_LOGIN_REDIRECT_URI = os.getenv("GOOGLE_APP_REDIRECT_URI", "http://localhost:8000/login/google/callback")
-SESSION_SECRET = os.getenv("RAGKNO_SESSION_SECRET") or os.getenv("GOOGLE_CLIENT_SECRET") or "ragkno-dev-session-secret"
+SESSION_SECRET = os.getenv("BUTTERFLY_SESSION_SECRET") or os.getenv("GOOGLE_CLIENT_SECRET") or "butterfly-dev-session-secret"
 
 if os.getenv("ENV", "").lower() in {"production", "prod"}:
-    if SESSION_SECRET == "ragkno-dev-session-secret" or len(SESSION_SECRET) < 32:
-        raise RuntimeError("RAGKNO_SESSION_SECRET must be set to at least 32 characters in production")
+    if SESSION_SECRET == "butterfly-dev-session-secret" or len(SESSION_SECRET) < 32:
+        raise RuntimeError("BUTTERFLY_SESSION_SECRET must be set to at least 32 characters in production")
     if not FRONTEND_URL.startswith("https://"):
         raise RuntimeError("FRONTEND_URL must use HTTPS in production")
     if not os.getenv("DATABASE_URL"):
@@ -248,7 +248,7 @@ def _session_user_from_request(request: Request) -> dict | None:
     return {
         "id": payload.get("sub"),
         "email": payload.get("email"),
-        "name": payload.get("name") or payload.get("email") or "RagKno user",
+        "name": payload.get("name") or payload.get("email") or "Butterfly user",
         "picture": payload.get("picture"),
         "provider": payload.get("provider"),
         "csrf": payload.get("csrf"),

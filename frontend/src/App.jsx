@@ -75,13 +75,13 @@ import brandLogo from './assets/figma-logo-mark.svg'
 import { useI18n } from './lib/i18n.jsx'
 import { parseMarkdownTable } from './lib/markdownTable.js'
 import useHomepageReveal from './lib/useHomepageReveal.js'
-import heroImage from './assets/ragkno-hero.webp'
+import heroImage from './assets/butterfly-hero.webp'
 import serverRacksImage from './assets/server-racks.png'
 import serverCablesImage from './assets/server-cables.png'
 import ctaTexture from './assets/cta-texture.webp'
 import KnowledgeSourcesMarquee from './components/landing/KnowledgeSourcesMarquee.jsx'
 import BentoCapabilities from './components/landing/BentoCapabilities.jsx'
-import HowRagknoWorks from './components/landing/HowRagknoWorks.jsx'
+import HowButterflyWorks from './components/landing/HowButterflyWorks.jsx'
 import ProductChatDemo from './components/landing/ProductChatDemo.jsx'
 import UseCasesSection from './components/landing/UseCasesSection.jsx'
 import FrequentlyAskedQuestions from './components/landing/FrequentlyAskedQuestions.jsx'
@@ -92,13 +92,6 @@ import ChatErrorBoundary from './components/ChatErrorBoundary.jsx'
 import UserAvatar from './components/UserAvatar.jsx'
 import SiteFooter from './components/SiteFooter.jsx'
 
-function GitHubNavIcon({ size = 20 }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
-      <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-    </svg>
-  )
-}
 
 function AppShell({ children, toasts, onDismissToast }) {
   const location = useLocation()
@@ -109,6 +102,34 @@ function AppShell({ children, toasts, onDismissToast }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [navTone, setNavTone] = useState(isHomeRoute ? 'dark' : 'light')
+  const [isDarkTheme, setIsDarkTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('butterfly_theme')
+      if (saved) return saved === 'dark'
+      return document.documentElement.classList.contains('dark') || window.matchMedia('(prefers-color-scheme: dark)').matches
+    }
+    return false
+  })
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      if (isDarkTheme) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+    }
+  }, [isDarkTheme])
+
+  const toggleTheme = () => {
+    setIsDarkTheme((prev) => {
+      const next = !prev
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('butterfly_theme', next ? 'dark' : 'light')
+      }
+      return next
+    })
+  }
 
   useEffect(() => {
     let ticking = false
@@ -158,73 +179,104 @@ function AppShell({ children, toasts, onDismissToast }) {
   return (
     <div className="app-shell">
       {!isAppRoute && !isLoginRoute && (
-        <header className={`top-nav ${isHomeRoute ? 'home-nav' : 'inner-nav'} ${isScrolled ? 'scrolled' : ''} ${mobileOpen ? 'mobile-open' : ''} nav-on-${navTone}`}>
-          <div className="top-nav-track">
-            <div className="top-nav-shell">
-              <div className="top-nav-inner">
-                <Link to="/" className="brand">
-                  <img src={brandLogo} alt="RAGKNO logo" className="brand-logo" />
-                  <span>RAGKNO</span>
-                </Link>
-                <nav className="top-links" aria-label="Primary navigation">
-                  <Link to="/#capabilities" className="top-link">Features</Link>
-                  <Link to="/#how-it-works" className="top-link">How it works</Link>
-                  <Link to="/docs" className="top-link">Docs</Link>
-                  <Link to="/#faq" className="top-link">FAQ</Link>
-                </nav>
-                <div className="top-actions">
-                  <a
-                    href="https://github.com/GitHpriyanshu23/Ragkno.git"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="navbar-github-link"
-                    aria-label="GitHub Repository"
-                    title="GitHub Repository"
-                  >
-                    <GitHubNavIcon size={18} />
-                    <span>GitHub</span>
-                  </a>
-                  <Link to="/login?mode=signin" className="navbar-button secondary">Login</Link>
-                  <Link to="/login?mode=signup" className="navbar-button primary">Get started</Link>
-                  <button
-                    className="mobile-menu-btn"
-                    type="button"
-                    aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-                    aria-expanded={mobileOpen}
-                    onClick={() => setMobileOpen((prev) => !prev)}
-                  >
-                    {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-                  </button>
-                </div>
-              </div>
-              {mobileOpen && (
-                <nav className="mobile-menu is-open" aria-label="Mobile navigation">
-                  <div className="mobile-menu-links">
-                    <Link to="/#capabilities" className="mobile-menu-link" onClick={() => setMobileOpen(false)}>Features</Link>
-                    <Link to="/#how-it-works" className="mobile-menu-link" onClick={() => setMobileOpen(false)}>How it works</Link>
-                    <Link to="/docs" className="mobile-menu-link" onClick={() => setMobileOpen(false)}>Docs</Link>
-                    <Link to="/#faq" className="mobile-menu-link" onClick={() => setMobileOpen(false)}>FAQ</Link>
-                  </div>
-                  <div className="mobile-menu-actions">
-                    <a
-                      href="https://github.com/GitHpriyanshu23/Ragkno.git"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="navbar-github-link"
-                      aria-label="GitHub Repository"
-                      title="GitHub Repository"
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      <GitHubNavIcon size={18} />
-                      <span>GitHub</span>
-                    </a>
-                    <Link to="/login?mode=signin" className="navbar-button secondary" onClick={() => setMobileOpen(false)}>Login</Link>
-                    <Link to="/login?mode=signup" className="navbar-button primary" onClick={() => setMobileOpen(false)}>Get started</Link>
-                  </div>
-                </nav>
-              )}
+        <header className={`top-nav rare-floating-nav ${isHomeRoute ? 'home-nav' : 'inner-nav'} ${isScrolled ? 'scrolled' : ''} ${mobileOpen ? 'mobile-open' : ''} nav-on-${navTone}`}>
+          <div className="rare-nav-container">
+            {/* Left Island: Brand Capsule */}
+            <Link to="/" className="rare-brand-pill" aria-label="Butterfly home">
+              <span className="rare-brand-flower" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="6.6" r="3.7" fill="#ff5a1f" />
+                  <circle cx="17.1" cy="10.3" r="3.7" fill="#ff5a1f" />
+                  <circle cx="15.2" cy="16.3" r="3.7" fill="#ff5a1f" />
+                  <circle cx="8.8" cy="16.3" r="3.7" fill="#ff5a1f" />
+                  <circle cx="6.9" cy="10.3" r="3.7" fill="#ff5a1f" />
+                  <circle cx="12" cy="12" r="2.3" fill="#121214" />
+                </svg>
+              </span>
+              <span className="rare-brand-text">Butterfly</span>
+            </Link>
+
+            {/* Center Island: Navigation Capsule */}
+            <nav className="rare-menu-pill" aria-label="Primary navigation">
+              <Link to="/" className={`rare-menu-link ${isHomeRoute && !location.hash ? 'active' : ''}`}>
+                Home
+              </Link>
+              <span className="rare-menu-divider" aria-hidden="true">|</span>
+              <Link to="/#capabilities" className={`rare-menu-link ${location.hash === '#capabilities' ? 'active' : ''}`}>
+                Features
+              </Link>
+              <span className="rare-menu-divider" aria-hidden="true">|</span>
+              <Link to="/#how-it-works" className={`rare-menu-link ${location.hash === '#how-it-works' ? 'active' : ''}`}>
+                How it works
+              </Link>
+              <span className="rare-menu-divider" aria-hidden="true">|</span>
+              <Link to="/docs" className={`rare-menu-link ${location.pathname.startsWith('/docs') ? 'active' : ''}`}>
+                Docs
+              </Link>
+              <span className="rare-menu-divider" aria-hidden="true">|</span>
+              <Link to="/#faq" className={`rare-menu-link ${location.hash === '#faq' ? 'active' : ''}`}>
+                FAQ
+              </Link>
+            </nav>
+
+            {/* Right Island: Actions Group */}
+            <div className="rare-actions-group">
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noreferrer"
+                className="rare-github-pill"
+                aria-label="GitHub repository (2089 stars)"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" clipRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                </svg>
+                <span className="rare-github-stars">2089</span>
+              </a>
+
+              <button
+                type="button"
+                className="rare-theme-circle"
+                onClick={toggleTheme}
+                aria-label="Toggle color theme"
+                title="Toggle dark/light theme"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <line x1="12" y1="3" x2="12" y2="21" />
+                  <path d="M12 6l5 5" />
+                  <path d="M12 10l7.5 7.5" />
+                  <path d="M12 14l5.5 5.5" />
+                  <path d="M14 19l3 3" />
+                </svg>
+              </button>
+
+              <button
+                className="rare-mobile-btn"
+                type="button"
+                aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen((prev) => !prev)}
+              >
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
             </div>
           </div>
+
+          {/* Mobile dropdown drawer */}
+          {mobileOpen && (
+            <nav className="rare-mobile-drawer" aria-label="Mobile navigation">
+              <Link to="/" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Home</Link>
+              <Link to="/#capabilities" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Features</Link>
+              <Link to="/#how-it-works" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>How it works</Link>
+              <Link to="/docs" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Docs</Link>
+              <Link to="/#faq" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>FAQ</Link>
+              <div className="rare-mobile-actions">
+                <Link to="/login?mode=signin" className="rare-mobile-cta secondary" onClick={() => setMobileOpen(false)}>Login</Link>
+                <Link to="/login?mode=signup" className="rare-mobile-cta primary" onClick={() => setMobileOpen(false)}>Get started</Link>
+              </div>
+            </nav>
+          )}
         </header>
       )}
       <main className={isAppRoute ? 'chat-main' : isHomeRoute || isLoginRoute ? 'home-main' : 'page-main'}>{children}</main>
@@ -335,8 +387,8 @@ function HomePage() {
       {/* 2. Bento Capabilities (Dark #090909) */}
       <BentoCapabilities />
 
-      {/* 4. How RAGKNO Works (Dark #090909) */}
-      <HowRagknoWorks />
+      {/* 4. How Butterfly Works (Dark #090909) */}
+      <HowButterflyWorks />
 
       {/* 5. Product / Chat Demo (Light #FAFAFA) */}
       <ProductChatDemo />
@@ -430,7 +482,7 @@ function DataPage({ onToast }) {
     } else if (params.get('error')) {
       const err = params.get('error')
       if (err === 'access_denied') {
-        showError('Google Drive access was denied (access_denied). In Google Cloud Console, ensure your email is added under "OAuth Consent Screen" > "Test Users", and click "Advanced" > "Go to RagKno (unsafe)" on Google\'s consent prompt.')
+        showError('Google Drive access was denied (access_denied). In Google Cloud Console, ensure your email is added under "OAuth Consent Screen" > "Test Users", and click "Advanced" > "Go to Butterfly (unsafe)" on Google\'s consent prompt.')
       } else {
         showError(`Google Drive connection failed: ${err}`)
       }
@@ -1120,7 +1172,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
     return output
   }
 
-  const chatCacheKey = `ragkno_chat_cache_v2:${user?.id || user?.email || 'user'}`
+  const chatCacheKey = `butterfly_chat_cache_v2:${user?.id || user?.email || 'user'}`
   const [threads, setThreads] = useState(() => {
     try {
       const cached = JSON.parse(localStorage.getItem(chatCacheKey) || '[]')
@@ -1248,7 +1300,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
   const messages = activeThread?.messages || []
   const rawFirstName = user?.name?.split(' ')?.[0] || user?.email?.split('@')?.[0] || 'there'
   const firstName = rawFirstName ? `${rawFirstName.slice(0, 1).toUpperCase()}${rawFirstName.slice(1)}` : 'there'
-  const displayName = firstName === 'there' ? 'RagKno user' : firstName
+  const displayName = firstName === 'there' ? 'Butterfly user' : firstName
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -1279,8 +1331,8 @@ export function ChatPage({ user, onUserChange, onToast }) {
     async function bootstrapThreads() {
       setThreadStartup({ status: 'ready', error: '' })
       try {
-        localStorage.removeItem('ragkno_chat_threads_v1')
-        localStorage.removeItem('ragkno_active_thread_v1')
+        localStorage.removeItem('butterfly_chat_threads_v1')
+        localStorage.removeItem('butterfly_active_thread_v1')
         const [result, requestedMessages] = await Promise.all([
           getThreads(),
           requestedThreadId
@@ -1704,9 +1756,9 @@ export function ChatPage({ user, onUserChange, onToast }) {
     const requestOptions = {
       threadId: targetThreadId,
       requestId,
-      topK: Math.max(1, Math.min(20, Number(localStorage.getItem('ragkno_top_k') || 5))),
-      useReranker: localStorage.getItem('ragkno_reranker') !== 'false',
-      language: localStorage.getItem('ragkno_lang') || 'auto',
+      topK: Math.max(1, Math.min(20, Number(localStorage.getItem('butterfly_top_k') || 5))),
+      useReranker: localStorage.getItem('butterfly_reranker') !== 'false',
+      language: localStorage.getItem('butterfly_lang') || 'auto',
       sourceIds: [...selectedSourceKeys],
       signal: controller.signal,
     }
@@ -1758,7 +1810,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
     }
 
     try {
-      const shouldStream = localStorage.getItem('ragkno_streaming') !== 'false'
+      const shouldStream = localStorage.getItem('butterfly_streaming') !== 'false'
       const streamDonePayload = shouldStream
         ? await queryRAGStream(text, requestOptions, {
           signal: controller.signal,
@@ -1978,7 +2030,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
             aria-label="Open sidebar"
             title="Open sidebar"
           >
-            <img src={brandLogo} alt="RagKno logo" className="rail-logo-img" />
+            <img src={brandLogo} alt="Butterfly logo" className="rail-logo-img" />
             <HugeiconsIcon icon={LayoutAlignRightIcon} size={18} className="rail-open-icon" />
           </button>
 
@@ -2048,8 +2100,8 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 <button type="button" onClick={() => { setProfileMenuOpen(false); setSettingsModalOpen(false); setFeedbackModalOpen(true); }}><MessageSquareHeart size={15} /> {t('giveFeedback')}</button>
                 <hr />
                 <button type="button" onClick={handleLogout}><LogOut size={15} /> {t('logOut')}</button>
-                <div className="profile-product-version" aria-label="RagKno version 1.0">
-                  <span>RagKno</span>
+                <div className="profile-product-version" aria-label="Butterfly version 1.0">
+                  <span>Butterfly</span>
                   <strong>v1.0</strong>
                 </div>
               </div>
@@ -2072,8 +2124,8 @@ export function ChatPage({ user, onUserChange, onToast }) {
         <aside id="chat-navigation-sidebar" className={`chat-sidebar ${compactSidebarOpen ? 'compact-open' : ''}`}>
           <div className="chat-sidebar-header">
             <Link to="/chat" className="chat-sidebar-brand" onClick={() => setCompactSidebarOpen(false)}>
-              <img src={brandLogo} alt="RAGKNO logo" />
-              <span>RagKno</span>
+              <img src={brandLogo} alt="Butterfly logo" />
+              <span>Butterfly</span>
             </Link>
             <div className="chat-sidebar-header-actions">
               <button
@@ -2151,8 +2203,8 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 <button type="button" onClick={() => { setProfileMenuOpen(false); setSettingsModalOpen(false); setFeedbackModalOpen(true); }}><MessageSquareHeart size={15} /> {t('giveFeedback')}</button>
                 <hr />
                 <button type="button" onClick={handleLogout}><LogOut size={15} /> {t('logOut')}</button>
-                <div className="profile-product-version" aria-label="RagKno version 1.0">
-                  <span>RagKno</span>
+                <div className="profile-product-version" aria-label="Butterfly version 1.0">
+                  <span>Butterfly</span>
                   <strong>v1.0</strong>
                 </div>
               </div>
@@ -2248,7 +2300,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
         {appView === 'apps' && (
           <div className="connect-apps-view">
             <span className="view-kicker">Connect Apps</span>
-            <h1>Bring more context into RagKno.</h1>
+            <h1>Bring more context into Butterfly.</h1>
             <p>Google Drive is available now. Slack, Notion, GitHub, and Gmail connectors can be added here as the product grows.</p>
             <button className="btn-primary-solid" type="button" onClick={() => navigate('/chat/data')}>
               Open Data Center
@@ -2370,7 +2422,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
                       />
                     )}
 
-                    <span>{message.role === 'user' ? message.ts : `Ragkno • ${message.ts}`}</span>
+                    <span>{message.role === 'user' ? message.ts : `Butterfly • ${message.ts}`}</span>
                   </div>
                 ))}
 
@@ -2532,7 +2584,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 </div>
               </form>
 
-              <p className="chat-disclaimer">{t('disclaimer') || 'Ragkno can make mistakes. verify important info.'}</p>
+              <p className="chat-disclaimer">{t('disclaimer') || 'Butterfly can make mistakes. verify important info.'}</p>
             </div>
           </>
         )}
@@ -2712,7 +2764,7 @@ function ProtectedRoute({ user, checkingAuth, children }) {
   if (checkingAuth) {
     return (
       <div className="auth-loading">
-        <span>Loading RagKno...</span>
+        <span>Loading Butterfly...</span>
       </div>
     )
   }

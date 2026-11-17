@@ -1,6 +1,6 @@
-# Contributing to RagKno
+# Contributing to Butterfly
 
-Thank you for improving RagKno. Contributions are welcome as focused issues, documentation fixes, bug fixes, tests, and product changes.
+Thank you for improving Butterfly. Contributions are welcome as focused issues, documentation fixes, bug fixes, tests, and product changes.
 
 ## Development setup
 

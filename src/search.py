@@ -25,7 +25,7 @@ except Exception:
 load_dotenv()
 
 EMPTY_ANSWER_MESSAGE = "I couldn’t finish this answer. Please try asking again or rephrasing your question."
-DOCUMENT_SCOPE_MARKER = "RAGKNO_DOCUMENT_SCOPE"
+DOCUMENT_SCOPE_MARKER = "BUTTERFLY_DOCUMENT_SCOPE"
 
 class RAGSearch:
     def __init__(self, persist_dir: str = "chroma_store", embedding_model: str = "all-MiniLM-L6-v2", llm_model: str = "deepseek-v4-flash"):

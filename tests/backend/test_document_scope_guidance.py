@@ -40,7 +40,7 @@ def test_insufficient_context_prompt_keeps_user_grounded_in_documents():
         RAGSearch.__new__(RAGSearch), 'What is the weather?',
         [{'index': 1, 'source': 'Research.pdf', 'text': 'This paper explains a research method.'}], [], None,
     )
-    assert 'RAGKNO_DOCUMENT_SCOPE' in prompt
+    assert 'BUTTERFLY_DOCUMENT_SCOPE' in prompt
     assert 'Do not invent document topics' in prompt
     assert 'answer from general knowledge' in prompt
 
@@ -104,7 +104,7 @@ def test_unsupported_retrieved_context_uses_scope_redirect_without_leaking_marke
     rag._build_source_payload = lambda rows: [{'index': 1, 'source': 'Notes', 'text': 'Plants'}]
     rag._extract_direct_snippets = lambda *args: []
     rag._invoke_with_fallback = lambda *args: SimpleNamespace(content=DOCUMENT_SCOPE_MARKER)
-    rag._stream_with_fallback = lambda *args: iter(['RAGKNO_', 'DOCUMENT_', 'SCOPE'])
+    rag._stream_with_fallback = lambda *args: iter(['BUTTERFLY_', 'DOCUMENT_', 'SCOPE'])
     if stream:
         sources, tokens = rag.stream_answer_with_sources('weather', user_id='alice')
         answer = ''.join(tokens)

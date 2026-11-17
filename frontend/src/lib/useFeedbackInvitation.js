@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 // Account-scoped browser storage keeps navigation/reloads from resetting the wait.
 export default function useFeedbackInvitation(userId, { open, blocked, onOpen }) {
-  const key = userId ? `ragkno_feedback_invitation_v1:${userId}` : null
+  const key = userId ? `butterfly_feedback_invitation_v1:${userId}` : null
   const [revision, setRevision] = useState(0)
   const memory = useRef({})
   const callback = useRef(onOpen)

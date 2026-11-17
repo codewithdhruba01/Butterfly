@@ -15,7 +15,7 @@ from src.embedding import EmbeddingPipeline
 class ChromaVectorStore:
     """Tenant-scoped Chroma storage with deterministic source and chunk IDs."""
 
-    def __init__(self, persist_dir: str = "chroma_store", collection_name: str = "ragkno_store", embedding_model: str = "all-MiniLM-L6-v2", chunk_size: int = 1000, chunk_overlap: int = 200, load_model: bool = True):
+    def __init__(self, persist_dir: str = "chroma_store", collection_name: str = "butterfly_store", embedding_model: str = "all-MiniLM-L6-v2", chunk_size: int = 1000, chunk_overlap: int = 200, load_model: bool = True):
         self.persist_dir = persist_dir
         os.makedirs(self.persist_dir, exist_ok=True)
         self.collection_name = collection_name

@@ -38,26 +38,27 @@ describe('account page modes', () => {
   it('keeps the shell mounted while switching modes and follows browser history', async () => {
     renderAuth()
 
-    expect(screen.getByRole('heading', { name: 'Create your account' })).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'RagKno' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Sign Up Account' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Butterfly' })).toBeTruthy()
     expect(screen.getByTestId('location').textContent).toBe('/login?mode=signup')
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Sign in' })[0])
+    fireEvent.click(screen.getAllByRole('button', { name: 'Log in' })[0])
 
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Welcome back' })).toBeTruthy())
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Sign In Account' })).toBeTruthy())
     expect(screen.getByTestId('location').textContent).toBe('/login?mode=signin')
-    expect(screen.queryByRole('textbox', { name: 'Name' })).toBeNull()
+    expect(screen.queryByRole('textbox', { name: 'First Name' })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'History back' }))
 
-    await waitFor(() => expect(screen.getByRole('heading', { name: 'Create your account' })).toBeTruthy())
+    await waitFor(() => expect(screen.getByRole('heading', { name: 'Sign Up Account' })).toBeTruthy())
     expect(screen.getByTestId('location').textContent).toBe('/login?mode=signup')
   })
 
   it('keeps accessible labels and legal destinations in signup mode', () => {
     renderAuth()
 
-    expect(screen.getByRole('textbox', { name: 'Name' })).toBeTruthy()
+    expect(screen.getByRole('textbox', { name: 'First Name' })).toBeTruthy()
+    expect(screen.getByRole('textbox', { name: 'Last Name' })).toBeTruthy()
     expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
     expect(screen.getByLabelText('Password')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Terms of Service' }).getAttribute('href')).toBe('/terms')

@@ -88,7 +88,7 @@ def load_url_content(url: str, timeout: int = 15) -> List[Document]:
     response = None
     session = requests.Session()
     for _ in range(MAX_REDIRECTS + 1):
-        response = session.get(clean_url, timeout=timeout, headers={"User-Agent": "RAGKNOBot/1.0"}, allow_redirects=False, stream=True)
+        response = session.get(clean_url, timeout=timeout, headers={"User-Agent": "ButterflyBot/1.0"}, allow_redirects=False, stream=True)
         if response.is_redirect or response.is_permanent_redirect:
             target = response.headers.get("location")
             response.close()
