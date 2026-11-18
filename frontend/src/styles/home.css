@@ -1321,143 +1321,7 @@ section {
   min-width: 0;
 }
 
-/* ── 6. Use Cases Section (Dark #090909) ─────────────────────────── */
-
-.use-cases-section {
-  width: 100%;
-  margin: 0;
-  background: #090909;
-  padding: 112px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  position: relative;
-}
-
-.use-cases-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.use-cases-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-
-.use-case-card {
-  background: #131313;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 36px 32px;
-  display: flex;
-  flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  cursor: pointer;
-}
-
-.use-case-card:hover,
-.use-case-card.active {
-  background: #171717;
-  border-color: rgba(255, 255, 255, 0.22);
-  transform: translateY(-2px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-}
-
-.use-case-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.use-case-icon-box {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-}
-
-.use-case-cat {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: #aaaaaa;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  text-transform: uppercase;
-}
-
-.use-case-title {
-  margin: 0 0 8px;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: -0.02em;
-}
-
-.use-case-headline {
-  margin: 0 0 14px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.45;
-}
-
-.use-case-desc {
-  margin: 0 0 20px;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.55);
-  line-height: 1.6;
-}
-
-.use-case-highlights {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.highlight-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.highlight-icon {
-  color: #4ade80;
-  flex-shrink: 0;
-}
-
-.use-case-footer {
-  margin-top: auto;
-}
-
-.use-case-tags {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.uc-tag {
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #bbbbbb;
-}
+/* ── 7. Frequently Asked Questions ────────────────────────────────── */
 
 .faq-section {
   width: 100%;
@@ -1687,7 +1551,6 @@ section {
   .orbit-section,
   .how-it-works-section,
   .chat-demo-section,
-  .use-cases-section,
   .faq-section {
     padding: 68px 16px;
   }
@@ -1971,59 +1834,6 @@ section {
 
 @media (max-width: 720px) {
   .chat-demo-section { padding: 78px 16px !important; }
-}
-
-/* Editorial workflow section */
-.use-cases-section {
-  padding: clamp(100px, 12vw, 170px) 24px !important;
-  background:
-    radial-gradient(circle at 82% 14%, rgba(255,255,255,.07), transparent 26%),
-    #0d0d0c !important;
-  color: #fafaf9;
-}
-.use-cases-inner { width: min(1160px, 100%) !important; max-width: 1160px !important; margin: 0 auto; }
-.editorial-workflow-head { width: min(800px, 100%); margin: 0 0 64px !important; text-align: left !important; }
-.editorial-workflow-head h2 { margin: 18px 0; font-size: clamp(2.8rem, 6vw, 5.5rem) !important; line-height: .94 !important; letter-spacing: -.065em !important; }
-.editorial-workflow-head p { max-width: 600px; margin: 0 !important; color: #a8a29e !important; font-size: 1rem !important; line-height: 1.7; }
-.workflow-desktop { display: grid; grid-template-columns: minmax(250px, .72fr) minmax(0, 1.4fr); gap: 18px; }
-.workflow-tabs { display: grid; align-content: start; gap: 8px; }
-.workflow-tabs button { display: grid; grid-template-columns: 28px 24px minmax(0,1fr); align-items: center; gap: 12px; min-height: 72px; padding: 0 18px; border: 1px solid rgba(255,255,255,.08); border-radius: 15px; background: rgba(255,255,255,.025); color: #a8a29e; text-align: left; cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
-.workflow-tabs button > span { font-size: .67rem; font-weight: 800; letter-spacing: .08em; }
-.workflow-tabs button strong { font-size: .93rem; font-weight: 620; }
-.workflow-tabs button:hover { transform: translateX(3px); border-color: rgba(255,255,255,.18); color: #f5f5f4; }
-.workflow-tabs button.active { border-color: rgba(255,255,255,.25); background: #f5f5f4; color: #171717; box-shadow: 0 18px 44px rgba(0,0,0,.3); }
-.workflow-panel { min-height: 430px; overflow: hidden; border: 1px solid rgba(255,255,255,.11); border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); box-shadow: 0 28px 70px rgba(0,0,0,.25); }
-.workflow-panel > div { height: 100%; }
-.workflow-detail-inner { height: 100%; padding: clamp(30px, 5vw, 62px); }
-.workflow-detail-icon { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.14); border-radius: 13px; background: rgba(255,255,255,.07); color: #f5f5f4; }
-.workflow-prompt { max-width: 680px; margin: 34px 0 18px; color: #d6d3d1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: clamp(.92rem, 1.5vw, 1.08rem); line-height: 1.65; }
-.workflow-detail-inner h3 { margin: 0 0 12px; color: #fff; font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -.045em; }
-.workflow-description { max-width: 670px; margin: 0; color: #a8a29e; line-height: 1.7; }
-.workflow-proof-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 34px 0 30px; }
-.workflow-proof-list span { display: flex; align-items: flex-start; gap: 8px; padding: 12px; border-top: 1px solid rgba(255,255,255,.1); color: #d6d3d1; font-size: .75rem; line-height: 1.45; }
-.workflow-proof-list svg { flex: 0 0 auto; color: #4ade80; margin-top: 2px; }
-.workflow-formats { display: flex; flex-wrap: wrap; gap: 7px; }
-.workflow-formats span { padding: 6px 9px; border: 1px solid rgba(255,255,255,.1); border-radius: 7px; background: rgba(255,255,255,.05); color: #a8a29e; font-size: .68rem; font-weight: 700; }
-.workflow-mobile { display: none !important; }
-
-@media (max-width: 800px) {
-  .editorial-workflow-head { margin-bottom: 42px !important; }
-  .workflow-desktop { display: none; }
-  .workflow-mobile { display: block !important; }
-  .workflow-mobile .faq-accordion-item { border-color: rgba(255,255,255,.12) !important; background: rgba(255,255,255,.035) !important; }
-  .workflow-mobile .faq-trigger-btn { color: #f5f5f4 !important; }
-  .workflow-mobile .faq-question-text { display: flex; align-items: center; gap: 12px; color: #f5f5f4 !important; }
-  .workflow-mobile .faq-trigger-btn:hover .faq-question-text { color: #fff !important; }
-  .workflow-mobile .faq-question-text > span { color: #78716c; font-size: .68rem; }
-  .workflow-mobile .faq-icon-box { border-color: rgba(255,255,255,.15) !important; color: #fff !important; }
-  .workflow-mobile .faq-answer-inner { color: #d6d3d1 !important; }
-  .workflow-mobile .workflow-detail-inner { padding: 8px 0 28px; }
-  .workflow-mobile .workflow-detail-icon { display: none; }
-  .workflow-proof-list { grid-template-columns: 1fr; margin-top: 24px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .workflow-tabs button { transition: none !important; }
 }
 
 /* ── Site Footer ───────────────────────────────────────────── */

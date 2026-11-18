@@ -82,7 +82,6 @@ import KnowledgeSourcesMarquee from './components/landing/KnowledgeSourcesMarque
 import BentoCapabilities from './components/landing/BentoCapabilities.jsx'
 import HowButterflyWorks from './components/landing/HowButterflyWorks.jsx'
 import ProductChatDemo from './components/landing/ProductChatDemo.jsx'
-import UseCasesSection from './components/landing/UseCasesSection.jsx'
 import FrequentlyAskedQuestions from './components/landing/FrequentlyAskedQuestions.jsx'
 import AuthPage from './components/AuthPage.jsx'
 import LegalPage from './components/LegalPage.jsx'
@@ -418,9 +417,6 @@ function HomePage() {
 
       {/* 5. Product / Chat Demo (Light #FAFAFA) */}
       <ProductChatDemo />
-
-      {/* 6. Use Cases / Knowledge Types (Dark #090909) */}
-      <UseCasesSection />
 
       {/* 7. Frequently Asked Questions */}
       <FrequentlyAskedQuestions />
