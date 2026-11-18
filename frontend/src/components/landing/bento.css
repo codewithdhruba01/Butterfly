@@ -3,9 +3,9 @@
 .bento-section {
   width: 100%;
   margin: 0;
-  background: #0B0B0B;
+  background: #000000;
   padding: 64px 24px 68px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   overflow: hidden;
 }

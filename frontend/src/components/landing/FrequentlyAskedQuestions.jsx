@@ -45,9 +45,9 @@ export const defaultFAQs = [
 ];
 
 export default function FrequentlyAskedQuestions({
-  badge = "FAQ",
-  title = "Common questions, clear answers.",
-  description = "Everything you need to know about retrieval precision, data privacy, and architecture.",
+  badge = "A little more detail",
+  title = "Good questions.\nClear answers.",
+  description = "",
   data = defaultFAQs,
   className = "",
   supportEmail = "",
@@ -56,54 +56,56 @@ export default function FrequentlyAskedQuestions({
     <section
       id="faq"
       className={`faq-root-section ${className}`.trim()}
-      data-nav-theme="light"
+      data-nav-theme="dark"
       aria-label="Frequently Asked Questions"
     >
       <div className="faq-container">
-        <div className="faq-grid">
-          
-          {/* Left Column: Badge, Headline & Subtitle */}
-          <div className="faq-left-col">
-            {badge && <div className="faq-badge">{badge}</div>}
+        {/* Header: Kicker + Headline */}
+        <div className="faq-header">
+          {badge && <span className="faq-kicker">{badge}</span>}
 
-            <h2 className="faq-headline">
-              {title === "Common questions, clear answers." ? (
-                <>
-                  Common questions,<br />clear answers.
-                </>
-              ) : (
-                title
-              )}
-            </h2>
+          <h2 className="faq-headline">
+            {typeof title === "string" && title.includes("\n") ? (
+              title.split("\n").map((line, idx) => (
+                <React.Fragment key={idx}>
+                  {line}
+                  {idx === 0 && <br />}
+                </React.Fragment>
+              ))
+            ) : title === "Common questions, clear answers." ? (
+              <>
+                Good questions.<br />Clear answers.
+              </>
+            ) : (
+              title
+            )}
+          </h2>
 
+          {description && (
             <p className="faq-desc">
               {description}
               {supportEmail && (
                 <>
                   <br />
-                  <a
-                    href={`mailto:${supportEmail}`}
-                    className="faq-email-link"
-                  >
+                  <a href={`mailto:${supportEmail}`} className="faq-email-link">
                     {supportEmail}
                   </a>
                 </>
               )}
             </p>
-          </div>
+          )}
+        </div>
 
-          {/* Right Column: Accordion list */}
-          <div className="faq-right-col">
-            <Accordion type="single" collapsible defaultValue="item-0">
-              {data.map((item, index) => (
-                <AccordionItem key={`faq-${index}`} value={`item-${index}`}>
-                  <AccordionTrigger>{item.question}</AccordionTrigger>
-                  <AccordionContent>{item.answer}</AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </div>
-
+        {/* Accordion list */}
+        <div className="faq-accordion-wrap">
+          <Accordion type="single" collapsible defaultValue="item-0">
+            {data.map((item, index) => (
+              <AccordionItem key={`faq-${index}`} value={`item-${index}`}>
+                <AccordionTrigger>{item.question}</AccordionTrigger>
+                <AccordionContent>{item.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </div>
     </section>

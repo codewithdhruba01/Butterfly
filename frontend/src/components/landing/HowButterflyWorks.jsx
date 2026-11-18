@@ -88,7 +88,7 @@ export default function HowButterflyWorks() {
   }, [paused])
 
   return (
-    <section id="how-it-works" className="how-it-works-section" data-nav-theme="light" aria-label="How Butterfly Works">
+    <section id="how-it-works" className="how-it-works-section" data-nav-theme="dark" aria-label="How Butterfly Works">
       <div className="how-it-works-inner">
         <header className="hw-head">
           <h2>How it works.</h2>

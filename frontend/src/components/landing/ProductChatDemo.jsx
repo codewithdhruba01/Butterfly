@@ -67,25 +67,25 @@ export default function ProductChatDemo() {
   }
 
   return (
-    <section id="chat-demo" className="chat-demo-section" data-nav-theme="light" aria-labelledby="chat-demo-title">
+    <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-labelledby="chat-demo-title">
       <div className="chat-demo-wave" aria-hidden="true">
         <div className="chat-demo-wave-glow" />
         <svg viewBox="0 0 1440 980" preserveAspectRatio="none">
           <defs>
             <linearGradient id="chat-wave-top" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#0ea5e9" />
-              <stop offset="0.58" stopColor="#7dd3fc" />
-              <stop offset="1" stopColor="#e0f2fe" />
+              <stop offset="0" stopColor="#1a1a24" />
+              <stop offset="0.58" stopColor="#121217" />
+              <stop offset="1" stopColor="#0a0a0d" />
             </linearGradient>
             <linearGradient id="chat-wave-center" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#e0f2fe" />
-              <stop offset="0.48" stopColor="#ffffff" />
-              <stop offset="1" stopColor="#dbeafe" />
+              <stop offset="0" stopColor="#14141a" />
+              <stop offset="0.48" stopColor="#1e1e28" />
+              <stop offset="1" stopColor="#0d0d12" />
             </linearGradient>
             <linearGradient id="chat-wave-bottom" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#bae6fd" />
-              <stop offset="0.55" stopColor="#38bdf8" />
-              <stop offset="1" stopColor="#0284c7" />
+              <stop offset="0" stopColor="#111116" />
+              <stop offset="0.55" stopColor="#161620" />
+              <stop offset="1" stopColor="#08080a" />
             </linearGradient>
           </defs>
           <path className="chat-wave-layer chat-wave-layer-top" fill="url(#chat-wave-top)" d="M-120 190C170 22 384-56 664 56c305 122 404 296 896 246V-80H-120Z" />

@@ -196,7 +196,7 @@ function AppShell({ children, toasts, onDismissToast }) {
         .filter((element) => !element.closest('.top-nav'))
         .map((element) => element.closest?.('[data-nav-theme]'))
         .find(Boolean)
-      setNavTone(themedSurface?.dataset.navTheme === 'dark' ? 'dark' : 'light')
+      setNavTone(themedSurface?.dataset.navTheme === 'light' ? 'light' : 'dark')
     }
 
     const onScroll = () => {
@@ -374,13 +374,13 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="prompt-band" data-nav-theme="light">
+      <section className="prompt-band" data-nav-theme="dark">
         <div className="prompt-dot-grid" aria-hidden="true">
           <DotGrid
             dotSize={3}
             gap={24}
-            baseColor="#d8d0bf"
-            activeColor="#a99c82"
+            baseColor="#26262a"
+            activeColor="#666670"
             proximity={120}
             speedTrigger={90}
             shockRadius={210}
@@ -422,7 +422,7 @@ function HomePage() {
       <FrequentlyAskedQuestions />
 
       {/* 8. Final CTA (Dark Texture) */}
-      <section className="cta-section" data-nav-theme="light" style={{ '--cta-image': `url(${ctaTexture})` }}>
+      <section className="cta-section" data-nav-theme="dark" style={{ '--cta-image': `url(${ctaTexture})` }}>
         <h2>Turn your knowledge into answers</h2>
         <div className="cta-actions">
           <Link className="btn-primary-solid" to="/data">Get Started Now</Link>
