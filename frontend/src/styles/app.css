@@ -699,27 +699,6 @@ a {
 
 .site-footer {
   margin-top: auto;
-  border-top: 1px solid var(--border);
-  background: #f2f1ef;
-  padding: 16px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
-.footer-links {
-  display: flex;
-  gap: 18px;
-}
-
-.footer-links a {
-  text-decoration: none;
 }
 
 .spin {
@@ -834,10 +813,6 @@ a {
   .brand-logo {
     width: 26px;
     height: 26px;
-  }
-
-  .site-footer {
-    justify-content: center;
   }
 
 }
