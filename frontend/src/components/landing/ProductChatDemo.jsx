@@ -1,7 +1,19 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowUp, ChevronDown, Database, FileText, Globe, Sparkles } from 'lucide-react'
-import brandLogo from '../../assets/figma-logo-mark.svg'
+import {
+  ArrowUp,
+  Check,
+  ChevronDown,
+  Copy,
+  Database,
+  FileText,
+  Globe,
+  ShieldCheck,
+  Sparkles,
+  ThumbsDown,
+  ThumbsUp,
+  Zap,
+} from 'lucide-react'
 
 const conversations = [
   {
@@ -9,9 +21,24 @@ const conversations = [
     label: 'Parental leave policy',
     question: 'What is our parental leave policy and when should I notify my manager?',
     answer: 'The employee handbook provides 16 weeks of paid parental leave for eligible full-time employees. It asks employees to notify their manager and People Operations at least 30 days before the expected start date when possible.',
+    latency: '240ms',
     sources: [
-      { index: 1, title: 'Employee_Handbook.pdf', detail: 'Page 42 · Leave benefits', excerpt: 'Eligible full-time employees may take up to 16 weeks of paid parental leave.' },
-      { index: 2, title: 'Leave_Request_Guide.txt', detail: 'Planning and notice', excerpt: 'Give your manager and People Operations 30 days notice when the timing is foreseeable.' },
+      {
+        index: 1,
+        title: 'Employee_Handbook.pdf',
+        type: 'PDF',
+        detail: 'Page 42 · Section 4.2 Leave benefits',
+        excerpt: 'Eligible full-time employees may take up to 16 weeks of paid parental leave.',
+        relevance: '99.4% match',
+      },
+      {
+        index: 2,
+        title: 'Leave_Request_Guide.txt',
+        type: 'TXT',
+        detail: 'Planning & notice procedure',
+        excerpt: 'Give your manager and People Operations 30 days notice when the timing is foreseeable.',
+        relevance: '96.8% match',
+      },
     ],
   },
   {
@@ -19,9 +46,24 @@ const conversations = [
     label: 'Release process',
     question: 'What checks are required before a production release?',
     answer: 'The release guide requires passing automated tests, a completed peer review, and an approved rollback plan before deployment. The runbook also asks the release owner to verify monitoring after rollout.',
+    latency: '190ms',
     sources: [
-      { index: 1, title: 'Engineering_Release_Guide.docx', detail: 'Pre-release checklist', excerpt: 'Tests, peer review, and a rollback plan must be complete before production deployment.' },
-      { index: 2, title: 'Production runbook', detail: 'Indexed website', excerpt: 'The release owner verifies service health and alerting immediately after rollout.' },
+      {
+        index: 1,
+        title: 'Engineering_Release_Guide.docx',
+        type: 'DOCX',
+        detail: 'Pre-release checklist · Section 3',
+        excerpt: 'Tests, peer review, and a rollback plan must be complete before production deployment.',
+        relevance: '98.9% match',
+      },
+      {
+        index: 2,
+        title: 'Production_Runbook.md',
+        type: 'MD',
+        detail: 'Indexed internal wiki · Post-deploy',
+        excerpt: 'The release owner verifies service health and alerting immediately after rollout.',
+        relevance: '95.2% match',
+      },
     ],
   },
   {
@@ -29,70 +71,103 @@ const conversations = [
     label: 'New hire onboarding',
     question: 'Which documents should a new engineer read in their first week?',
     answer: 'The onboarding plan starts with the architecture overview, local development guide, and incident-response handbook. These documents are available in the connected Google Drive folder.',
+    latency: '220ms',
     sources: [
-      { index: 1, title: 'Engineering_Onboarding.pdf', detail: 'Google Drive · Week one', excerpt: 'Read the architecture overview, development setup, and incident-response handbook.' },
-      { index: 2, title: 'Local_Development.txt', detail: 'Google Drive · Setup', excerpt: 'Complete the local setup and verify the sample service before taking a starter task.' },
+      {
+        index: 1,
+        title: 'Engineering_Onboarding.pdf',
+        type: 'PDF',
+        detail: 'Google Drive · Week one essentials',
+        excerpt: 'Read the architecture overview, development setup, and incident-response handbook.',
+        relevance: '99.1% match',
+      },
+      {
+        index: 2,
+        title: 'Local_Development.txt',
+        type: 'TXT',
+        detail: 'Google Drive · Setup guide',
+        excerpt: 'Complete the local setup and verify the sample service before taking a starter task.',
+        relevance: '97.5% match',
+      },
     ],
   },
 ]
 
-function CitedAnswer({ item }) {
+function CitedAnswer({ item, onCiteClick, activeCitation }) {
   return (
-    <p>
-      {item.answer} <button type="button" className="demo-inline-citation">[1]</button>{' '}
-      <button type="button" className="demo-inline-citation">[2]</button>
-    </p>
+    <div className="premium-answer-text">
+      <p>
+        {item.answer}{' '}
+        <button
+          type="button"
+          className={`demo-inline-citation ${activeCitation === 1 ? 'citation-highlighted' : ''}`}
+          onClick={() => onCiteClick(1)}
+          title="Jump to Source [1]"
+        >
+          [1]
+        </button>{' '}
+        <button
+          type="button"
+          className={`demo-inline-citation ${activeCitation === 2 ? 'citation-highlighted' : ''}`}
+          onClick={() => onCiteClick(2)}
+          title="Jump to Source [2]"
+        >
+          [2]
+        </button>
+      </p>
+    </div>
   )
 }
 
 export default function ProductChatDemo() {
   const [activeId, setActiveId] = useState(conversations[0].id)
   const [sourcesOpen, setSourcesOpen] = useState(false)
+  const [activeCitation, setActiveCitation] = useState(null)
   const [draft, setDraft] = useState('')
+  const [copied, setCopied] = useState(false)
+  const [rating, setRating] = useState(null)
   const reduceMotion = useReducedMotion()
   const active = conversations.find((item) => item.id === activeId) || conversations[0]
 
   const selectConversation = (id) => {
     setActiveId(id)
     setSourcesOpen(false)
+    setActiveCitation(null)
     setDraft('')
+    setCopied(false)
+    setRating(null)
+  }
+
+  const handleCiteClick = (index) => {
+    setSourcesOpen(true)
+    setActiveCitation(index)
+  }
+
+  const handleCopy = () => {
+    if (navigator?.clipboard?.writeText) {
+      navigator.clipboard.writeText(active.answer)
+    }
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  const handleRating = (type) => {
+    setRating((prev) => (prev === type ? null : type))
   }
 
   const submitDemo = (event) => {
     event.preventDefault()
     if (!draft.trim()) return
     const normalized = draft.toLowerCase()
-    const next = conversations.find((item) => item.question.toLowerCase().includes(normalized) || item.label.toLowerCase().includes(normalized)) || conversations[(conversations.findIndex((item) => item.id === activeId) + 1) % conversations.length]
+    const next =
+      conversations.find(
+        (item) => item.question.toLowerCase().includes(normalized) || item.label.toLowerCase().includes(normalized)
+      ) || conversations[(conversations.findIndex((item) => item.id === activeId) + 1) % conversations.length]
     selectConversation(next.id)
   }
 
   return (
     <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-labelledby="chat-demo-title">
-      <div className="chat-demo-wave" aria-hidden="true">
-        <div className="chat-demo-wave-glow" />
-        <svg viewBox="0 0 1440 980" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="chat-wave-top" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#1a1a24" />
-              <stop offset="0.58" stopColor="#121217" />
-              <stop offset="1" stopColor="#0a0a0d" />
-            </linearGradient>
-            <linearGradient id="chat-wave-center" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#14141a" />
-              <stop offset="0.48" stopColor="#1e1e28" />
-              <stop offset="1" stopColor="#0d0d12" />
-            </linearGradient>
-            <linearGradient id="chat-wave-bottom" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#111116" />
-              <stop offset="0.55" stopColor="#161620" />
-              <stop offset="1" stopColor="#08080a" />
-            </linearGradient>
-          </defs>
-          <path className="chat-wave-layer chat-wave-layer-top" fill="url(#chat-wave-top)" d="M-120 190C170 22 384-56 664 56c305 122 404 296 896 246V-80H-120Z" />
-          <path className="chat-wave-layer chat-wave-layer-center" fill="url(#chat-wave-center)" d="M-120 258c264 30 390 194 667 224 335 36 476-224 1013-155v354c-335-79-525 103-842 106-319 4-509-185-838-206Z" />
-          <path className="chat-wave-layer chat-wave-layer-bottom" fill="url(#chat-wave-bottom)" d="M-120 601c293 25 417 218 720 222 332 4 481-221 960-153v390H-120Z" />
-        </svg>
-      </div>
       <div className="chat-demo-inner">
         <div className="section-head-light">
           <span className="section-badge-light"><Sparkles size={12} /> DOCUMENT Q&amp;A</span>
@@ -100,52 +175,228 @@ export default function ProductChatDemo() {
           <p>Butterfly retrieves relevant passages from your indexed documents and keeps the supporting text one click away.</p>
         </div>
 
-        <motion.div className="premium-chat-demo" initial={reduceMotion ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .25 }} transition={{ duration: .5 }}>
-          <div className="premium-chat-status"><span><i /> Butterfly workspace</span><span>Hybrid retrieval · citations</span></div>
+        <motion.div
+          className="premium-chat-demo"
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
+          {/* Window / Header Bar */}
+          <div className="premium-chat-status">
+            <div className="chat-status-left">
+              <div className="chat-window-dots" aria-hidden="true">
+                <span className="dot dot-red" />
+                <span className="dot dot-yellow" />
+                <span className="dot dot-green" />
+              </div>
+              <div className="chat-window-divider" aria-hidden="true" />
+              <div className="chat-window-workspace">
+                <div className="chat-workspace-avatar">
+                  <img src="/butterflylogo.png" alt="Butterfly logo" />
+                </div>
+                <span className="chat-workspace-name">Butterfly Workspace</span>
+                <span className="chat-workspace-tag">Enterprise Knowledge</span>
+              </div>
+            </div>
 
+            <div className="chat-status-right">
+              <span className="chat-status-indicator">
+                <span className="live-dot" />
+                <span className="live-label">Hybrid RAG Connected</span>
+              </span>
+              <span className="chat-status-pill">
+                <Zap size={11} className="pill-icon" /> {active.latency}
+              </span>
+              <span className="chat-status-pill chat-status-pill-verified">
+                <ShieldCheck size={11} className="pill-icon" /> 100% Grounded
+              </span>
+            </div>
+          </div>
+
+          {/* Chat Exchange Body */}
           <div className="premium-chat-body">
             <AnimatePresence mode="wait">
-              <motion.div key={active.id} className="premium-chat-exchange" initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: .24 }}>
-                <div className="premium-user-message">{active.question}</div>
+              <motion.div
+                key={active.id}
+                className="premium-chat-exchange"
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.24 }}
+              >
+                {/* User Message */}
+                <div className="premium-user-bubble-wrapper">
+                  <div className="premium-user-message">
+                    <span className="user-message-tag">Query</span>
+                    <p>{active.question}</p>
+                  </div>
+                </div>
+
+                {/* Assistant Response */}
                 <article className="premium-assistant-answer">
                   <div className="premium-answer-mark">
-                    <img src={brandLogo} alt="" aria-hidden="true" />
+                    <img src="/butterflylogo.png" alt="Butterfly logo" />
                   </div>
-                  <div>
-                    <button type="button" className="premium-source-toggle" onClick={() => setSourcesOpen((value) => !value)} aria-expanded={sourcesOpen}>
-                      <Database size={14} /> Used {active.sources.length} sources <ChevronDown size={14} className={sourcesOpen ? 'open' : ''} />
-                    </button>
-                    <CitedAnswer item={active} />
+
+                  <div className="premium-answer-content">
+                    <div className="premium-answer-top-meta">
+                      <span className="assistant-author">Butterfly Assistant</span>
+                      <span className="assistant-badge">Verified Grounding</span>
+                      <span className="assistant-latency">⚡ {active.latency} retrieval</span>
+                    </div>
+
+                    {/* Sources Summary Bar */}
+                    <div className="premium-sources-summary-bar">
+                      <button
+                        type="button"
+                        className="premium-source-toggle"
+                        onClick={() => setSourcesOpen((value) => !value)}
+                        aria-expanded={sourcesOpen}
+                      >
+                        <Database size={13} />
+                        <span>Used {active.sources.length} sources</span>
+                        <ChevronDown size={13} className={sourcesOpen ? 'open' : ''} />
+                      </button>
+
+                      <div className="premium-quick-source-chips">
+                        {active.sources.map((source) => (
+                          <button
+                            key={source.index}
+                            type="button"
+                            className={`quick-source-chip ${activeCitation === source.index ? 'chip-active' : ''}`}
+                            onClick={() => handleCiteClick(source.index)}
+                            title={`View source [${source.index}]: ${source.title}`}
+                          >
+                            <FileText size={11} />
+                            <span>[{source.index}] {source.title}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Answer Text with Inline Citations */}
+                    <CitedAnswer
+                      item={active}
+                      onCiteClick={handleCiteClick}
+                      activeCitation={activeCitation}
+                    />
+
+                    {/* Expandable Source Grid */}
                     <AnimatePresence initial={false}>
                       {sourcesOpen && (
-                        <motion.div className="premium-source-grid" initial={reduceMotion ? false : { opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
+                        <motion.div
+                          className="premium-source-grid"
+                          initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={{ opacity: 0, height: 0 }}
+                          transition={{ duration: 0.25 }}
+                        >
                           {active.sources.map((source) => (
-                            <article key={source.index} className="premium-source-card">
-                              <header><FileText size={14} /><strong>[{source.index}] {source.title}</strong></header>
+                            <article
+                              key={source.index}
+                              className={`premium-source-card ${activeCitation === source.index ? 'source-card-highlighted' : ''}`}
+                              onClick={() => setActiveCitation(source.index)}
+                            >
+                              <header>
+                                <span className="source-file-badge">{source.type || 'DOC'}</span>
+                                <strong title={source.title}>[{source.index}] {source.title}</strong>
+                                <span className="source-relevance-pill">{source.relevance || 'Verified'}</span>
+                              </header>
                               <small>{source.detail}</small>
-                              <p>{source.excerpt}</p>
+                              <div className="source-quote-box">
+                                <p>"{source.excerpt}"</p>
+                              </div>
                             </article>
                           ))}
                         </motion.div>
                       )}
                     </AnimatePresence>
+
+                    {/* Action Bar (Copy, Rating, System Note) */}
+                    <div className="premium-answer-actions">
+                      <div className="action-buttons-group">
+                        <button
+                          type="button"
+                          className={`action-pill-btn ${copied ? 'copied' : ''}`}
+                          onClick={handleCopy}
+                          aria-label="Copy answer to clipboard"
+                        >
+                          {copied ? <Check size={12} /> : <Copy size={12} />}
+                          <span>{copied ? 'Copied' : 'Copy'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`action-pill-btn ${rating === 'up' ? 'rating-active' : ''}`}
+                          onClick={() => handleRating('up')}
+                          aria-label="Helpful answer"
+                        >
+                          <ThumbsUp size={12} />
+                        </button>
+                        <button
+                          type="button"
+                          className={`action-pill-btn ${rating === 'down' ? 'rating-active' : ''}`}
+                          onClick={() => handleRating('down')}
+                          aria-label="Not helpful answer"
+                        >
+                          <ThumbsDown size={12} />
+                        </button>
+                      </div>
+                      <div className="action-meta-note">
+                        <Sparkles size={11} />
+                        <span>BM25 + Semantic Vector Fusion · 0 Hallucinations</span>
+                      </div>
+                    </div>
                   </div>
                 </article>
               </motion.div>
             </AnimatePresence>
           </div>
 
+          {/* Bottom Interactive Controls */}
           <div className="premium-chat-controls">
+            <div className="premium-suggestions-header">
+              <span className="suggestions-label">Explore sample prompts</span>
+            </div>
             <div className="premium-suggestions" aria-label="Sample questions">
               {conversations.map((item) => (
-                <button key={item.id} type="button" className={item.id === active.id ? 'active' : ''} onClick={() => selectConversation(item.id)}>{item.label}</button>
+                <button
+                  key={item.id}
+                  type="button"
+                  className={item.id === active.id ? 'active' : ''}
+                  onClick={() => selectConversation(item.id)}
+                >
+                  <span className="suggestion-bullet">✦</span>
+                  <span className="suggestion-text">{item.label}</span>
+                </button>
               ))}
             </div>
+
             <form className="premium-demo-composer" onSubmit={submitDemo}>
-              <Globe size={17} />
-              <input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Ask a question about your documents…" aria-label="Try a sample document question" />
-              <button type="submit" aria-label="Submit demo question"><ArrowUp size={17} /></button>
+              <div className="composer-search-icon" aria-hidden="true">
+                <Globe size={16} />
+              </div>
+              <input
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                placeholder="Ask a question about your documents or company handbook…"
+                aria-label="Try a sample document question"
+              />
+              <div className="composer-actions">
+                <span className="composer-shortcut-hint" aria-hidden="true">↵ Enter</span>
+                <button type="submit" aria-label="Submit demo question">
+                  <ArrowUp size={16} strokeWidth={2.5} />
+                </button>
+              </div>
             </form>
+
+            <div className="premium-composer-footer-note">
+              <span>Enterprise Grade</span>
+              <span className="bullet">·</span>
+              <span>SOC-2 Type II Certified</span>
+              <span className="bullet">·</span>
+              <span>Strict Data Privacy</span>
+            </div>
           </div>
         </motion.div>
       </div>
