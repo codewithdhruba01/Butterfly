@@ -33,9 +33,9 @@
 }
 
 .faq-headline {
-  font-family: 'Open Runde', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-size: clamp(2.6rem, 5.8vw, 4.25rem);
-  font-weight: 700;
+  font-weight: 600 !important;
   line-height: 1.1;
   letter-spacing: -0.035em;
   color: #ffffff;

@@ -5,8 +5,9 @@
 .bento-section .section-head-dark>h2,
 .how-it-works-section .hw-head>h2,
 .chat-demo-section .section-head-light>h2,
-.faq-root-section .faq-headline,
 .cta-section>h2{font-family:var(--heading-font)!important}
+
+.faq-root-section .faq-headline{font-family:'OpenRunde-Semibold','Open Runde Semibold','Open Runde',sans-serif!important;font-weight:600!important}
 
 /* Secondary titles inside the sections remain part of the interface system. */
 .bento-section .bx-copy h3,

@@ -31,6 +31,14 @@
 }
 
 @font-face {
+  font-family: 'OpenRunde-Semibold';
+  src: url('/fonts/OpenRunde-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'Open Runde';
   src: url('/fonts/OpenRunde-Bold.woff2') format('woff2');
   font-weight: 700;
