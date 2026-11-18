@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import { GithubIcon } from './icons/GithubIcon'
+import { TwitterIcon } from './icons/TwitterIcon'
+import { MailIcon } from './icons/MailIcon'
+import { LinkedinIcon } from './icons/LinkedinIcon'
 
 export default function SiteFooter() {
   return (
@@ -27,6 +30,31 @@ export default function SiteFooter() {
                 className="footer-social-icon"
               >
                 <GithubIcon size={20} />
+              </a>
+              <a
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X (formerly Twitter)"
+                className="footer-social-icon"
+              >
+                <TwitterIcon size={18} />
+              </a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="footer-social-icon"
+              >
+                <LinkedinIcon size={20} />
+              </a>
+              <a
+                href="mailto:hello@butterfly.ai"
+                aria-label="Email"
+                className="footer-social-icon"
+              >
+                <MailIcon size={20} />
               </a>
             </div>
 
