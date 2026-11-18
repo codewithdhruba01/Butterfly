@@ -72,6 +72,18 @@ export default function SiteFooter() {
         <div className="footer-watermark-brand" aria-hidden="true">
           <span>Butterfly</span>
         </div>
+
+        {/* Bottom Copyright & Legal Links Row */}
+        <div className="footer-bottom-row">
+          <p className="footer-copyright">
+            © {new Date().getFullYear()} Butterfly. All rights reserved.
+          </p>
+          <div className="footer-legal-links">
+            <Link to="/privacy" className="footer-legal-link">Privacy Policy</Link>
+            <span className="footer-legal-divider" aria-hidden="true">•</span>
+            <Link to="/cookies" className="footer-legal-link">Cookie Policy</Link>
+          </div>
+        </div>
       </div>
     </footer>
   )
