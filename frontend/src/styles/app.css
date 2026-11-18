@@ -142,7 +142,7 @@ a {
 
 .top-nav.rare-floating-nav {
   position: fixed;
-  top: 18px;
+  top: 32px;
   left: 0;
   right: 0;
   z-index: 100;
@@ -475,6 +475,13 @@ a {
 
   .rare-mobile-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-nav.rare-floating-nav {
+    top: 22px;
+    padding: 0 16px;
   }
 }
 

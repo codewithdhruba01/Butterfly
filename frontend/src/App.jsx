@@ -352,23 +352,27 @@ function HomePage() {
   return (
     <div className="home-page" ref={homeRef}>
       <section className="hero-section" data-nav-theme="dark">
-        <img className="hero-image" src={heroImage} alt="Open field landscape representing an accessible knowledge workspace" fetchpriority="high" />
-        <div className="hero-overlay" aria-hidden="true" />
-        <div className="hero-grid">
-          <div className="hero-copy-block">
-            <h1>
-              Rag application <br />
-              <span className="hero-your-word">
-                for your <span key={currentWord} className="typed-word">{currentWord}</span>
-              </span>
-            </h1>
-            <p className="hero-copy">
-              Connect, process, and query your knowledge base in one seamless, high-performance interface.
-              Engineered for speed, precision, and absolute clarity.
-            </p>
-            <div className="hero-actions">
-              <Link to="/data" className="btn-primary-solid">Get Started <ArrowRight size={15} /></Link>
-              <Link to="/docs" className="btn-glass">View Documentation</Link>
+        <div className="hero-card-frame">
+          <div className="hero-media-layer" aria-hidden="true">
+            <img className="hero-image" src={heroImage} alt="Open field landscape representing an accessible knowledge workspace" fetchpriority="high" />
+            <div className="hero-overlay" />
+          </div>
+          <div className="hero-grid">
+            <div className="hero-copy-block">
+              <h1>
+                Rag application <br />
+                <span className="hero-your-word">
+                  for your <span key={currentWord} className="typed-word">{currentWord}</span>
+                </span>
+              </h1>
+              <p className="hero-copy">
+                Connect, process, and query your knowledge base in one seamless, high-performance interface.
+                Engineered for speed, precision, and absolute clarity.
+              </p>
+              <div className="hero-actions">
+                <Link to="/data" className="btn-primary-solid">Get Started <ArrowRight size={15} /></Link>
+                <Link to="/docs" className="btn-glass">View Documentation</Link>
+              </div>
             </div>
           </div>
         </div>

@@ -78,41 +78,66 @@ section {
 .hero-section {
   position: relative;
   width: 100%;
-  min-height: 600px;
-  overflow: hidden;
+  padding: 16px 20px 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  background: #000000;
+  overflow: visible;
+  z-index: 1;
+}
+
+.hero-card-frame {
+  position: relative;
+  width: min(1360px, 100%);
+  min-height: clamp(560px, 64vw, 680px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0a0a0c;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 112px 24px 72px;
-  text-align: center;
-  background: #000000;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-.hero-image,
-.hero-overlay {
+.hero-media-layer {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .hero-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform: scale(1.02);
+  filter: contrast(1.08) brightness(0.92);
 }
 
 .hero-overlay {
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(38% 42% at 50% 44%, rgba(255, 255, 255, 0.14), transparent 72%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.16), transparent 46%, rgba(0, 0, 0, 0.26));
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.72) 75%, #0a0a0c 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.08) 38%, rgba(0, 0, 0, 0.45) 80%, rgba(10, 10, 12, 0.95) 100%);
 }
 
 .hero-grid {
   position: relative;
-  z-index: 1;
-  width: min(672px, 100%);
+  z-index: 2;
+  width: min(720px, 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
+  padding: clamp(100px, 11vw, 136px) 24px clamp(110px, 11vw, 140px);
+  box-sizing: border-box;
 }
 
 .hero-copy-block {
@@ -237,6 +262,7 @@ section {
   justify-content: flex-start;
   background: radial-gradient(80% 55% at 50% 0%, #0d0d0f 0%, #050507 62%, #000000 100%);
   overflow: visible;
+  z-index: 5;
 }
 
 .prompt-dot-grid {
@@ -250,16 +276,17 @@ section {
 
 .prompt-card {
   position: relative;
-  z-index: 1;
-  width: min(672px, calc(100% - 48px));
-  margin-top: -60px;
-  padding: 28px;
-  border-radius: 16px;
+  z-index: 10;
+  width: min(700px, calc(100% - 40px));
+  margin-top: -96px;
+  padding: 28px 32px;
+  border-radius: 20px;
   background: #0f0f12;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
   isolation: isolate;
   overflow: hidden;
+  backdrop-filter: blur(16px);
 }
 
 .prompt-card::before,
@@ -1513,12 +1540,20 @@ section {
   }
 
   .hero-section {
-    min-height: 560px;
-    padding: 92px 15px 54px;
+    padding: 12px 12px 0;
+  }
+
+  .hero-card-frame {
+    border-radius: 20px;
+    min-height: 520px;
+  }
+
+  .hero-grid {
+    padding: 84px 14px 76px;
   }
 
   .hero-grid h1 {
-    font-size: 3.1rem;
+    font-size: 2.75rem;
   }
 
   .typed-word {
@@ -1526,13 +1561,13 @@ section {
   }
 
   .prompt-band {
-    padding: 0 15px 68px;
+    padding: 0 12px 68px;
   }
 
   .prompt-card {
-    width: 100%;
-    margin-top: -28px;
-    padding: 20px;
+    width: calc(100% - 16px);
+    margin-top: -64px;
+    padding: 20px 18px;
     border-radius: 16px;
   }
 

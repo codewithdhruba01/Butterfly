@@ -60,7 +60,7 @@ export default function SiteFooter() {
 
             <div className="footer-contact-details">
               <p className="footer-contact-item">
-                Support: <a href="mailto:hello@butterfly.ai">hello@butterfly.ai</a>
+                E-mail: <a href="mailto:hello@butterfly.ai">hello@butterfly.ai</a>
               </p>
               <p className="footer-contact-item">(47) 9 8866-7023</p>
               <p className="footer-contact-item">Taió, SC, Brasil</p>
