@@ -89,11 +89,8 @@ export default function AuthPage({ onUserChange, onToast }) {
         <div className="account-visual-glow" aria-hidden="true" />
         <div className="account-visual-inner">
           <Link to="/" className="account-brand" aria-label="Butterfly">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" className="account-brand-icon">
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="3" fill="currentColor" />
-            </svg>
-            <span>Butterfly</span>
+            <img src="/butterflylogo.png" alt="Butterfly logo" className="account-brand-logo" />
+            <span>Butterfly AI</span>
           </Link>
 
           <h2 className="account-visual-title">Get Started with Us</h2>

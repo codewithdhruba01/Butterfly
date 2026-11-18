@@ -1,3 +1,43 @@
+@font-face {
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Runde Semibold';
+  src: url('/fonts/OpenRunde-Semibold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -96,6 +136,10 @@ a {
    RARE UI FLOATING PILL NAVBAR
    ========================================================================= */
 
+:root {
+  --nav-capsule-height: 48px;
+}
+
 .top-nav.rare-floating-nav {
   position: fixed;
   top: 18px;
@@ -105,11 +149,6 @@ a {
   padding: 0 24px;
   background: transparent;
   pointer-events: none;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.top-nav.rare-floating-nav.scrolled {
-  top: 14px;
 }
 
 .rare-nav-container {
@@ -118,18 +157,33 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
   pointer-events: auto;
   position: relative;
+  width: 100%;
 }
 
 /* 1. Left Island: Brand Capsule */
+.rare-nav-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.top-nav.scrolled .rare-nav-left {
+  transform: translateX(var(--nav-shift-left, 0px));
+}
+
 .rare-brand-pill {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  height: 44px;
-  padding: 0 20px 0 14px;
+  gap: 7px;
+  height: var(--nav-capsule-height);
+  min-height: var(--nav-capsule-height);
+  max-height: var(--nav-capsule-height);
+  padding: 0 16px 0 12px;
   background: #121214;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
@@ -137,52 +191,69 @@ a {
   color: #ffffff;
   text-decoration: none;
   user-select: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   flex-shrink: 0;
+  box-sizing: border-box;
+  line-height: 1;
 }
 
-.rare-brand-pill:hover {
-  transform: translateY(-1px);
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.rare-brand-flower {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
+.rare-brand-logo {
+  height: 24px;
+  width: auto;
+  max-height: 26px;
+  object-fit: contain;
+  border: none;
+  border-radius: 4px;
   flex-shrink: 0;
+  display: block;
 }
 
 .rare-brand-text {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 1.02rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: 'Open Runde', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: #ffffff;
   white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
 }
 
-/* 2. Center Island: Menu Capsule */
+/* 2. Center Island: Menu Capsule (Fixed Center) */
+.rare-nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 2;
+}
+
 .rare-menu-pill {
   display: inline-flex;
   align-items: center;
-  height: 44px;
-  padding: 0 18px;
+  height: var(--nav-capsule-height);
+  min-height: var(--nav-capsule-height);
+  max-height: var(--nav-capsule-height);
+  padding: 0 22px;
   background: #121214;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   gap: 12px;
   user-select: none;
+  box-sizing: border-box;
 }
 
 .rare-menu-link {
-  font-size: 0.88rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
   font-weight: 500;
-  color: #8e8e96;
+  color: #ffffff99;
   text-decoration: none;
   padding: 4px 6px;
   transition: color 0.18s ease;
@@ -195,17 +266,32 @@ a {
 
 .rare-menu-link.active {
   color: #ffffff;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .rare-menu-divider {
   color: rgba(255, 255, 255, 0.18);
-  font-size: 0.82rem;
+  font-size: 14px;
+  line-height: 20px;
   font-weight: 300;
   user-select: none;
 }
 
 /* 3. Right Island: Actions Group */
+.rare-nav-right {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex-shrink: 0;
+  transform: translateX(0);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.top-nav.scrolled .rare-nav-right {
+  transform: translateX(var(--nav-shift-right, 0px));
+}
+
 .rare-actions-group {
   display: inline-flex;
   align-items: center;
@@ -213,66 +299,71 @@ a {
   flex-shrink: 0;
 }
 
-.rare-github-pill {
+.rare-login-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 18px 0 15px;
+  justify-content: center;
+  height: var(--nav-capsule-height);
+  min-height: var(--nav-capsule-height);
+  max-height: var(--nav-capsule-height);
+  padding: 0 20px;
   background: #121214;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
   text-decoration: none;
   user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.rare-github-pill:hover {
+.rare-login-btn:hover {
   transform: translateY(-1px);
   border-color: rgba(255, 255, 255, 0.24);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-.rare-github-stars {
-  font-size: 0.92rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
   color: #ffffff;
 }
 
-/* Circular Theme Button with vibrant blue focus ring */
-.rare-theme-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #121214;
-  border: none;
-  box-shadow: 0 0 0 2px #2563eb, 0 10px 24px rgba(0, 0, 0, 0.35);
+.rare-get-started-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
-  cursor: pointer;
-  padding: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: var(--nav-capsule-height);
+  min-height: var(--nav-capsule-height);
+  max-height: var(--nav-capsule-height);
+  padding: 0 24px;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 9999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+  color: #121214;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  user-select: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-.rare-theme-circle:hover {
+.rare-get-started-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 0 2.5px #3b82f6, 0 12px 28px rgba(37, 99, 235, 0.35);
-}
-
-.rare-theme-circle:active {
-  transform: scale(0.96);
+  background: #f0f0f0;
+  border-color: #f0f0f0;
 }
 
 /* Mobile trigger button */
 .rare-mobile-btn {
   display: none;
-  width: 44px;
-  height: 44px;
+  width: var(--nav-capsule-height);
+  height: var(--nav-capsule-height);
+  min-height: var(--nav-capsule-height);
+  max-height: var(--nav-capsule-height);
   border-radius: 50%;
   background: #121214;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -281,6 +372,7 @@ a {
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
   transition: transform 0.2s ease;
 }
 
@@ -320,9 +412,12 @@ a {
 }
 
 .rare-mobile-link {
-  font-size: 0.95rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
   font-weight: 500;
-  color: #8e8e96;
+  color: #ffffff99;
   padding: 8px 4px;
   text-decoration: none;
   transition: color 0.15s ease;
@@ -363,12 +458,35 @@ a {
 }
 
 @media (max-width: 900px) {
-  .rare-menu-pill {
+  .rare-nav-center {
+    display: none;
+  }
+
+  .top-nav.scrolled .rare-nav-left,
+  .top-nav.scrolled .rare-nav-right {
+    transform: none;
+  }
+
+  .rare-menu-pill,
+  .rare-login-btn,
+  .rare-get-started-btn {
     display: none;
   }
 
   .rare-mobile-btn {
     display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rare-nav-left,
+  .rare-nav-right,
+  .rare-brand-pill,
+  .rare-actions-group,
+  .rare-login-btn,
+  .rare-get-started-btn,
+  .rare-mobile-btn {
+    transition: none !important;
   }
 }
 

@@ -43,20 +43,19 @@
 .chat-sidebar-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  color: #111;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 700;
-  font-size: 1.22rem;
+  gap: 8px;
+  color: #fff;
+  font-family: 'Open Runde Semibold', 'Open Runde', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
 }
 
 .chat-sidebar-brand img {
-  width: 26px;
-  height: 26px;
-  padding: 5px;
-  border: 2px solid currentColor;
-  border-radius: 6px;
-  filter: brightness(0);
+  width: auto;
+  height: 18px;
+  max-width: 24px;
+  object-fit: contain;
+  display: block;
 }
 
 .chat-sidebar h4 {
@@ -1172,12 +1171,12 @@
 }
 
 .chat-sidebar-brand {
-  color: #f8f3ea;
+  color: #ffffff;
 }
 
 .chat-sidebar-brand img {
-  border-color: rgba(248, 243, 234, 0.84);
-  filter: invert(1);
+  border: none;
+  filter: none;
 }
 
 .sidebar-toggle-btn {
@@ -1639,19 +1638,23 @@
   align-items: center !important;
   gap: 8px !important;
   color: #ffffff !important;
-  font-family: inherit !important;
-  font-weight: 700 !important;
-  font-size: 1.05rem !important;
+  font-family: 'Open Runde Semibold', 'Open Runde', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 15px !important;
+  letter-spacing: -0.01em !important;
   text-decoration: none !important;
 }
 
-.chat-sidebar-brand img {
-  width: 24px !important;
-  height: 24px !important;
-  padding: 3px !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
-  border-radius: 6px !important;
-  filter: brightness(0) invert(1) !important;
+.chat-sidebar-brand img,
+.chat-sidebar-brand .chat-sidebar-brand-logo {
+  width: auto !important;
+  height: 18px !important;
+  max-width: 25px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  object-fit: contain !important;
   display: block !important;
 }
 
@@ -1877,12 +1880,14 @@
 
 .rail-logo img,
 .rail-logo .rail-logo-img {
-  width: 24px !important;
-  height: 24px !important;
-  padding: 3px !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
-  border-radius: 6px !important;
-  filter: brightness(0) invert(1) !important;
+  width: auto !important;
+  height: 18px !important;
+  max-width: 24px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  object-fit: contain !important;
   display: block !important;
   transition: opacity 0.15s ease !important;
 }

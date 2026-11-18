@@ -14,7 +14,7 @@
   overflow-x: hidden;
   background: #000000;
   color: #ffffff;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 /* ─── Left Visual / Onboarding Card ─── */
@@ -65,23 +65,32 @@
 .account-brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
+  font-family: 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 19px;
+  font-weight: 600;
   text-decoration: none;
   margin-bottom: 24px;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   transition: opacity 0.15s;
+}
+
+.account-brand span {
+  font-family: 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600;
 }
 
 .account-brand:hover {
   opacity: 0.85;
 }
 
-.account-brand-icon {
-  color: #ffffff;
+.account-brand-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
   flex-shrink: 0;
+  display: block;
 }
 
 .account-visual-title {
@@ -94,6 +103,7 @@
 }
 
 .account-visual-desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #94949e;
   font-size: 14.5px;
   line-height: 1.5;
