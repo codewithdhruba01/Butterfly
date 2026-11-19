@@ -103,16 +103,53 @@
   left: calc(100% - 300px);
 }
 
-/* Hero Title Box */
-.vercel-hero-box {
-  padding: 72px 24px;
-  text-align: center;
+/* Section 1: Hero Header with Blueprint Double-Border Frame */
+.vercel-blueprint-header {
+  position: relative;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.vercel-hero-box h1 {
+.blueprint-header-row {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  position: relative;
+}
+
+.blueprint-cell {
+  position: relative;
+}
+
+.cell-left-gutter {
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cell-right-gutter {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Row 1: Top Spacer Band */
+.row-top-spacer {
+  height: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Row 2: Main Title Box */
+.row-title-box {
+  min-height: 190px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cell-title-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 24px;
+}
+
+.cell-title-content h1 {
   font-family: 'Inter', sans-serif !important;
-  font-size: clamp(46px, 5.8vw, 68px);
+  font-size: clamp(44px, 5.5vw, 66px);
   font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -120,14 +157,15 @@
   margin: 0;
 }
 
-/* Horizontal Divider with Date Bar */
-.grid-divider-row {
-  position: relative;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+/* Row 3: Last Updated Date Bar */
+.row-date-bar {
+  height: 52px;
 }
 
-.vercel-date-bar {
-  padding: 16px 24px;
+.cell-date-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   color: #888888;
   font-family: 'Inter', sans-serif !important;
@@ -393,18 +431,44 @@
   }
 }
 
+@media (max-width: 768px) {
+  .blueprint-header-row {
+    grid-template-columns: 36px 1fr 36px;
+  }
+
+  .row-top-spacer {
+    height: 36px;
+  }
+
+  .cell-title-content {
+    padding: 44px 16px;
+  }
+
+  .cell-title-content h1 {
+    font-size: 38px;
+  }
+}
+
 @media (max-width: 640px) {
   .legal-vercel-shell {
     width: min(100% - 28px, 1200px);
     padding: 96px 0 72px;
   }
 
-  .vercel-hero-box {
-    padding: 48px 16px;
+  .blueprint-header-row {
+    grid-template-columns: 24px 1fr 24px;
   }
 
-  .vercel-hero-box h1 {
-    font-size: 36px;
+  .row-top-spacer {
+    height: 28px;
+  }
+
+  .cell-title-content {
+    padding: 36px 12px;
+  }
+
+  .cell-title-content h1 {
+    font-size: 32px;
   }
 
   .vercel-content-col {

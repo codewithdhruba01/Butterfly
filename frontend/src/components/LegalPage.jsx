@@ -412,19 +412,33 @@ export default function LegalPage({ kind = 'privacy' }) {
           <GridCross className="crosshair-bl" />
           <GridCross className="crosshair-br" />
 
-          {/* Section 1: Hero Title Box */}
-          <header className="vercel-hero-box">
-            <h1>{page.title}</h1>
-          </header>
-
-          {/* Horizontal Divider with Intersection Crosshairs */}
-          <div className="grid-divider-row">
-            <GridCross className="crosshair-left" />
-            <div className="vercel-date-bar">
-              <span>{page.updatedDate}</span>
+          {/* Section 1: Hero Header with Blueprint Double-Border Frame */}
+          <header className="vercel-blueprint-header">
+            {/* Row 1: Top Spacer Band */}
+            <div className="blueprint-header-row row-top-spacer">
+              <div className="blueprint-cell cell-left-gutter" />
+              <div className="blueprint-cell cell-center" />
+              <div className="blueprint-cell cell-right-gutter" />
             </div>
-            <GridCross className="crosshair-right" />
-          </div>
+
+            {/* Row 2: Main Title Box */}
+            <div className="blueprint-header-row row-title-box">
+              <div className="blueprint-cell cell-left-gutter" />
+              <div className="blueprint-cell cell-center cell-title-content">
+                <h1>{page.title}</h1>
+              </div>
+              <div className="blueprint-cell cell-right-gutter" />
+            </div>
+
+            {/* Row 3: Last Updated Date Bar */}
+            <div className="blueprint-header-row row-date-bar">
+              <div className="blueprint-cell cell-left-gutter" />
+              <div className="blueprint-cell cell-center cell-date-content">
+                <span>{page.updatedDate}</span>
+              </div>
+              <div className="blueprint-cell cell-right-gutter" />
+            </div>
+          </header>
 
           {/* Main 2-Column Content Body */}
           <div className="vercel-body-grid">
