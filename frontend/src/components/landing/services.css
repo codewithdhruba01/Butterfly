@@ -6,8 +6,8 @@
   position: relative;
   width: 100%;
   background: #000000;
-  padding: clamp(68px, 8vw, 100px) 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(8px, 1.5vw, 16px) 20px clamp(68px, 8vw, 100px);
+  border-top: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-sizing: border-box;
   overflow: hidden;

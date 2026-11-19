@@ -171,7 +171,7 @@ export default function ProductChatDemo() {
       <div className="chat-demo-inner">
         <div className="section-head-light">
           <span className="section-badge-light"><Sparkles size={12} /> DOCUMENT Q&amp;A</span>
-          <h2 id="chat-demo-title">Ask naturally.<br />Verify every answer.</h2>
+          <h2 id="chat-demo-title">Workplace</h2>
           <p>Butterfly retrieves relevant passages from your indexed documents and keeps the supporting text one click away.</p>
         </div>
 

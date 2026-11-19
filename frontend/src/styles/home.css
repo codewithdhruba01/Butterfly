@@ -258,24 +258,16 @@ section {
   position: relative;
   width: 100%;
   min-height: 520px;
-  padding: 0 0 68px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  background: radial-gradient(80% 55% at 50% 0%, #0d0d0f 0%, #050507 62%, #000000 100%);
+  background: #000000;
   overflow: visible;
   z-index: 5;
 }
 
-.prompt-dot-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.45;
-  mix-blend-mode: screen;
-  mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 78%, transparent 100%);
-  pointer-events: auto;
-}
 
 .prompt-card {
   position: relative;
@@ -433,7 +425,7 @@ section {
   width: 100%;
   max-width: 100%;
   overflow: hidden;
-  padding: 6px 0 16px;
+  padding: 6px 0 0;
   z-index: 2;
   mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
@@ -1564,7 +1556,7 @@ section {
   }
 
   .prompt-band {
-    padding: 0 12px 68px;
+    padding: 0 12px 0;
   }
 
   .prompt-card {

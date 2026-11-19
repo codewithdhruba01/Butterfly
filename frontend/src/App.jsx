@@ -70,7 +70,6 @@ import FeedbackModal from './components/FeedbackModal.jsx'
 import useFeedbackInvitation from './lib/useFeedbackInvitation.js'
 import UploadProgress from './components/UploadProgress.jsx'
 import SettingsModal from './components/SettingsModal.jsx'
-import DotGrid from './components/DotGrid.jsx'
 import { useI18n } from './lib/i18n.jsx'
 import { parseMarkdownTable } from './lib/markdownTable.js'
 import useHomepageReveal from './lib/useHomepageReveal.js'
@@ -378,20 +377,6 @@ function HomePage() {
       </section>
 
       <section className="prompt-band" data-nav-theme="dark">
-        <div className="prompt-dot-grid" aria-hidden="true">
-          <DotGrid
-            dotSize={3}
-            gap={24}
-            baseColor="#26262a"
-            activeColor="#666670"
-            proximity={120}
-            speedTrigger={90}
-            shockRadius={210}
-            shockStrength={1.8}
-            resistance={760}
-            returnDuration={1.35}
-          />
-        </div>
         <div className="prompt-card">
           <p>
             Crafting intelligent retrieval experiences that blend speed, clarity, and purpose.
