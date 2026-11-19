@@ -6,8 +6,6 @@ export const HOMEPAGE_REVEAL_SELECTOR = [
   '.marquee-strip-wrapper',
   '.bento-section .section-head-dark',
   '.bx-card',
-  '.hw-head',
-  '.hw-card',
   '.chat-demo-section .section-head-light',
   '.faq-left-col',
   '.faq-right-col',

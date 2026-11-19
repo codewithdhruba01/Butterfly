@@ -11,7 +11,7 @@ section {
 
 /* Premium interactive document chat */
 .chat-demo-section {
-  padding: clamp(68px, 8vw, 104px) 24px clamp(32px, 4.5vw, 48px) !important;
+  padding: clamp(24px, 3.5vw, 40px) 24px clamp(32px, 4.5vw, 48px) !important;
   background: #000000 !important;
   color: #ededed;
   border-top: none !important;
@@ -711,246 +711,13 @@ section {
   text-transform: uppercase;
 }
 
-/* ── 4. How Butterfly Works — warm paper, between the dark bento and the chat demo ── */
-
-
-.how-it-works-section {
-  width: 100%;
-  margin: 0;
-  background: #000000;
-  padding: clamp(32px, 4.5vw, 48px) 24px 96px;
-  border-top: none;
-  border-bottom: none;
-  position: relative;
-  color: #ededed;
-}
-
-.how-it-works-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-}
-
-.hw-head {
-  max-width: 640px;
-  margin: 0 auto 40px;
-  text-align: center;
-}
-
-.hw-head h2 {
-  margin: 0 0 12px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  font-size: clamp(2.3rem, 4.6vw, 3.35rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  color: #ffffff;
-}
-
-.hw-head p {
-  margin: 0 auto;
-  max-width: 46ch;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: #a1a1aa;
-}
-
-.hw-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.hw-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 300px;
-  padding: 16px 16px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  background: #0e0e11;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-  outline: none;
-  transition: border-color 400ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 400ms ease;
-}
-
-.hw-card:hover,
-.hw-card.is-on {
-  border-color: rgba(255, 255, 255, 0.24);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.7);
-}
-
-.hw-card:focus-visible {
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.hw-scene {
-  position: relative;
-  flex: 1;
-  min-height: 148px;
-  margin-bottom: 14px;
-  border-radius: 14px;
-  background:
-    radial-gradient(80% 80% at 50% 40%, rgba(255, 255, 255, 0.07), transparent 70%),
-    #151518;
-  overflow: hidden;
-}
-
-.hw-bring {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hw-bring span {
-  width: 58px;
-  height: 74px;
-  margin-left: -18px;
-  display: flex;
-  align-items: flex-end;
-  padding: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 10px, transparent 10px),
-    #1b1b1f;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #ededed;
-  transform: rotate(var(--r)) translateX(var(--x));
-  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hw-bring-doc {
-  width: 58px;
-  height: 74px;
-  object-fit: contain;
-  margin-left: -18px;
-  display: block;
-  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
-  transform: rotate(var(--r)) translateX(var(--x));
-  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-  user-select: none;
-  pointer-events: none;
-}
-
-.hw-bring span:first-child,
-.hw-bring-doc:first-child {
-  margin-left: 0;
-}
-
-.hw-bring.is-on span,
-.hw-bring.is-on .hw-bring-doc {
-  transform: rotate(0deg) translateX(0);
-}
-
-.hw-find {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 6px;
-  padding: 16px 18px;
-}
-
-.hw-find-q {
-  margin: 0 0 4px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.95rem;
-  color: #a1a1aa;
-}
-
-.hw-find-line {
-  margin: 0;
-  font-size: 0.78rem;
-  color: #52525b;
-  transition: color 500ms ease, transform 500ms ease;
-}
-
-.hw-find-line.is-hit {
-  color: #ffffff;
-}
-
-.hw-find.is-on .hw-find-line:not(.is-hit) {
-  opacity: 0.45;
-}
-
-.hw-find.is-on .hw-find-line.is-hit {
-  color: #ffffff;
-  transform: translateX(4px);
-}
-
-.hw-proof {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 18px;
-}
-
-.hw-proof p {
-  margin: 0;
-  max-width: 24ch;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.02rem;
-  line-height: 1.35;
-  color: #ededed;
-}
-
-.hw-proof span {
-  align-self: flex-start;
-  padding: 6px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
-  background: #1b1b1f;
-  font-size: 0.72rem;
-  color: #a1a1aa;
-  opacity: 0.55;
-  transition: opacity 500ms ease, border-color 500ms ease;
-}
-
-.hw-proof.is-on span {
-  opacity: 1;
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
-}
-
-.hw-copy span {
-  display: block;
-  margin-bottom: 6px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.82rem;
-  color: #71717a;
-}
-
-.hw-card.is-on .hw-copy span { color: #a1a1aa; }
-
-.hw-copy h3 {
-  margin: 0 0 6px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
-  font-size: 1.45rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.hw-copy p {
-  margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: #a1a1aa;
-}
-
 /* ── 5. Product / Chat Demo Section (Light #FAFAFA) ─────────────── */
 
 .chat-demo-section {
   width: 100%;
   margin: 0;
   background: #000000;
-  padding: 112px 24px;
+  padding: clamp(24px, 3.5vw, 40px) 24px clamp(32px, 4.5vw, 48px);
   border-top: none;
   border-bottom: none;
   position: relative;
@@ -1502,11 +1269,6 @@ section {
 }
 
 @media (max-width: 960px) {
-  .hw-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
   .citations-cards-grid {
     grid-template-columns: 1fr;
   }
@@ -1613,7 +1375,6 @@ section {
   }
 
   .orbit-section,
-  .how-it-works-section,
   .chat-demo-section,
   .faq-section {
     padding: 68px 16px;
@@ -1651,7 +1412,7 @@ section {
   width: 100%;
   background: #000000 !important;
   scroll-margin-top: 88px;
-  padding: clamp(68px, 8vw, 104px) 24px clamp(32px, 4.5vw, 48px) !important;
+  padding: clamp(24px, 3.5vw, 40px) 24px clamp(32px, 4.5vw, 48px) !important;
   border-top: none !important;
   border-bottom: none !important;
   box-sizing: border-box;
@@ -1669,8 +1430,9 @@ section {
 }
 
 .chat-demo-section .section-head-light {
-  width: min(780px, 100%);
-  margin-bottom: clamp(42px, 6vw, 68px);
+  width: min(720px, 100%);
+  margin: 0 auto 36px !important;
+  text-align: center;
 }
 
 .chat-demo-section .section-badge-light {
@@ -1685,14 +1447,23 @@ section {
 }
 
 .chat-demo-section .section-head-light h2 {
-  color: #ffffff;
-  text-shadow: none;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  margin: 0 0 12px !important;
+  text-transform: none !important;
+  text-shadow: none !important;
 }
 
 .chat-demo-section .section-head-light p {
-  width: min(650px, 100%);
-  color: #a1a1aa;
-  font-size: clamp(.98rem, 1.5vw, 1.08rem);
+  color: #a1a1aa !important;
+  font-size: clamp(0.9rem, 1.2vw, 0.98rem) !important;
+  line-height: 1.6 !important;
+  margin: 0 auto !important;
+  max-width: 580px !important;
 }
 
 .chat-demo-section .premium-chat-demo {
@@ -2424,7 +2195,7 @@ section {
 
 @media (max-width: 720px) {
   .chat-demo-section {
-    padding: 78px 16px !important;
+    padding: 24px 16px 40px !important;
   }
 
   .chat-demo-wave svg {
@@ -2499,7 +2270,7 @@ section {
 .chat-demo-section {
   width: 100%;
   background: #000000 !important;
-  padding: clamp(68px, 8vw, 104px) 24px clamp(32px, 4.5vw, 48px) !important;
+  padding: clamp(24px, 3.5vw, 40px) 24px clamp(32px, 4.5vw, 48px) !important;
   border-top: none !important;
   border-bottom: none !important;
   box-sizing: border-box;
@@ -2507,7 +2278,7 @@ section {
 .chat-demo-inner { width: min(1180px, 100%) !important; max-width: 1180px !important; }
 
 @media (max-width: 768px) {
-  .chat-demo-section { padding: 64px 20px !important; }
+  .chat-demo-section { padding: 24px 20px 40px !important; }
 }
 
 /* Below-the-fold content stays in the document flow and reveals on entry. */
