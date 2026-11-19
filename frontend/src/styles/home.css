@@ -19,7 +19,7 @@ section {
 }
 .chat-demo-inner { width: min(1180px, 100%) !important; margin: 0 auto; }
 .section-head-light { width: min(720px, 100%); margin: 0 auto 52px; text-align: center; }
-.section-head-light h2 { margin: 18px 0 18px; font-size: clamp(2.7rem, 6vw, 5.35rem) !important; line-height: .94 !important; letter-spacing: -.065em !important; color: #ffffff !important; }
+.section-head-light h2 { margin: 0 0 12px; font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important; font-weight: 600 !important; font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; color: #ffffff !important; }
 .section-head-light p { width: min(620px, 100%); margin: 0 auto; color: #a1a1aa; font-size: 1rem; line-height: 1.7; }
 .premium-chat-demo {
   min-height: 720px;
@@ -574,13 +574,13 @@ section {
 }
 
 .section-head-light h2 {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   color: #ffffff;
-  font-family: 'Archivo', Inter, -apple-system, sans-serif;
-  font-weight: 900;
-  font-size: clamp(2.2rem, 5vw, 3.25rem);
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
 }
 
 .section-head-light p {

@@ -23,6 +23,8 @@
   margin: 0 auto 36px;
 }
 
+.feature-showcase-section .feature-header h2,
+.feature-showcase-section .section-head-light h2,
 .feature-header h2 {
   font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
   font-weight: 600 !important;
@@ -31,7 +33,8 @@
   letter-spacing: -0.025em !important;
   color: #ffffff !important;
   margin: 0 0 12px !important;
-  text-transform: none;
+  text-transform: none !important;
+  text-shadow: none !important;
 }
 
 .feature-header p {
@@ -71,8 +74,9 @@
     margin-bottom: 24px;
   }
 
+  .feature-showcase-section .feature-header h2,
   .feature-header h2 {
-    font-size: clamp(1.5rem, 4.8vw, 1.85rem) !important;
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
   }
 
   .feature-image-card {
