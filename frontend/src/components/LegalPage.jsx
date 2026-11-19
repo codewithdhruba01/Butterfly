@@ -323,6 +323,23 @@ const legalData = {
   },
 }
 
+function GridCross({ className = '' }) {
+  return (
+    <svg
+      className={`grid-crosshair ${className}`}
+      width="17"
+      height="17"
+      viewBox="0 0 17 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <line x1="8.5" y1="0" x2="8.5" y2="17" stroke="currentColor" strokeWidth="1" shapeRendering="crispEdges" />
+      <line x1="0" y1="8.5" x2="17" y2="8.5" stroke="currentColor" strokeWidth="1" shapeRendering="crispEdges" />
+    </svg>
+  )
+}
+
 export default function LegalPage({ kind = 'privacy' }) {
   const location = useLocation()
   const currentKind = ['privacy', 'terms', 'cookies'].includes(kind) ? kind : 'privacy'
@@ -390,10 +407,10 @@ export default function LegalPage({ kind = 'privacy' }) {
         {/* Blueprint Framing Container with Grid Lines & Crosshairs */}
         <div className="vercel-grid-box">
           {/* Outer Crosshairs */}
-          <span className="grid-crosshair crosshair-tl" aria-hidden="true">+</span>
-          <span className="grid-crosshair crosshair-tr" aria-hidden="true">+</span>
-          <span className="grid-crosshair crosshair-bl" aria-hidden="true">+</span>
-          <span className="grid-crosshair crosshair-br" aria-hidden="true">+</span>
+          <GridCross className="crosshair-tl" />
+          <GridCross className="crosshair-tr" />
+          <GridCross className="crosshair-bl" />
+          <GridCross className="crosshair-br" />
 
           {/* Section 1: Hero Title Box */}
           <header className="vercel-hero-box">
@@ -402,17 +419,19 @@ export default function LegalPage({ kind = 'privacy' }) {
 
           {/* Horizontal Divider with Intersection Crosshairs */}
           <div className="grid-divider-row">
-            <span className="grid-crosshair crosshair-left" aria-hidden="true">+</span>
+            <GridCross className="crosshair-left" />
             <div className="vercel-date-bar">
               <span>{page.updatedDate}</span>
             </div>
-            <span className="grid-crosshair crosshair-right" aria-hidden="true">+</span>
+            <GridCross className="crosshair-right" />
           </div>
 
           {/* Main 2-Column Content Body */}
           <div className="vercel-body-grid">
-            <span className="grid-crosshair crosshair-divider-top" aria-hidden="true">+</span>
-            <span className="grid-crosshair crosshair-divider-bottom" aria-hidden="true">+</span>
+            <GridCross className="crosshair-date-bottom-left" />
+            <GridCross className="crosshair-date-bottom-right" />
+            <GridCross className="crosshair-divider-top" />
+            <GridCross className="crosshair-divider-bottom" />
 
             {/* Left Column: Legal Content */}
             <article className="vercel-content-col">

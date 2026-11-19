@@ -43,30 +43,29 @@
 /* Crosshair Markers at Grid Line Intersections */
 .grid-crosshair {
   position: absolute;
-  font-family: monospace, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas;
-  font-size: 15px;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.4);
-  line-height: 1;
+  width: 17px;
+  height: 17px;
+  color: rgba(255, 255, 255, 0.55);
   user-select: none;
   pointer-events: none;
   transform: translate(-50%, -50%);
   z-index: 10;
+  display: block;
 }
 
 .crosshair-tl {
-  top: -0.5px;
-  left: -0.5px;
+  top: 0;
+  left: 0;
 }
 
 .crosshair-tr {
-  top: -0.5px;
+  top: 0;
   left: 100%;
 }
 
 .crosshair-bl {
   top: 100%;
-  left: -0.5px;
+  left: 0;
 }
 
 .crosshair-br {
@@ -75,17 +74,27 @@
 }
 
 .crosshair-left {
-  top: 50%;
-  left: -0.5px;
+  top: 0;
+  left: 0;
 }
 
 .crosshair-right {
-  top: 50%;
+  top: 0;
+  left: 100%;
+}
+
+.crosshair-date-bottom-left {
+  top: 0;
+  left: 0;
+}
+
+.crosshair-date-bottom-right {
+  top: 0;
   left: 100%;
 }
 
 .crosshair-divider-top {
-  top: -0.5px;
+  top: 0;
   left: calc(100% - 300px);
 }
 
