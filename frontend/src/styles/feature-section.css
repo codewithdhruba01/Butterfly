@@ -1,0 +1,85 @@
+/* Feature Section Showcase - Workflow */
+.feature-showcase-section {
+  width: 100%;
+  background-color: #000000;
+  padding: 24px 20px 80px;
+  position: relative;
+  overflow: hidden;
+  color: #ededed;
+  box-sizing: border-box;
+}
+
+/* Width matches services-container (max-width: 980px) */
+.feature-showcase-inner {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.feature-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 36px;
+}
+
+.feature-header h2 {
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  margin: 0 0 12px !important;
+  text-transform: none;
+}
+
+.feature-header p {
+  color: #a1a1aa !important;
+  font-size: clamp(0.9rem, 1.2vw, 0.98rem) !important;
+  line-height: 1.6 !important;
+  margin: 0 auto !important;
+  max-width: 580px !important;
+}
+
+.feature-image-card {
+  width: 100%;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: none !important;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.feature-showcase-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 20px;
+  border: none !important;
+  user-select: none;
+}
+
+@media (max-width: 768px) {
+  .feature-showcase-section {
+    padding: 20px 16px 56px;
+  }
+
+  .feature-header {
+    margin-bottom: 24px;
+  }
+
+  .feature-header h2 {
+    font-size: clamp(1.5rem, 4.8vw, 1.85rem) !important;
+  }
+
+  .feature-image-card {
+    border-radius: 14px;
+  }
+
+  .feature-showcase-img {
+    border-radius: 14px;
+  }
+}

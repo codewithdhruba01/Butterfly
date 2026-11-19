@@ -77,6 +77,7 @@ import ctaTexture from './assets/cta-texture.webp'
 import KnowledgeSourcesMarquee from './components/landing/KnowledgeSourcesMarquee.jsx'
 import ServicesSection from './components/landing/ServicesSection.jsx'
 import HowButterflyWorks from './components/landing/HowButterflyWorks.jsx'
+import FeatureSection from './components/landing/FeatureSection.jsx'
 import Workplace from './components/landing/Workplace.jsx'
 import FrequentlyAskedQuestions from './components/landing/FrequentlyAskedQuestions.jsx'
 import AuthPage from './components/AuthPage.jsx'
@@ -399,6 +400,9 @@ function HomePage() {
 
       {/* 4. How Butterfly Works (Dark #090909) */}
       <HowButterflyWorks />
+
+      {/* Feature Section */}
+      <FeatureSection />
 
       {/* 5. Workplace Section */}
       <Workplace />
