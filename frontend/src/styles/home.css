@@ -14,7 +14,7 @@ section {
   padding: clamp(96px, 12vw, 170px) 24px !important;
   background: #000000 !important;
   color: #ededed;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
 }
 .chat-demo-inner { width: min(1180px, 100%) !important; margin: 0 auto; }
@@ -718,9 +718,9 @@ section {
   width: 100%;
   margin: 0;
   background: #000000;
-  padding: 88px 24px 96px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(32px, 4.5vw, 48px) 24px 96px;
+  border-top: none;
+  border-bottom: none;
   position: relative;
   color: #ededed;
 }
@@ -951,7 +951,7 @@ section {
   margin: 0;
   background: #000000;
   padding: 112px 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
 }
@@ -1652,7 +1652,7 @@ section {
   background: #000000 !important;
   scroll-margin-top: 88px;
   padding: clamp(84px, 11vw, 140px) 24px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-sizing: border-box;
   overflow: hidden;
@@ -2500,7 +2500,7 @@ section {
   width: 100%;
   background: #000000 !important;
   padding: clamp(84px, 11vw, 140px) 24px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: none !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-sizing: border-box;
 }

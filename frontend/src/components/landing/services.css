@@ -6,9 +6,9 @@
   position: relative;
   width: 100%;
   background: #000000;
-  padding: clamp(8px, 1.5vw, 16px) 20px clamp(68px, 8vw, 100px);
+  padding: clamp(8px, 1.5vw, 16px) 20px clamp(28px, 4vw, 44px);
   border-top: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
   box-sizing: border-box;
   overflow: hidden;
 }

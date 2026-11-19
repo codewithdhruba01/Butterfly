@@ -73,14 +73,11 @@ import SettingsModal from './components/SettingsModal.jsx'
 import { useI18n } from './lib/i18n.jsx'
 import { parseMarkdownTable } from './lib/markdownTable.js'
 import useHomepageReveal from './lib/useHomepageReveal.js'
-import heroImage from './assets/butterfly-hero.webp'
-import serverRacksImage from './assets/server-racks.png'
-import serverCablesImage from './assets/server-cables.png'
 import ctaTexture from './assets/cta-texture.webp'
 import KnowledgeSourcesMarquee from './components/landing/KnowledgeSourcesMarquee.jsx'
 import ServicesSection from './components/landing/ServicesSection.jsx'
 import HowButterflyWorks from './components/landing/HowButterflyWorks.jsx'
-import ProductChatDemo from './components/landing/ProductChatDemo.jsx'
+import Workplace from './components/landing/Workplace.jsx'
 import FrequentlyAskedQuestions from './components/landing/FrequentlyAskedQuestions.jsx'
 import AuthPage from './components/AuthPage.jsx'
 import LegalPage from './components/LegalPage.jsx'
@@ -352,7 +349,7 @@ function HomePage() {
       <section className="hero-section" data-nav-theme="dark">
         <div className="hero-card-frame">
           <div className="hero-media-layer" aria-hidden="true">
-            <img className="hero-image" src={heroImage} alt="Open field landscape representing an accessible knowledge workspace" fetchpriority="high" />
+            <img className="hero-image" src="/assets/background.webp" alt="Workspace background" fetchpriority="high" />
             <div className="hero-overlay" />
           </div>
           <div className="hero-grid">
@@ -403,8 +400,8 @@ function HomePage() {
       {/* 4. How Butterfly Works (Dark #090909) */}
       <HowButterflyWorks />
 
-      {/* 5. Product / Chat Demo (Light #FAFAFA) */}
-      <ProductChatDemo />
+      {/* 5. Workplace Section */}
+      <Workplace />
 
       {/* 7. Frequently Asked Questions */}
       <FrequentlyAskedQuestions />

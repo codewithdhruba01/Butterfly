@@ -119,7 +119,7 @@ function CitedAnswer({ item, onCiteClick, activeCitation }) {
   )
 }
 
-export default function ProductChatDemo() {
+export default function Workplace() {
   const [activeId, setActiveId] = useState(conversations[0].id)
   const [sourcesOpen, setSourcesOpen] = useState(false)
   const [activeCitation, setActiveCitation] = useState(null)
@@ -170,7 +170,6 @@ export default function ProductChatDemo() {
     <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-labelledby="chat-demo-title">
       <div className="chat-demo-inner">
         <div className="section-head-light">
-          <span className="section-badge-light"><Sparkles size={12} /> DOCUMENT Q&amp;A</span>
           <h2 id="chat-demo-title">Workplace</h2>
           <p>Butterfly retrieves relevant passages from your indexed documents and keeps the supporting text one click away.</p>
         </div>
