@@ -53,6 +53,8 @@
   border: none !important;
   background: transparent;
   box-shadow: none !important;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .feature-showcase-img {
@@ -63,6 +65,14 @@
   border-radius: 20px;
   border: none !important;
   user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+  transform: none !important;
+  transition: none !important;
 }
 
 @media (max-width: 768px) {

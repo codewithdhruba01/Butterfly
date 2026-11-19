@@ -25,6 +25,8 @@ export default function FeatureSection() {
             loading="lazy"
             decoding="async"
             className="feature-showcase-img"
+            draggable={false}
+            onDragStart={(e) => e.preventDefault()}
           />
         </div>
       </div>
