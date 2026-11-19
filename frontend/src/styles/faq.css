@@ -5,8 +5,8 @@
 .faq-root-section {
   width: 100%;
   background: #000000;
-  padding: clamp(84px, 11vw, 140px) 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(36px, 5vw, 56px) 24px clamp(84px, 11vw, 140px);
+  border-top: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-sizing: border-box;
 }

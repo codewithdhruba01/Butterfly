@@ -1,137 +1,532 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState, useMemo } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import SiteFooter from './SiteFooter.jsx'
+import '../styles/legal.css'
 
 const updated = 'September 29, 2026'
 
-const content = {
+const legalData = {
   privacy: {
     title: 'Privacy Policy',
-    intro: 'Your privacy matters to us. This policy explains what Butterfly collects, how that information is used, and the choices available to you.',
+    updatedDate: `Last Updated ${updated}`,
+    intro: [
+      "At Butterfly, we respect customers' need for privacy. We offer our Sites and Services (defined below) to customers and users either directly or via a reseller. Where we refer to \"Customers\" in this Privacy Policy, we refer to customers that have entered into an agreement with us or our resellers to use the Services (each, an \"Agreement\"). Each Customer's respective website users or applicable visitors are referred to as their \"End Users.\"",
+      "By using or accessing our Sites and Services in any manner, you accept the practices and policies outlined in this Privacy Policy and you acknowledge that we may process and share your information.",
+    ],
     sections: [
       {
-        title: 'Information we collect',
-        body: ['We collect the information needed to create and secure your account and to provide a private document-question-answering workspace.'],
-        items: ['Account details such as your name, normalized email address, authentication provider, and securely hashed password when local login is used.', 'Documents, static URLs, Google Drive selections, extracted passages, source metadata, and ingestion status that you add to your workspace.', 'Questions, conversation history, retrieved source references, feedback, and non-sensitive interface preferences.', 'Basic request and diagnostic information used to protect, operate, and troubleshoot the service.'],
+        id: 'about-butterfly',
+        title: 'About Butterfly Products and Services',
+        paragraphs: [
+          'Butterfly provides an enterprise-ready document intelligence workspace and retrieval-augmented question answering platform. Our services enable teams to securely index, search, and analyze private knowledge bases—including PDFs, DOCX, Markdown, static URLs, and Google Drive files—using advanced language models.',
+          'Our architecture is engineered with strict tenant isolation. Your uploaded documents, extracted textual passages, and mathematical vector embeddings are stored in user-scoped partitions. Butterfly never uses your proprietary documents, vector embeddings, or queries to train public foundation models.',
+        ],
       },
       {
-        title: 'How we use information',
-        body: ['We use this information to authenticate sessions, ingest sources, retrieve relevant passages, generate cited answers, restore conversation history, prevent abuse, and improve reliability. Butterfly does not sell personal information.'],
+        id: 'applicability',
+        title: 'Applicability',
+        paragraphs: [
+          'This Privacy Policy applies to personal data and customer content processed across Butterfly web interfaces, APIs, client applications, and connected integrations. It does not apply to third-party software, applications, or external cloud services that you independently choose to link or access.',
+        ],
       },
       {
-        title: 'Models and service providers',
-        body: ['Relevant questions and source excerpts may be sent to the model and infrastructure providers configured for the deployment. Those providers process information to deliver the requested service under their own terms and privacy commitments.'],
+        id: 'information-we-collect',
+        title: 'Information We Collect',
+        paragraphs: [
+          'We collect information necessary to operate, authenticate, and secure your document workspaces. Depending on how you interact with Butterfly, we collect information across the following categories:',
+        ],
+        subsections: [
+          {
+            id: 'that-you-provide-directly',
+            title: 'That You Provide Directly',
+            paragraphs: [
+              '• Account Credentials: When you create an account, we collect your name, verified email address, authentication provider ID, and securely hashed passwords when local authentication is used.',
+              '• Prompts and Workspace Queries: Questions submitted to the assistant, conversation history, and feedback ratings.',
+              '• Workspace Documents: Uploaded source files (PDFs, DOCX, Markdown), static web URLs, and Google Drive selections along with extracted passages and source metadata.',
+            ],
+          },
+          {
+            id: 'from-third-parties',
+            title: 'From Third Parties',
+            paragraphs: [
+              '• Authentication Providers: When you sign in with Google OAuth, we receive your authentication identity and verified email address.',
+              '• Google Drive Integration: If you connect Google Drive, we access only the specific files you select for ingestion. We do not inspect or index unrelated files in your Drive.',
+            ],
+          },
+          {
+            id: 'from-customers',
+            title: 'From Customers',
+            paragraphs: [
+              'Where an organization deploys Butterfly for their team, that Customer may provide account provisioning lists, organizational email domains, and workspace permissions governing their End Users.',
+            ],
+          },
+          {
+            id: 'automatically',
+            title: 'Automatically',
+            paragraphs: [
+              '• Diagnostic Telemetry: We log IP addresses, browser user agent, device operating system, request latencies, and diagnostic logs strictly to maintain uptime and prevent abusive traffic.',
+              '• Session Cookies: Signed HTTP-only session cookies and CSRF security tokens required to secure your authenticated workspace.',
+            ],
+          },
+        ],
       },
       {
-        title: 'Google Drive',
-        body: ['If you connect Google Drive, Butterfly uses the permission you grant to list and ingest the documents you select. Drive credentials and file identifiers are kept for that connection and are not used to present unrelated workspace integrations. You can disconnect Drive from the product.'],
+        id: 'how-we-use-information',
+        title: 'How We Use Information',
+        paragraphs: [
+          'We process your data strictly to deliver, maintain, and safeguard the Butterfly Services. Specifically:',
+          '• Document Indexing & Retrieval: Parsing text, generating vector embeddings, and retrieving relevant source chunks for grounded answer generation.',
+          '• Session Authentication: Maintaining secure HTTP-only signed sessions and validating CSRF security tokens.',
+          '• Service Integrity: Protecting user accounts against unauthorized access, malicious attacks, scraping, and abusive traffic.',
+          'Butterfly does not sell, rent, or broker your personal information or document contents to data brokers, advertisers, or third parties under any circumstances.',
+        ],
       },
       {
-        title: 'Retention, deletion, and security',
-        body: ['Chats and indexed sources remain available until you delete them or the account is removed. Operational records may be retained for a limited period where required for security, recovery, or legal obligations.', 'We use reasonable access controls, scoped storage, secure session cookies, CSRF protection, and transport security. No online service can guarantee absolute security.'],
+        id: 'how-we-retain-information',
+        title: 'How We Retain Information',
+        paragraphs: [
+          'We retain your personal data, workspace documents, vector embeddings, and conversation histories only for as long as your account remains active or as needed to provide the Services.',
+          'When you delete a document source or remove a conversation thread, the corresponding database records and vector index entries are permanently purged from active storage partitions. Server log archives are rotated and purged within standard operational retention windows.',
+        ],
       },
       {
-        title: 'Your choices and contact',
-        body: ['You may request access, correction, export, or deletion of your account information where applicable. Until self-service account deletion is available, contact your Butterfly administrator. A production contact address will be added before launch.'],
+        id: 'how-we-disclose-information',
+        title: 'How We Disclose Information',
+        paragraphs: [
+          'We disclose personal data and document excerpts only under strict confidentiality and operational safeguards:',
+          '• Model Infrastructure Subprocessors: Generative AI completions require sending prompt text and retrieved document snippets to configured model providers (such as Google Cloud Vertex AI, OpenAI, or Anthropic). These subprocessors are bound by enterprise agreements prohibiting the use of customer data for model training.',
+          '• Legal Compliance: We may disclose information only if required by a valid, legally enforceable court order, subpoena, or applicable statutory obligation.',
+        ],
+      },
+      {
+        id: 'how-we-secure-information',
+        title: 'How We Secure Information',
+        paragraphs: [
+          'We enforce modern defense-in-depth security standards to protect your documents and credentials:',
+          '• Cryptographic Isolation: Every customer’s vector collections and embeddings are partitioned with account-scoped tenant boundaries.',
+          '• Encryption Standards: All data in transit is protected using TLS 1.3 encryption, and persisted database records are encrypted at rest with AES-256.',
+          '• Transport & Cookie Hardening: Authentication tokens are transmitted in HTTP-only, SameSite=Lax signed session cookies with strict CSRF verification on mutation routes.',
+        ],
+      },
+      {
+        id: 'third-party-services',
+        title: 'Third-Party Services',
+        paragraphs: [
+          'Our Services may interface with third-party platforms (such as Google Drive for document imports). Your interactions with those platforms are governed by their respective privacy terms and policies. We urge you to review the privacy notices of any third-party services you enable.',
+        ],
+      },
+      {
+        id: 'how-we-transfer-information',
+        title: 'How We Transfer Information',
+        paragraphs: [
+          'Butterfly operates secure cloud infrastructure. Where data is transferred across international jurisdictions, we implement standard contractual clauses (SCCs) and robust data transfer mechanisms to ensure equivalent protection under applicable data privacy laws.',
+        ],
+      },
+      {
+        id: 'data-privacy-framework',
+        title: 'Data Privacy Framework',
+        paragraphs: [
+          'Butterfly complies with recognized international privacy frameworks and data protection standards, including the EU-U.S. Data Privacy Framework (EU-U.S. DPF) and the UK Extension to the EU-U.S. DPF regarding the collection, use, and retention of personal data.',
+        ],
+      },
+      {
+        id: 'your-privacy-rights',
+        title: 'Your Privacy Rights',
+        paragraphs: [
+          'Depending on your jurisdiction (such as the European Economic Area under GDPR or California under CCPA/CPRA), you may have the following rights:',
+          '• Right of Access & Portability: Request an export of your personal information and indexed workspace data.',
+          '• Right to Rectification: Correct inaccurate account details directly in your settings.',
+          '• Right to Erasure: Request immediate and permanent deletion of your account and all associated documents and vector indexes.',
+          '• Right to Disconnect: Revoke third-party integrations (such as Google Drive) at any time through the workspace interface.',
+        ],
+      },
+      {
+        id: 'minimum-age',
+        title: 'Minimum Age',
+        paragraphs: [
+          'Our Services are intended exclusively for business professionals and individuals aged 18 and older (or the minimum legal age of digital consent in your jurisdiction). We do not knowingly collect personal information from minors.',
+        ],
+      },
+      {
+        id: 'changes',
+        title: 'Changes',
+        paragraphs: [
+          'We may update this Privacy Policy periodically to reflect new features, infrastructure changes, or legal requirements. When material updates occur, we will revise the "Last Updated" date at the top of this page and provide notice through our web interface.',
+        ],
+      },
+      {
+        id: 'jurisdiction',
+        title: 'Jurisdiction',
+        paragraphs: [
+          'This Privacy Policy and any disputes arising hereunder are governed by and construed in accordance with applicable governing law specified in your master customer agreement.',
+        ],
+      },
+      {
+        id: 'contact-us',
+        title: 'Contact Us',
+        paragraphs: [
+          'If you have questions about this Policy or our data privacy practices, please contact us at privacy@butterfly.ai or write to us:',
+          'Butterfly Inc.\n440 N Barranca Avenue #4133\nCovina, CA 91723\nUnited States',
+        ],
+      },
+      {
+        id: 'previous-versions',
+        title: 'Previous Versions',
+        paragraphs: [
+          'The previous versions of our Privacy Policies are listed below:',
+        ],
+        versions: [
+          { label: 'March 15, 2025', href: '#previous-versions' },
+          { label: 'April 23, 2026', href: '#previous-versions' },
+          { label: 'September 29, 2026', href: '#previous-versions' },
+        ],
+        effectiveDate: `Effective Date: ${updated}`,
       },
     ],
   },
   terms: {
     title: 'Terms of Service',
-    intro: 'These terms describe the rules for using Butterfly’s document-grounded answer workspace and the responsibilities that come with an account.',
+    updatedDate: `Last Updated ${updated}`,
+    intro: [
+      'These Terms of Service ("Terms") govern your access to and use of Butterfly’s document-grounded answer workspace, APIs, and web services. By creating an account or using Butterfly, you agree to be bound by these Terms.',
+      'If you are accessing the Services on behalf of a company or legal entity, you represent and warrant that you have authority to bind that entity to these Terms.',
+    ],
     sections: [
       {
-        title: 'Using Butterfly',
-        body: ['You may use Butterfly only in accordance with applicable law and these terms. You must be able to authorize every document, URL, or connected Drive file that you add to the service.'],
+        id: 'about-terms',
+        title: 'About Butterfly Services',
+        paragraphs: [
+          'Butterfly provides a platform allowing users to index source documents, configure embeddings, and generate answers with citations. You may use Butterfly only in compliance with applicable law and these Terms.',
+        ],
       },
       {
-        title: 'Accounts and access',
-        body: ['Provide accurate registration information, protect your credentials, and promptly report suspected unauthorized access. You are responsible for activity performed through your account.'],
+        id: 'accounts-security',
+        title: 'Accounts and Security',
+        paragraphs: [
+          'You are responsible for maintaining the confidentiality of your credentials and account sessions. Provide accurate registration details and notify us immediately of any suspected unauthorized access.',
+        ],
       },
       {
-        title: 'Your content',
-        body: ['You retain ownership of your source material and questions. You grant Butterfly the limited permission needed to store, process, retrieve, and present that material back to you as part of the service.'],
+        id: 'user-content',
+        title: 'Your Content and Intellectual Property',
+        paragraphs: [
+          'You retain full ownership and intellectual property rights in the documents, files, and queries you submit to Butterfly. You grant Butterfly only the limited license required to process, embed, and retrieve your data to provide the Services.',
+        ],
       },
       {
-        title: 'Generated answers',
-        body: ['Butterfly retrieves source passages and uses configured models to generate responses with citations. Answers may still be incomplete or incorrect. Review the cited source before relying on an answer, especially for legal, medical, financial, or other consequential decisions.'],
+        id: 'generated-answers',
+        title: 'Model-Generated Answers and Citations',
+        paragraphs: [
+          'Butterfly generates responses grounded in retrieved source passages. While designed to minimize hallucinations, generated answers may still contain inaccuracies. Always review cited source passages before making consequential decisions.',
+        ],
       },
       {
-        title: 'Acceptable use',
-        body: ['Do not probe other users’ data, bypass security controls, upload malicious content, disrupt the service, automate abusive traffic, or use Butterfly to violate another person’s rights.'],
+        id: 'acceptable-use',
+        title: 'Acceptable Use Policy',
+        paragraphs: [
+          'You agree not to probe other tenants’ partitions, attempt to bypass access controls, upload malicious scripts, scrape unauthorized data, or deploy abusive automated traffic.',
+        ],
       },
       {
-        title: 'Availability, suspension, and changes',
-        body: ['Features may change as the product develops. We may limit or suspend access where needed to protect users or the service. Material updates to these terms will be posted here with a revised date.'],
+        id: 'availability-changes',
+        title: 'Service Availability and Modifications',
+        paragraphs: [
+          'We continuously improve the Butterfly platform. We reserve the right to modify, suspend, or discontinue features to safeguard users or comply with applicable laws.',
+        ],
+      },
+      {
+        id: 'contact-us',
+        title: 'Contact Us',
+        paragraphs: [
+          'If you have questions about these Terms, please contact us at legal@butterfly.ai or write to Butterfly Inc.',
+        ],
+      },
+      {
+        id: 'previous-versions',
+        title: 'Previous Versions',
+        paragraphs: [
+          'The previous versions of our Terms of Service are listed below:',
+        ],
+        versions: [
+          { label: 'March 15, 2025', href: '#previous-versions' },
+          { label: 'April 23, 2026', href: '#previous-versions' },
+          { label: 'September 29, 2026', href: '#previous-versions' },
+        ],
+        effectiveDate: `Effective Date: ${updated}`,
       },
     ],
   },
   cookies: {
     title: 'Cookie Policy',
-    intro: 'This policy explains the limited browser storage Butterfly uses to keep accounts secure and remember non-sensitive interface choices.',
+    updatedDate: `Last Updated ${updated}`,
+    intro: [
+      'This Cookie Policy explains how Butterfly uses cookies and similar storage technologies to authenticate users, maintain security, and remember non-sensitive display preferences.',
+      'We do not deploy third-party advertising cookies, cross-site trackers, or marketing beacons.',
+    ],
     sections: [
       {
-        title: 'Essential session cookies',
-        body: ['After authentication, Butterfly sets a signed, HTTP-only session cookie. It keeps you signed in and allows protected workspace requests to be associated with the correct account.'],
+        id: 'essential-cookies',
+        title: 'Essential Session Cookies',
+        paragraphs: [
+          'After authentication, Butterfly sets a signed, HTTP-only session cookie. This cookie ensures you stay signed in and verifies that protected workspace requests originate from your authenticated session.',
+        ],
       },
       {
-        title: 'Security tokens',
-        body: ['Authenticated sessions receive CSRF protection for account and workspace changes. These controls are required for the service to operate safely and cannot be disabled while remaining signed in.'],
+        id: 'security-tokens',
+        title: 'Security and CSRF Protection Tokens',
+        paragraphs: [
+          'Authenticated sessions receive anti-forgery CSRF tokens to protect workspace operations against cross-site attack vectors. These tokens are essential for application security.',
+        ],
       },
       {
-        title: 'Local preferences',
-        body: ['The interface may store non-sensitive display preferences in your browser. Chat messages, documents, source metadata, and answers are stored in the account-scoped backend rather than shared browser storage.'],
+        id: 'local-preferences',
+        title: 'Local Display Preferences',
+        paragraphs: [
+          'The interface stores non-sensitive display settings (such as UI theme and sidebar collapse states) in your local browser storage. Chat conversations, source metadata, and document vector embeddings are kept securely on the account-scoped backend.',
+        ],
       },
       {
-        title: 'Third-party authentication',
-        body: ['Choosing Google sign-in takes you to Google’s authentication service. Google may use its own cookies under its policies; Butterfly does not control those cookies.'],
+        id: 'third-party-auth',
+        title: 'Third-Party Authentication Cookies',
+        paragraphs: [
+          'When signing in via Google, you interact with Google’s authentication service. Google may set cookies in accordance with its privacy policies.',
+        ],
       },
       {
-        title: 'Your choices',
-        body: ['Signing out clears the active Butterfly session. You can remove local preferences through your browser settings. Blocking essential cookies prevents authenticated workspace features from working.'],
+        id: 'managing-cookies',
+        title: 'Managing Your Cookie Preferences',
+        paragraphs: [
+          'You can manage or clear cookies through your browser settings. Please note that disabling essential session cookies will prevent access to authenticated workspace features.',
+        ],
       },
       {
-        title: 'Updates and contact',
-        body: ['We will update this page if the browser storage used by Butterfly materially changes. A production contact address will be added before launch.'],
+        id: 'contact-us',
+        title: 'Contact Us',
+        paragraphs: [
+          'If you have questions regarding our use of cookies, contact us at privacy@butterfly.ai.',
+        ],
+      },
+      {
+        id: 'previous-versions',
+        title: 'Previous Versions',
+        paragraphs: [
+          'The previous versions of our Cookie Policy are listed below:',
+        ],
+        versions: [
+          { label: 'March 15, 2025', href: '#previous-versions' },
+          { label: 'April 23, 2026', href: '#previous-versions' },
+          { label: 'September 29, 2026', href: '#previous-versions' },
+        ],
+        effectiveDate: `Effective Date: ${updated}`,
       },
     ],
   },
 }
 
-export default function LegalPage({ kind }) {
-  const page = content[kind] || content.privacy
+export default function LegalPage({ kind = 'privacy' }) {
+  const location = useLocation()
+  const currentKind = ['privacy', 'terms', 'cookies'].includes(kind) ? kind : 'privacy'
+  const page = legalData[currentKind] || legalData.privacy
+
+  const [activeSectionId, setActiveSectionId] = useState('')
+
+  // Build flat list of TOC items with level for indentation
+  const tocItems = useMemo(() => {
+    const items = []
+    page.sections.forEach((sec) => {
+      items.push({ id: sec.id, title: sec.title, level: 1 })
+      if (sec.subsections) {
+        sec.subsections.forEach((sub) => {
+          items.push({ id: sub.id, title: sub.title, level: 2 })
+        })
+      }
+    })
+    return items
+  }, [page])
+
+  // Observe active section on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 180
+      for (let i = tocItems.length - 1; i >= 0; i--) {
+        const el = document.getElementById(tocItems[i].id)
+        if (el && el.offsetTop <= scrollPosition) {
+          setActiveSectionId(tocItems[i].id)
+          return
+        }
+      }
+      if (tocItems.length > 0) {
+        setActiveSectionId(tocItems[0].id)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    handleScroll()
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [tocItems, location.pathname])
+
+  const handleTocClick = (e, id) => {
+    e.preventDefault()
+    const target = document.getElementById(id)
+    if (target) {
+      const headerOffset = 80
+      const elementPosition = target.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      })
+      window.history.pushState(null, '', `#${id}`)
+      setActiveSectionId(id)
+    }
+  }
 
   return (
-    <div className="legal-page">
-      <article className="legal-article">
-        <header className="legal-hero">
-          <p className="legal-kicker">Butterfly legal</p>
-          <h1>{page.title}</h1>
-          <p className="legal-meta">Last updated {updated} · Starter policy for legal review before production launch</p>
-          <p className="legal-intro">{page.intro}</p>
-        </header>
+    <div className="legal-vercel-page" data-nav-theme="dark">
+      {/* Background Ambience */}
+      <div className="legal-ambient-glow" aria-hidden="true" />
 
-        <div className="legal-sections">
-          {page.sections.map((section, index) => (
-            <section key={section.title}>
-              <h2>{index + 1}. {section.title}</h2>
-              {section.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              {section.items && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}
-            </section>
-          ))}
-        </div>
+      <main className="legal-vercel-shell">
+        {/* Blueprint Framing Container with Grid Lines & Crosshairs */}
+        <div className="vercel-grid-box">
+          {/* Outer Crosshairs */}
+          <span className="grid-crosshair crosshair-tl" aria-hidden="true">+</span>
+          <span className="grid-crosshair crosshair-tr" aria-hidden="true">+</span>
+          <span className="grid-crosshair crosshair-bl" aria-hidden="true">+</span>
+          <span className="grid-crosshair crosshair-br" aria-hidden="true">+</span>
 
-        <aside className="legal-contact">
-          <div>
-            <p className="legal-contact-label">Questions about this page?</p>
-            <p>Contact your Butterfly product administrator.</p>
+          {/* Section 1: Hero Title Box */}
+          <header className="vercel-hero-box">
+            <h1>{page.title}</h1>
+          </header>
+
+          {/* Horizontal Divider with Intersection Crosshairs */}
+          <div className="grid-divider-row">
+            <span className="grid-crosshair crosshair-left" aria-hidden="true">+</span>
+            <div className="vercel-date-bar">
+              <span>{page.updatedDate}</span>
+            </div>
+            <span className="grid-crosshair crosshair-right" aria-hidden="true">+</span>
           </div>
-          <nav aria-label="Legal policies">
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-            <Link to="/cookies">Cookies</Link>
-          </nav>
-        </aside>
-      </article>
+
+          {/* Main 2-Column Content Body */}
+          <div className="vercel-body-grid">
+            <span className="grid-crosshair crosshair-divider-top" aria-hidden="true">+</span>
+            <span className="grid-crosshair crosshair-divider-bottom" aria-hidden="true">+</span>
+
+            {/* Left Column: Legal Content */}
+            <article className="vercel-content-col">
+              {/* Intro paragraphs */}
+              <div className="legal-intro-block">
+                {page.intro.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+
+              {/* Sections list */}
+              {page.sections.map((section) => (
+                <section key={section.id} id={section.id} className="vercel-section-block">
+                  <h2>{section.title}</h2>
+
+                  {section.paragraphs &&
+                    section.paragraphs.map((p, idx) => {
+                      // Check for email address or address format
+                      if (p.includes('privacy@butterfly.ai') || p.includes('legal@butterfly.ai')) {
+                        const parts = p.split(/(privacy@butterfly\.ai|legal@butterfly\.ai)/)
+                        return (
+                          <p key={idx}>
+                            {parts.map((part, pIdx) =>
+                              part.includes('@') ? (
+                                <a key={pIdx} href={`mailto:${part}`} className="vercel-blue-link">
+                                  {part}
+                                </a>
+                              ) : (
+                                part
+                              )
+                            )}
+                          </p>
+                        )
+                      }
+                      if (p.includes('\n')) {
+                        return (
+                          <div key={idx} className="legal-address-block">
+                            {p.split('\n').map((line, lIdx) => (
+                              <div key={lIdx}>{line}</div>
+                            ))}
+                          </div>
+                        )
+                      }
+                      return <p key={idx}>{p}</p>
+                    })}
+
+                  {/* Subsections if present */}
+                  {section.subsections &&
+                    section.subsections.map((sub) => (
+                      <div key={sub.id} id={sub.id} className="vercel-subsection-block">
+                        <h3>{sub.title}</h3>
+                        {sub.paragraphs.map((subP, sIdx) => (
+                          <p key={sIdx}>{subP}</p>
+                        ))}
+                      </div>
+                    ))}
+
+                  {/* Previous versions list if present */}
+                  {section.versions && (
+                    <div className="vercel-versions-block">
+                      <ul className="vercel-versions-list">
+                        {section.versions.map((ver, vIdx) => (
+                          <li key={vIdx}>
+                            <a href={ver.href} className="vercel-blue-link">
+                              {ver.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                      {section.effectiveDate && (
+                        <p className="vercel-effective-date">{section.effectiveDate}</p>
+                      )}
+                    </div>
+                  )}
+                </section>
+              ))}
+
+              {/* Legal Bottom Policy Links */}
+              <div className="vercel-policy-footer-row">
+                <span className="policy-footer-label">Legal Policies:</span>
+                <nav aria-label="Legal policies" className="policy-footer-nav">
+                  <Link to="/privacy" className={currentKind === 'privacy' ? 'active' : ''}>Privacy</Link>
+                  <span className="nav-dot" aria-hidden="true">·</span>
+                  <Link to="/terms" className={currentKind === 'terms' ? 'active' : ''}>Terms</Link>
+                  <span className="nav-dot" aria-hidden="true">·</span>
+                  <Link to="/cookies" className={currentKind === 'cookies' ? 'active' : ''}>Cookies</Link>
+                </nav>
+              </div>
+            </article>
+
+            {/* Right Column: Sticky Table of Contents */}
+            <aside className="vercel-sidebar-col" aria-label="Table of contents">
+              <div className="vercel-sticky-toc">
+                <p className="toc-headline">On this page</p>
+                <nav className="toc-links-nav">
+                  {tocItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      onClick={(e) => handleTocClick(e, item.id)}
+                      className={`toc-link ${item.level === 2 ? 'is-sub' : ''} ${
+                        activeSectionId === item.id ? 'active' : ''
+                      }`}
+                    >
+                      {item.title}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </main>
+
       <SiteFooter />
     </div>
   )

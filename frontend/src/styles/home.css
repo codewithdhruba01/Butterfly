@@ -11,11 +11,11 @@ section {
 
 /* Premium interactive document chat */
 .chat-demo-section {
-  padding: clamp(96px, 12vw, 170px) 24px !important;
+  padding: clamp(68px, 8vw, 104px) 24px clamp(32px, 4.5vw, 48px) !important;
   background: #000000 !important;
   color: #ededed;
   border-top: none !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: none !important;
 }
 .chat-demo-inner { width: min(1180px, 100%) !important; margin: 0 auto; }
 .section-head-light { width: min(720px, 100%); margin: 0 auto 52px; text-align: center; }
@@ -952,7 +952,7 @@ section {
   background: #000000;
   padding: 112px 24px;
   border-top: none;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
   position: relative;
 }
 
@@ -1651,9 +1651,9 @@ section {
   width: 100%;
   background: #000000 !important;
   scroll-margin-top: 88px;
-  padding: clamp(84px, 11vw, 140px) 24px !important;
+  padding: clamp(68px, 8vw, 104px) 24px clamp(32px, 4.5vw, 48px) !important;
   border-top: none !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: none !important;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -2499,9 +2499,9 @@ section {
 .chat-demo-section {
   width: 100%;
   background: #000000 !important;
-  padding: clamp(84px, 11vw, 140px) 24px !important;
+  padding: clamp(68px, 8vw, 104px) 24px clamp(32px, 4.5vw, 48px) !important;
   border-top: none !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-bottom: none !important;
   box-sizing: border-box;
 }
 .chat-demo-inner { width: min(1180px, 100%) !important; max-width: 1180px !important; }
