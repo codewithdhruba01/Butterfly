@@ -13,7 +13,7 @@ export default function SiteFooter() {
           {/* Left Column: Navigation */}
           <nav className="footer-nav-col" aria-label="Footer navigation">
             <Link to="/" className="footer-nav-link">Home</Link>
-            <a href="/#capabilities" className="footer-nav-link">Projects</a>
+            <a href="/#services" className="footer-nav-link">Services</a>
             <Link to="/chat" className="footer-nav-link">Solutions</Link>
             <Link to="/docs" className="footer-nav-link">Documentation</Link>
             <a href="mailto:hello@butterfly.ai" className="footer-nav-link">Contact us</a>

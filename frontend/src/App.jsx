@@ -80,7 +80,6 @@ import serverCablesImage from './assets/server-cables.png'
 import ctaTexture from './assets/cta-texture.webp'
 import KnowledgeSourcesMarquee from './components/landing/KnowledgeSourcesMarquee.jsx'
 import ServicesSection from './components/landing/ServicesSection.jsx'
-import BentoCapabilities from './components/landing/BentoCapabilities.jsx'
 import HowButterflyWorks from './components/landing/HowButterflyWorks.jsx'
 import ProductChatDemo from './components/landing/ProductChatDemo.jsx'
 import FrequentlyAskedQuestions from './components/landing/FrequentlyAskedQuestions.jsx'
@@ -259,10 +258,6 @@ function AppShell({ children, toasts, onDismissToast }) {
                   Services
                 </Link>
                 <span className="rare-menu-divider" aria-hidden="true">|</span>
-                <Link to="/#capabilities" className={`rare-menu-link ${location.hash === '#capabilities' ? 'active' : ''}`}>
-                  Features
-                </Link>
-                <span className="rare-menu-divider" aria-hidden="true">|</span>
                 <Link to="/docs" className={`rare-menu-link ${location.pathname.startsWith('/docs') ? 'active' : ''}`}>
                   Documentation
                 </Link>
@@ -297,7 +292,6 @@ function AppShell({ children, toasts, onDismissToast }) {
             <nav className="rare-mobile-drawer" aria-label="Mobile navigation">
               <Link to="/" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Home</Link>
               <Link to="/#services" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Services</Link>
-              <Link to="/#capabilities" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Features</Link>
               <Link to="/#how-it-works" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>How it works</Link>
               <Link to="/docs" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>Docs</Link>
               <Link to="/#faq" className="rare-mobile-link" onClick={() => setMobileOpen(false)}>FAQ</Link>
@@ -420,9 +414,6 @@ function HomePage() {
 
       {/* Services Section */}
       <ServicesSection />
-
-      {/* 2. Bento Capabilities (Dark #090909) */}
-      <BentoCapabilities />
 
       {/* 4. How Butterfly Works (Dark #090909) */}
       <HowButterflyWorks />
