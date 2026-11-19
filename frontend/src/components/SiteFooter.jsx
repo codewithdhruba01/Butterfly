@@ -10,14 +10,16 @@ export default function SiteFooter() {
       <div className="footer-card">
         {/* Top Header Row */}
         <div className="footer-top-row">
-          {/* Left Column: Navigation */}
-          <nav className="footer-nav-col" aria-label="Footer navigation">
-            <Link to="/" className="footer-nav-link">Home</Link>
-            <a href="/#services" className="footer-nav-link">Services</a>
-            <Link to="/chat" className="footer-nav-link">Solutions</Link>
-            <Link to="/docs" className="footer-nav-link">Documentation</Link>
-            <a href="mailto:hello@butterfly.ai" className="footer-nav-link">Contact us</a>
-          </nav>
+          {/* Left Column: Brand Identity */}
+          <div className="footer-brand-col footer-brand">
+            <Link to="/" className="footer-brand-wrap" aria-label="Butterfly home">
+              <img src="/butterflylogo.png" alt="Butterfly logo" className="footer-brand-icon" />
+              <span className="footer-brand-title">Butterfly AI</span>
+            </Link>
+            <p className="footer-brand-tagline">
+              Intelligent document search & grounded AI answers.
+            </p>
+          </div>
 
           {/* Right Column: Socials & Contact Info */}
           <div className="footer-info-col">
@@ -57,15 +59,21 @@ export default function SiteFooter() {
                 <MailIcon size={20} />
               </a>
             </div>
-
-            <div className="footer-contact-details">
-              <p className="footer-contact-item">
-                E-mail: <a href="mailto:hello@butterfly.ai">hello@butterfly.ai</a>
-              </p>
-              <p className="footer-contact-item">(47) 9 8866-7023</p>
-              <p className="footer-contact-item">Taió, SC, Brasil</p>
-            </div>
           </div>
+        </div>
+
+        {/* Center Navigation Section (NAVIGATE) - Placed above Butterfly watermark text */}
+        <div className="footer-center-nav footer-links">
+          <span className="footer-nav-label">NAVIGATE</span>
+          <nav className="footer-nav-menu" aria-label="Footer navigation">
+            <Link to="/" className="footer-nav-item">Home</Link>
+            <a href="/#services" className="footer-nav-item">Services</a>
+            <a href="/#workflow" className="footer-nav-item">Workflow</a>
+            <Link to="/chat" className="footer-nav-item">Solutions</Link>
+            <Link to="/docs" className="footer-nav-item">Documentation</Link>
+            <a href="/#faq" className="footer-nav-item">FAQ</a>
+            <a href="mailto:hello@butterfly.ai" className="footer-nav-item">Contact</a>
+          </nav>
         </div>
 
         {/* Huge Backdrop Typography */}
