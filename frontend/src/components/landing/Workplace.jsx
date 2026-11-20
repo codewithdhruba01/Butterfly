@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import '../../styles/workplace.css'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   ArrowUp,
