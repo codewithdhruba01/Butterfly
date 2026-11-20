@@ -1,96 +1,73 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { GithubIcon } from './icons/GithubIcon'
-import { TwitterIcon } from './icons/TwitterIcon'
-import { MailIcon } from './icons/MailIcon'
-import { LinkedinIcon } from './icons/LinkedinIcon'
 
 export default function SiteFooter() {
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+
+  const handleSubscribe = (e) => {
+    e.preventDefault()
+    if (email.trim()) {
+      setSubscribed(true)
+      setTimeout(() => setSubscribed(false), 4000)
+      setEmail('')
+    }
+  }
+
   return (
     <footer className="site-footer">
       <div className="footer-card">
-        {/* Top Header Row */}
-        <div className="footer-top-row">
-          {/* Left Column: Brand Identity */}
-          <div className="footer-brand-col footer-brand">
-            <Link to="/" className="footer-brand-wrap" aria-label="Butterfly home">
-              <img src="/butterflylogo.png" alt="Butterfly logo" className="footer-brand-icon" />
-              <span className="footer-brand-title">Butterfly AI</span>
-            </Link>
-            <p className="footer-brand-tagline">
-              Intelligent document search & grounded AI answers.
-            </p>
+        {/* Center Redesigned Section from Reference Image */}
+        <div className="footer-center-nav footer-ref-section">
+          {/* Logo Badge */}
+          <div className="footer-ref-logo-badge">
+            <img src="/butterflylogo.png" alt="Butterfly logo" className="footer-ref-logo-img" />
           </div>
 
-          {/* Right Column: Socials & Contact Info */}
-          <div className="footer-info-col">
-            <div className="footer-social-row">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="footer-social-icon"
-              >
-                <GithubIcon size={20} />
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="X (formerly Twitter)"
-                className="footer-social-icon"
-              >
-                <TwitterIcon size={18} />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="footer-social-icon"
-              >
-                <LinkedinIcon size={20} />
-              </a>
-              <a
-                href="mailto:hello@butterfly.ai"
-                aria-label="Email"
-                className="footer-social-icon"
-              >
-                <MailIcon size={20} />
-              </a>
+          {/* Heading */}
+          <h2 className="footer-ref-heading">
+            One email a week, with<br />the best of what came in
+          </h2>
+
+          {/* Email Subscription Pill */}
+          <form className="footer-subscribe-form" onSubmit={handleSubscribe}>
+            <input
+              type="email"
+              className="footer-subscribe-input"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              aria-label="Email address"
+            />
+            <button type="submit" className="footer-subscribe-btn">
+              {subscribed ? 'Subscribed!' : 'Subscribe'}
+            </button>
+          </form>
+
+          {/* Navigation Links (2 Rows matching reference image) */}
+          <nav className="footer-ref-links" aria-label="Footer navigation">
+            <div className="footer-ref-row">
+              <a href="/#services" className="footer-ref-link">Services</a>
+              <Link to="/docs" className="footer-ref-link" aria-label="Documentation">Documentation</Link>
+              <a href="/#workflow" className="footer-ref-link">Workflow</a>
+              <a href="mailto:hello@butterfly.ai" className="footer-ref-link">Sponsors</a>
+              <Link to="/features" className="footer-ref-link">Features</Link>
             </div>
-          </div>
-        </div>
-
-        {/* Center Navigation Section (NAVIGATE) - Placed above Butterfly watermark text */}
-        <div className="footer-center-nav footer-links">
-          <span className="footer-nav-label">NAVIGATE</span>
-          <nav className="footer-nav-menu" aria-label="Footer navigation">
-            <Link to="/" className="footer-nav-item">Home</Link>
-            <a href="/#services" className="footer-nav-item">Services</a>
-            <a href="/#workflow" className="footer-nav-item">Workflow</a>
-            <Link to="/chat" className="footer-nav-item">Solutions</Link>
-            <Link to="/docs" className="footer-nav-item">Documentation</Link>
-            <a href="/#faq" className="footer-nav-item">FAQ</a>
-            <a href="mailto:hello@butterfly.ai" className="footer-nav-item">Contact</a>
+            <div className="footer-ref-row">
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="footer-ref-link">X (Twitter)</a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" className="footer-ref-link">Github</a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="footer-ref-link">Linkedin</a>
+              <Link to="/privacy" className="footer-ref-link">Privacy</Link>
+              <Link to="/terms" className="footer-ref-link" aria-label="Terms of Service">Terms</Link>
+              <Link to="/cookies" className="footer-ref-link">Cookie</Link>
+            </div>
           </nav>
         </div>
 
         {/* Huge Backdrop Typography */}
         <div className="footer-watermark-brand" aria-hidden="true">
           <span>Butterfly</span>
-        </div>
-
-        {/* Bottom Copyright & Legal Links Row */}
-        <div className="footer-bottom-row">
-          <p className="footer-copyright">
-            © {new Date().getFullYear()} Butterfly. All rights reserved.
-          </p>
-          <div className="footer-legal-links">
-            <Link to="/privacy" className="footer-legal-link">Privacy Policy</Link>
-            <span className="footer-legal-divider" aria-hidden="true">•</span>
-            <Link to="/cookies" className="footer-legal-link">Cookie Policy</Link>
-          </div>
         </div>
       </div>
     </footer>
