@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronsUpDown,
+  CircleDot,
   Cloud,
   CircleHelp,
   Database,
@@ -545,7 +546,7 @@ function DataPage({ onToast }) {
 
       <div className="data-grid">
         <article className="panel connect-drive">
-          <Cloud size={34} />
+          <img src="/icons/Gdrive.png" alt="Google Drive" className="connect-drive-icon" />
           <h3>Connect Google Drive</h3>
           <p>Sync folders or selected files directly into your retrieval archive.</p>
           {!connected && <button className="btn-primary-solid" onClick={connectDrive}>Connect</button>}
@@ -559,14 +560,52 @@ function DataPage({ onToast }) {
           )}
         </article>
 
-        <article className="panel upload-panel" onClick={onUploadPick} onDragOver={(event) => event.preventDefault()} onDrop={(event) => { event.preventDefault(); if (!uploading) void ingestPickedFiles(Array.from(event.dataTransfer.files)) }}>
-          <Upload size={40} />
-          <h3>Upload PDFs</h3>
-          <p>Drag and drop documents or click to browse.</p>
-          <small>Supported: PDF, DOCX, TXT (Max 50MB)</small>
+        <article
+          className="panel upload-panel"
+          onClick={onUploadPick}
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault()
+            if (!uploading) void ingestPickedFiles(Array.from(event.dataTransfer.files))
+          }}
+        >
+          <div className="upload-stack-center">
+            <div className="upload-cards-stack" aria-hidden="true">
+              <div className="upload-stack-card left" />
+              <div className="upload-stack-card right" />
+              <div className="upload-stack-card center">
+                <Plus size={20} strokeWidth={2.6} color="#000000" />
+              </div>
+            </div>
+
+            <h3 className="upload-title">Drop your files here</h3>
+            <p className="upload-subtitle">Drag and drop documents or click to browse.</p>
+
+            <button
+              type="button"
+              className="upload-choose-btn"
+              onClick={(e) => {
+                e.stopPropagation()
+                onUploadPick()
+              }}
+              disabled={uploading}
+            >
+              {uploading ? 'Uploading...' : 'Choose files'}
+            </button>
+          </div>
+
           <div className="upload-progress-container" onClick={(event) => event.stopPropagation()}>
             <UploadProgress upload={uploadProgress} onDismiss={() => setUploadProgress(null)} />
           </div>
+
+          <div className="upload-card-footer">
+            <span className="upload-formats-note">PDF, DOCX, TXT up to 50 MB</span>
+            <span className="upload-privacy-note">
+              <CircleDot size={12} className="upload-privacy-icon" />
+              <span>Stays on your device, never uploaded</span>
+            </span>
+          </div>
+
           <input
             ref={fileInputRef}
             type="file"

@@ -38,6 +38,14 @@
   min-height: 280px;
 }
 
+.connect-drive-icon {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
 .connect-drive h3,
 .upload-panel h3,
 .url-panel h3 {
@@ -55,26 +63,182 @@
 
 .upload-panel {
   min-height: 280px;
-  border-style: dashed;
-  border-width: 2px;
-  border-color: #d1d1d1;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 20px !important;
+  background-color: #0E0E0E !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  cursor: pointer;
+  padding: 32px 26px 16px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition: none !important;
+}
+
+.upload-panel:hover {
+  border-color: #2c2d33 !important;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c !important;
+  transform: none !important;
+}
+
+.upload-stack-center {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  cursor: pointer;
-  background: linear-gradient(180deg, #f3f3f3, #f8f8f8);
+  width: 100%;
+  margin: auto 0;
 }
 
-.upload-panel small {
+/* Fanned Cards Stack Icon matching screenshot */
+.upload-cards-stack {
+  position: relative;
+  width: 82px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.upload-stack-card {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.upload-stack-card.left {
+  position: absolute;
+  width: 36px;
+  height: 46px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #ff7a45 0%, #ff3b69 50%, #842375 100%);
+  transform: rotate(-12deg) translate(-13px, 1px);
+  box-shadow: 0 4px 12px rgba(255, 59, 105, 0.35);
+  z-index: 1;
+}
+
+.upload-stack-card.right {
+  position: absolute;
+  width: 36px;
+  height: 46px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #00b4d8 0%, #0077b6 50%, #023e8a 100%);
+  transform: rotate(12deg) translate(13px, 1px);
+  box-shadow: 0 4px 12px rgba(0, 119, 182, 0.35);
+  z-index: 1;
+}
+
+.upload-stack-card.right::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.upload-stack-card.center {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+}
+
+.upload-title {
+  margin: 0 !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 1.18rem !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
+}
+
+.upload-subtitle {
+  margin: 6px 0 20px !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 0.85rem !important;
+  color: #8c8c94 !important;
+  line-height: 1.45 !important;
+  max-width: 360px;
+}
+
+.upload-choose-btn {
+  background: #ffffff;
+  color: #000000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 24px;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: none;
+}
+
+.upload-choose-btn:hover {
+  background: #ffffff;
+  transform: none;
+}
+
+.upload-choose-btn:active {
+  transform: none;
+}
+
+.upload-card-footer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: auto;
+  border-top: 1px solid #1c1c1f;
+  font-size: 0.74rem;
+  color: #71717a;
+  gap: 10px;
+}
+
+.upload-formats-note {
+  font-size: 0.74rem;
+  color: #71717a;
+  white-space: nowrap;
+}
+
+.upload-privacy-note {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 0.58rem;
-  color: #888;
+  font-size: 0.74rem;
+  color: #71717a;
+  white-space: nowrap;
+}
+
+.upload-privacy-icon {
+  color: #71717a;
+}
+
+@media (max-width: 600px) {
+  .upload-card-footer {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+  }
 }
 
 .url-panel {
@@ -339,9 +503,18 @@
 }
 
 .embedded-data-center .upload-panel {
-  border-style: dashed;
-  border-color: #444;
-  background: #202020;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 20px !important;
+  background-color: #0E0E0E !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c !important;
+  transition: none !important;
+}
+
+.embedded-data-center .upload-panel:hover {
+  border-color: #2c2d33 !important;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c !important;
+  transform: none !important;
 }
 
 .embedded-data-center .connect-drive p,

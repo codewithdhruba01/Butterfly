@@ -90,7 +90,7 @@ export default function AuthPage({ onUserChange, onToast }) {
         <div className="account-visual-inner">
           <Link to="/" className="account-brand" aria-label="Butterfly">
             <img src="/butterflylogo.png" alt="Butterfly logo" className="account-brand-logo" />
-            <span>Butterfly AI</span>
+            <span>Butterfly.ai</span>
           </Link>
 
           <h2 className="account-visual-title">Get Started with Us</h2>
