@@ -643,21 +643,57 @@ function DataPage({ onToast }) {
         </article>
 
         <article className="panel url-panel">
-          <h3>Add Website URL</h3>
+          <div className="url-panel-top">
+            <div className="url-panel-icon-wrap" aria-hidden="true">
+              <Globe size={24} strokeWidth={2.2} className="url-panel-icon" />
+            </div>
+            <div className="url-panel-text">
+              <h3 className="url-panel-title">Add Website URL</h3>
+              <p className="url-panel-subtitle">Index documentation, guides, or public web pages directly into your retrieval archive.</p>
+            </div>
+          </div>
+
           <div className="url-row">
-            <input
-              type="url"
-              placeholder="https://example.com/documentation"
-              value={urlInput}
-              onChange={(event) => setUrlInput(event.target.value)}
-            />
-            <button className="btn-primary-solid" onClick={addUrl} disabled={addingUrl}>
-              {addingUrl ? <><RefreshCw size={14} className="spin" /> Adding...</> : 'Add URL'}
+            <div className="url-input-wrap">
+              <Link2 size={16} className="url-input-icon" />
+              <input
+                type="url"
+                placeholder="https://example.com/documentation"
+                value={urlInput}
+                onChange={(event) => setUrlInput(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !addingUrl && urlInput.trim()) {
+                    addUrl()
+                  }
+                }}
+              />
+            </div>
+            <button
+              type="button"
+              className="url-add-btn"
+              onClick={addUrl}
+              disabled={addingUrl}
+            >
+              {addingUrl ? (
+                <>
+                  <RefreshCw size={14} className="spin" />
+                  <span>Adding...</span>
+                </>
+              ) : (
+                'Add URL'
+              )}
             </button>
           </div>
-          <div className="chip-row">
-            <span><Link2 size={12} /> JavaScript Rendering</span>
-            <span><Link2 size={12} /> Recursive Crawling</span>
+
+          <div className="url-card-footer">
+            <div className="chip-row">
+              <span className="url-chip"><Link2 size={12} /> JavaScript Rendering</span>
+              <span className="url-chip"><Link2 size={12} /> Recursive Crawling</span>
+            </div>
+            <div className="upload-privacy-note">
+              <CircleDot size={12} className="upload-privacy-icon" />
+              <span>Direct web extraction, auto-chunked</span>
+            </div>
           </div>
         </article>
       </div>
