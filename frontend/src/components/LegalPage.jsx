@@ -1,6 +1,6 @@
 import { useEffect, useState, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import SiteFooter from './SiteFooter.jsx'
+import Footer from './Footer.jsx'
 import '../styles/legal.css'
 
 const updated = 'September 29, 2026'
@@ -560,7 +560,7 @@ export default function LegalPage({ kind = 'privacy' }) {
         </div>
       </main>
 
-      <SiteFooter />
+      <Footer />
     </div>
   )
 }

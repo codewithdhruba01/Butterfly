@@ -19,7 +19,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
-import SiteFooter from './SiteFooter.jsx'
+import Footer from './Footer.jsx'
 
 const DOC_GROUPS = [
   {
@@ -425,7 +425,7 @@ export default function DocsPage() {
           ))}
         </aside>
       </div>
-      <SiteFooter />
+      <Footer />
     </div>
   )
 }

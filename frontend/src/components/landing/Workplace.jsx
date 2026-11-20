@@ -4,12 +4,18 @@ import {
   ArrowUp,
   Check,
   ChevronDown,
+  ChevronsUpDown,
+  Cloud,
   Copy,
   Database,
   FileText,
   Globe,
+  MessageSquare,
+  PanelLeft,
+  Search,
   ShieldCheck,
   Sparkles,
+  SquarePen,
   ThumbsDown,
   ThumbsUp,
   Zap,
@@ -126,6 +132,7 @@ export default function Workplace() {
   const [draft, setDraft] = useState('')
   const [copied, setCopied] = useState(false)
   const [rating, setRating] = useState(null)
+  const [sidebarOpen, setSidebarOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth > 860 : true))
   const reduceMotion = useReducedMotion()
   const active = conversations.find((item) => item.id === activeId) || conversations[0]
 
@@ -136,6 +143,15 @@ export default function Workplace() {
     setDraft('')
     setCopied(false)
     setRating(null)
+    if (typeof window !== 'undefined' && window.innerWidth <= 860) {
+      setSidebarOpen(false)
+    }
+  }
+
+  const handleNewChat = () => {
+    const currentIndex = conversations.findIndex((item) => item.id === activeId)
+    const nextItem = conversations[(currentIndex + 1) % conversations.length]
+    selectConversation(nextItem.id)
   }
 
   const handleCiteClick = (index) => {
@@ -181,37 +197,151 @@ export default function Workplace() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Window / Header Bar */}
-          <div className="premium-chat-status">
-            <div className="chat-status-left">
-              <div className="chat-window-dots" aria-hidden="true">
-                <span className="dot dot-red" />
-                <span className="dot dot-yellow" />
-                <span className="dot dot-green" />
-              </div>
-              <div className="chat-window-divider" aria-hidden="true" />
-              <div className="chat-window-workspace">
-                <div className="chat-workspace-avatar">
-                  <img src="/butterflylogo.png" alt="Butterfly logo" />
-                </div>
-                <span className="chat-workspace-name">Butterfly Workspace</span>
-                <span className="chat-workspace-tag">Enterprise Knowledge</span>
-              </div>
-            </div>
+          {sidebarOpen && (
+            <div
+              className="demo-sidebar-backdrop"
+              onClick={() => setSidebarOpen(false)}
+              aria-hidden="true"
+            />
+          )}
 
-            <div className="chat-status-right">
-              <span className="chat-status-indicator">
-                <span className="live-dot" />
-                <span className="live-label">Hybrid RAG Connected</span>
-              </span>
-              <span className="chat-status-pill">
-                <Zap size={11} className="pill-icon" /> {active.latency}
-              </span>
-              <span className="chat-status-pill chat-status-pill-verified">
-                <ShieldCheck size={11} className="pill-icon" /> 100% Grounded
-              </span>
+          {/* Collapsible Workplace Sidebar */}
+          <aside
+            className={`demo-sidebar ${sidebarOpen ? 'open' : 'collapsed'}`}
+            aria-label="Demo chats navigation"
+          >
+            <div className="demo-sidebar-inner">
+              {/* Header: Logo + Butterfly + Search + Collapse Button */}
+              <div className="demo-sidebar-header">
+                <div className="demo-sidebar-brand">
+                  <img src="/butterflylogo.png" alt="Butterfly logo" className="demo-sidebar-brand-logo" />
+                  <span>Butterfly</span>
+                </div>
+                <div className="demo-sidebar-header-actions">
+                  <button
+                    type="button"
+                    className="demo-sidebar-icon-btn"
+                    title="Search chats"
+                    aria-label="Search chats"
+                  >
+                    <Search size={15} />
+                  </button>
+                  <button
+                    type="button"
+                    className="demo-sidebar-icon-btn demo-sidebar-toggle-btn"
+                    onClick={() => setSidebarOpen(false)}
+                    title="Collapse sidebar"
+                    aria-label="Collapse sidebar"
+                  >
+                    <PanelLeft size={16} />
+                  </button>
+                </div>
+              </div>
+
+              {/* New Chat Button */}
+              <button
+                type="button"
+                className="demo-new-chat-btn"
+                onClick={handleNewChat}
+              >
+                <SquarePen size={14} />
+                <span>New Chat</span>
+              </button>
+
+              {/* Navigation Items */}
+              <div className="demo-sidebar-nav-group">
+                <button type="button" className="demo-nav-btn active">
+                  <MessageSquare size={14} />
+                  <span>Chats</span>
+                </button>
+                <button type="button" className="demo-nav-btn">
+                  <Database size={14} />
+                  <span>Data Center</span>
+                </button>
+                <button type="button" className="demo-nav-btn">
+                  <Cloud size={14} />
+                  <span>Connect Apps</span>
+                </button>
+              </div>
+
+              {/* Section Title */}
+              <div className="demo-sidebar-section-title">
+                <span>Your chats</span>
+              </div>
+
+              {/* Interactive List of Sample Conversations */}
+              <div className="demo-sidebar-chats">
+                {conversations.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`demo-chat-thread-btn ${active.id === item.id ? 'active' : ''}`}
+                    onClick={() => selectConversation(item.id)}
+                    title={item.label}
+                  >
+                    <span className="demo-chat-thread-title">{item.label}</span>
+                  </button>
+                ))}
+              </div>
+
+              {/* Sidebar Footer with User Pill */}
+              <div className="demo-sidebar-footer">
+                <div className="demo-user-pill">
+                  <div className="demo-user-avatar">
+                    <span>D</span>
+                  </div>
+                  <span className="demo-user-name">Dhrubaraj</span>
+                  <ChevronsUpDown size={14} className="demo-user-chevron" />
+                </div>
+              </div>
             </div>
-          </div>
+          </aside>
+
+          {/* Main Chat Canvas */}
+          <div className="demo-chat-canvas">
+            {/* Window / Header Bar */}
+            <div className="premium-chat-status">
+              <div className="chat-status-left">
+                {!sidebarOpen && (
+                  <button
+                    type="button"
+                    className="demo-sidebar-expand-btn"
+                    onClick={() => setSidebarOpen(true)}
+                    title="Expand sidebar"
+                    aria-label="Expand sidebar"
+                  >
+                    <PanelLeft size={15} />
+                    <span className="demo-expand-label">Sidebar</span>
+                  </button>
+                )}
+                <div className="chat-window-dots" aria-hidden="true">
+                  <span className="dot dot-red" />
+                  <span className="dot dot-yellow" />
+                  <span className="dot dot-green" />
+                </div>
+                <div className="chat-window-divider" aria-hidden="true" />
+                <div className="chat-window-workspace">
+                  <div className="chat-workspace-avatar">
+                    <img src="/butterflylogo.png" alt="Butterfly logo" />
+                  </div>
+                  <span className="chat-workspace-name">Butterfly Workspace</span>
+                  <span className="chat-workspace-tag">Enterprise Knowledge</span>
+                </div>
+              </div>
+
+              <div className="chat-status-right">
+                <span className="chat-status-indicator">
+                  <span className="live-dot" />
+                  <span className="live-label">Hybrid RAG Connected</span>
+                </span>
+                <span className="chat-status-pill">
+                  <Zap size={11} className="pill-icon" /> {active.latency}
+                </span>
+                <span className="chat-status-pill chat-status-pill-verified">
+                  <ShieldCheck size={11} className="pill-icon" /> 100% Grounded
+                </span>
+              </div>
+            </div>
 
           {/* Chat Exchange Body */}
           <div className="premium-chat-body">
@@ -397,7 +527,8 @@ export default function Workplace() {
               <span>Strict Data Privacy</span>
             </div>
           </div>
-        </motion.div>
+        </div>
+      </motion.div>
       </div>
     </section>
   )

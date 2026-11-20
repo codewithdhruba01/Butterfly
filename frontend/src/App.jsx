@@ -84,7 +84,7 @@ import LegalPage from './components/LegalPage.jsx'
 import DocsPage from './components/DocsPage.jsx'
 import ChatErrorBoundary from './components/ChatErrorBoundary.jsx'
 import UserAvatar from './components/UserAvatar.jsx'
-import SiteFooter from './components/SiteFooter.jsx'
+import Footer from './components/Footer.jsx'
 
 
 function AppShell({ children, toasts, onDismissToast }) {
@@ -414,7 +414,7 @@ function HomePage() {
         </div>
       </section>
 
-      <SiteFooter />
+      <Footer />
     </div>
   )
 }
