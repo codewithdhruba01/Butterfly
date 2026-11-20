@@ -746,59 +746,111 @@ function DataPage({ onToast }) {
       </section>
 
       <section className="sources-section">
-        <div className="sources-head">
-          <div>
-            <h2>Active Sources</h2>
-            <p>Real-time status of your knowledge base inventory.</p>
+        <div className="sources-box">
+          <div className="sources-box-header">
+            <div className="sources-box-title-group">
+              <div className="sources-box-icon-wrap" aria-hidden="true">
+                <FolderSync size={20} strokeWidth={2.2} className="sources-box-icon" />
+              </div>
+              <div>
+                <h2 className="sources-box-title">Active Sources</h2>
+                <p className="sources-box-subtitle">Real-time status of your knowledge base inventory.</p>
+              </div>
+            </div>
+
+            <div className="sources-actions">
+              <button
+                type="button"
+                className="source-action-btn outline"
+                onClick={refreshFiles}
+                disabled={loading || !connected}
+              >
+                <RefreshCw size={13} className={loading ? 'spin' : ''} />
+                <span>Refresh All</span>
+              </button>
+              <button
+                type="button"
+                className="source-action-btn outline"
+                onClick={selectAll}
+                disabled={!connected || files.length === 0}
+              >
+                Select All
+              </button>
+              <button
+                type="button"
+                className="source-action-btn outline"
+                onClick={clearSelection}
+                disabled={!connected || selectedIds.length === 0}
+              >
+                Clear
+              </button>
+              <button
+                type="button"
+                className="source-action-btn primary"
+                onClick={syncSelected}
+                disabled={!connected || syncing || selectedIds.length === 0}
+              >
+                {syncing ? (
+                  <>
+                    <RefreshCw size={13} className="spin" />
+                    <span>Syncing...</span>
+                  </>
+                ) : (
+                  `Sync Selected (${selectedIds.length})`
+                )}
+              </button>
+            </div>
           </div>
-          <div className="sources-actions">
-            <button className="btn-outline" onClick={refreshFiles} disabled={loading || !connected}>
-              <RefreshCw size={14} className={loading ? 'spin' : ''} /> Refresh All
-            </button>
-            <button className="btn-outline" onClick={selectAll} disabled={!connected || files.length === 0}>Select All</button>
-            <button className="btn-outline" onClick={clearSelection} disabled={!connected || selectedIds.length === 0}>Clear</button>
-            <button className="btn-primary-solid" onClick={syncSelected} disabled={!connected || syncing || selectedIds.length === 0}>
-              {syncing ? <><RefreshCw size={14} className="spin" /> Syncing...</> : `Sync Selected (${selectedIds.length})`}
-            </button>
-          </div>
+
+          {!connected && (
+            <div className="sources-empty-state">
+              <p>Connect Google Drive to load and synchronize your files.</p>
+            </div>
+          )}
+          {notice && <p className="notice">{notice}</p>}
+          {connected && loading && (
+            <div className="sources-empty-state">
+              <p>Loading source list from Google Drive...</p>
+            </div>
+          )}
+          {connected && !loading && files.length === 0 && (
+            <div className="sources-empty-state">
+              <p>No supported files found in Drive.</p>
+            </div>
+          )}
+
+          {connected && !loading && files.length > 0 && (
+            <ul className="source-list">
+              {files.map((file) => {
+                const selected = selectedIds.includes(file.id)
+                const indexed = indexedSourceKeys.has(driveSourceKey(file.name))
+
+                return (
+                  <li key={file.id} className="source-row" onClick={() => toggleSelection(file.id)}>
+                    <div className="source-main">
+                      <input
+                        type="checkbox"
+                        checked={selected}
+                        onChange={() => toggleSelection(file.id)}
+                        onClick={(event) => event.stopPropagation()}
+                      />
+                      <div className="source-icon">
+                        {file.mimeType === 'application/pdf' ? <FileText size={18} /> : <Database size={18} />}
+                      </div>
+                      <div className="source-info">
+                        <strong>{file.name}</strong>
+                        <small>{file.mimeType}</small>
+                      </div>
+                    </div>
+                    <div className={`status ${indexed ? 'ok' : 'pending'}`}>
+                      {indexed ? 'Indexed' : 'Pending'}
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          )}
         </div>
-
-        {!connected && <p className="notice">Connect Google Drive to load sources.</p>}
-        {notice && <p className="notice">{notice}</p>}
-        {connected && loading && <p className="notice">Loading source list...</p>}
-        {connected && !loading && files.length === 0 && <p className="notice">No supported files found in Drive.</p>}
-
-        {connected && !loading && (
-          <ul className="source-list">
-            {files.map((file) => {
-              const selected = selectedIds.includes(file.id)
-              const indexed = indexedSourceKeys.has(driveSourceKey(file.name))
-
-              return (
-                <li key={file.id} className="source-row" onClick={() => toggleSelection(file.id)}>
-                  <div className="source-main">
-                    <input
-                      type="checkbox"
-                      checked={selected}
-                      onChange={() => toggleSelection(file.id)}
-                      onClick={(event) => event.stopPropagation()}
-                    />
-                    <div className="source-icon">
-                      {file.mimeType === 'application/pdf' ? <FileText size={18} /> : <Database size={18} />}
-                    </div>
-                    <div>
-                      <strong>{file.name}</strong>
-                      <small>{file.mimeType}</small>
-                    </div>
-                  </div>
-                  <div className={`status ${indexed ? 'ok' : 'pending'}`}>
-                    {indexed ? 'Indexed' : 'Pending'}
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        )}
       </section>
 
     </section>
