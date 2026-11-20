@@ -546,18 +546,43 @@ function DataPage({ onToast }) {
 
       <div className="data-grid">
         <article className="panel connect-drive">
-          <img src="/icons/Gdrive.png" alt="Google Drive" className="connect-drive-icon" />
-          <h3>Connect Google Drive</h3>
-          <p>Sync folders or selected files directly into your retrieval archive.</p>
-          {!connected && <button className="btn-primary-solid" onClick={connectDrive}>Connect</button>}
-          {connected && (
-            <>
-              <button className="btn-outline" onClick={refreshFiles} disabled={loading}>Refresh Files</button>
-              <button className="btn-outline" onClick={disconnect} disabled={disconnecting}>
-                {disconnecting ? 'Disconnecting...' : 'Disconnect'}
+          <div className="connect-drive-center">
+            <div className="connect-drive-icon-wrap" aria-hidden="true">
+              <img src="/icons/Gdrive.png" alt="Google Drive" className="connect-drive-icon" />
+            </div>
+
+            <h3 className="connect-drive-title">Connect Google Drive</h3>
+            <p className="connect-drive-subtitle">Sync folders or selected files directly into your retrieval archive.</p>
+
+            {!connected ? (
+              <button
+                type="button"
+                className="connect-drive-btn"
+                onClick={connectDrive}
+              >
+                Connect
               </button>
-            </>
-          )}
+            ) : (
+              <div className="connect-drive-actions">
+                <button
+                  type="button"
+                  className="connect-drive-btn secondary"
+                  onClick={refreshFiles}
+                  disabled={loading}
+                >
+                  {loading ? 'Refreshing...' : 'Refresh Files'}
+                </button>
+                <button
+                  type="button"
+                  className="connect-drive-btn secondary danger"
+                  onClick={disconnect}
+                  disabled={disconnecting}
+                >
+                  {disconnecting ? 'Disconnecting...' : 'Disconnect'}
+                </button>
+              </div>
+            )}
+          </div>
         </article>
 
         <article
