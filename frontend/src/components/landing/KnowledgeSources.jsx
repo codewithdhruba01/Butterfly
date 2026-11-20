@@ -10,7 +10,7 @@ const SOURCES = [
   { name: 'CSV Files', icon: '/icons/csv.png' },
 ]
 
-export default function KnowledgeSourcesMarquee() {
+export default function KnowledgeSources() {
   // Duplicate array 3 times for completely seamless, gap-free infinite scrolling
   const duplicatedSources = [...SOURCES, ...SOURCES, ...SOURCES]
 

@@ -74,7 +74,7 @@ import { useI18n } from './lib/i18n.jsx'
 import { parseMarkdownTable } from './lib/markdownTable.js'
 import useHomepageReveal from './lib/useHomepageReveal.js'
 import ctaTexture from './assets/cta-texture.webp'
-import KnowledgeSourcesMarquee from './components/landing/KnowledgeSourcesMarquee.jsx'
+import KnowledgeSources from './components/landing/KnowledgeSources.jsx'
 import ServicesSection from './components/landing/ServicesSection.jsx'
 import FeatureSection from './components/landing/FeatureSection.jsx'
 import Workplace from './components/landing/Workplace.jsx'
@@ -390,7 +390,7 @@ function HomePage() {
           </div>
         </div>
         <p className="built-label">Built for your</p>
-        <KnowledgeSourcesMarquee />
+        <KnowledgeSources />
       </section>
 
       {/* Services Section */}
