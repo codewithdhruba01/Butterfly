@@ -9,11 +9,10 @@ import {
   Copy,
   Database,
   FileText,
-  Globe,
   MessageSquare,
   PanelLeft,
+  Plus,
   Search,
-  ShieldCheck,
   Sparkles,
   SquarePen,
   ThumbsDown,
@@ -337,9 +336,6 @@ export default function Workplace() {
                 <span className="chat-status-pill">
                   <Zap size={11} className="pill-icon" /> {active.latency}
                 </span>
-                <span className="chat-status-pill chat-status-pill-verified">
-                  <ShieldCheck size={11} className="pill-icon" /> 100% Grounded
-                </span>
               </div>
             </div>
 
@@ -359,6 +355,9 @@ export default function Workplace() {
                   <div className="premium-user-message">
                     <span className="user-message-tag">Query</span>
                     <p>{active.question}</p>
+                  </div>
+                  <div className="premium-user-avatar" title="Dhrubaraj" aria-hidden="true">
+                    <span>D</span>
                   </div>
                 </div>
 
@@ -484,26 +483,9 @@ export default function Workplace() {
 
           {/* Bottom Interactive Controls */}
           <div className="premium-chat-controls">
-            <div className="premium-suggestions-header">
-              <span className="suggestions-label">Explore sample prompts</span>
-            </div>
-            <div className="premium-suggestions" aria-label="Sample questions">
-              {conversations.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={item.id === active.id ? 'active' : ''}
-                  onClick={() => selectConversation(item.id)}
-                >
-                  <span className="suggestion-bullet">✦</span>
-                  <span className="suggestion-text">{item.label}</span>
-                </button>
-              ))}
-            </div>
-
             <form className="premium-demo-composer" onSubmit={submitDemo}>
               <div className="composer-search-icon" aria-hidden="true">
-                <Globe size={16} />
+                <Plus size={18} />
               </div>
               <input
                 value={draft}
