@@ -61,6 +61,8 @@ The React client talks to FastAPI through `/api`. In production, a Cloudflare Pa
 
 ## Quickstart
 
+> 📖 **Detailed Step-by-Step Guide**: For a beginner-friendly walkthrough covering Google OAuth credentials, Google Drive sync, and complete local installation, see **[SETUP_GUIDE.md](SETUP_GUIDE.md)**.
+
 ### Requirements
 
 - Python 3.13
