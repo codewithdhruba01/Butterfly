@@ -624,7 +624,7 @@ function DataPage({ onToast }) {
           </div>
 
           <div className="upload-card-footer">
-            <span className="upload-formats-note">PDF, DOCX, TXT up to 50 MB</span>
+            <span className="upload-formats-note">PDF, DOCX, TXT</span>
             <span className="upload-privacy-note">
               <CircleDot size={12} className="upload-privacy-icon" />
               <span>Stays on your device, never uploaded</span>
@@ -699,20 +699,30 @@ function DataPage({ onToast }) {
       </div>
 
       <section className="indexed-section">
-        <div className="indexed-head">
-          <div>
-            <h2>Already Indexed</h2>
-            <p>Manage sources currently stored in your vector database.</p>
+        <div className="indexed-sources-box">
+          <div className="indexed-box-header">
+            <div className="indexed-box-title-group">
+              <div className="indexed-box-icon-wrap" aria-hidden="true">
+                <Database size={20} strokeWidth={2.2} className="indexed-box-icon" />
+              </div>
+              <div>
+                <h2 className="indexed-box-title">Already Indexed</h2>
+                <p className="indexed-box-subtitle">Manage sources currently stored in your vector database.</p>
+              </div>
+            </div>
+            {indexedSources.length > 0 && (
+              <span className="indexed-count-badge">
+                <CircleDot size={10} className="indexed-count-dot" />
+                {indexedSources.length} {indexedSources.length === 1 ? 'source' : 'sources'}
+              </span>
+            )}
           </div>
-        </div>
 
-        {indexedSources.length === 0 && (
-          <p className="notice">No sources indexed yet.</p>
-        )}
-
-        {indexedSources.length > 0 && (
-          <div className="indexed-sources-box">
-            <p className="indexed-meta">{indexedSources.length} unique source(s) already indexed.</p>
+          {indexedSources.length === 0 ? (
+            <div className="indexed-empty-state">
+              <p>No sources indexed yet. Upload documents or add a website URL above to get started.</p>
+            </div>
+          ) : (
             <ul className="indexed-sources-list">
               {indexedSources.map((item) => (
                 <li key={item.key}>
@@ -721,7 +731,8 @@ function DataPage({ onToast }) {
                     <span className="indexed-name">{item.source}</span>
                   </div>
                   <button
-                    className="btn-outline indexed-remove"
+                    type="button"
+                    className="indexed-remove"
                     onClick={() => removeIndexedSource(item)}
                     disabled={removingKey === item.key}
                   >
@@ -730,8 +741,8 @@ function DataPage({ onToast }) {
                 </li>
               ))}
             </ul>
-          </div>
-        )}
+          )}
+        </div>
       </section>
 
       <section className="sources-section">
