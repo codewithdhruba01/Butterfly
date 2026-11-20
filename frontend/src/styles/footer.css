@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Site Footer (Card Design with Horizon Glow)
+   ========================================================================== */
+
+.site-footer {
+  width: 100%;
+  background: #000000;
+  padding: 16px 20px 32px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin-top: auto;
+  border: none !important;
+  border-top: none !important;
+}
+
+.footer-card {
+  width: min(1480px, 100%);
+  min-height: clamp(560px, 55vw, 680px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: clamp(52px, 5.5vw, 76px) clamp(36px, 5.5vw, 72px) clamp(14px, 1.8vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #090909;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Ambient horizon glow — soft, atmospheric warm tone */
+.footer-card::before {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: -10%;
+  right: -10%;
+  height: 58%;
+  background: radial-gradient(ellipse 80% 100% at 50% 100%, rgba(200, 95, 42, 0.7) 0%, rgba(165, 72, 28, 0.42) 40%, rgba(70, 24, 10, 0.12) 72%, transparent 100%);
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Redesigned Center Navigation Section (Reference Image) */
+.footer-ref-section {
+  position: relative;
+  z-index: 5;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 920px;
+}
+
+/* Centered Logo Badge */
+.footer-ref-logo-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #141416;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.footer-ref-logo-img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Centered Heading */
+.footer-ref-heading {
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(1.85rem, 3.2vw, 2.45rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+  margin: 0 auto 26px !important;
+  text-align: center !important;
+  max-width: 620px !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+
+/* Subscribe Pill Form */
+.footer-subscribe-form {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 410px;
+  height: 48px;
+  margin: 0 auto clamp(32px, 4vw, 44px);
+  background: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  padding: 4px 5px 4px 18px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.footer-subscribe-form:focus-within {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.footer-subscribe-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  padding: 0;
+}
+
+.footer-subscribe-input::placeholder {
+  color: #71717a;
+}
+
+.footer-subscribe-btn {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: none;
+  border-radius: 9999px;
+  padding: 9px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.footer-subscribe-btn:hover {
+  background-color: #f4f4f5;
+  transform: scale(1.02);
+}
+
+.footer-subscribe-btn:active {
+  transform: scale(0.98);
+}
+
+/* Nav Links - 2 Rows */
+.footer-ref-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.footer-ref-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+}
+
+.footer-ref-link {
+  color: #ededed;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(13px, 1.1vw, 14px);
+  font-weight: 500;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-ref-link:hover {
+  background-color: #27272a;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Huge watermark brand sitting comfortably lower in the glowing horizon band */
+.footer-watermark-brand {
+  position: absolute;
+  bottom: clamp(-20px, -1.5vw, -4px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  line-height: 1.1;
+  overflow: visible;
+  padding-bottom: 0;
+}
+
+.footer-watermark-brand span {
+  display: block;
+  font-family: 'Open Runde Semibold', 'Open Runde', 'Inter', -apple-system, sans-serif;
+  font-size: clamp(4.5rem, 15vw, 14rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  color: rgba(255, 220, 205, 0.22);
+  text-shadow: 0 0 35px rgba(200, 95, 42, 0.18);
+  mix-blend-mode: overlay;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Bottom copyright row */
+.footer-bottom-row {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4px;
+  text-align: center;
+}
+
+.footer-copyright {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(12px, 1vw, 13.5px);
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+/* Responsive Mobile & Tablet — Completely Centered & Balanced */
+@media (max-width: 768px) {
+  .site-footer {
+    padding: 12px 14px 24px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .footer-card {
+    border-radius: 22px;
+    padding: 38px 20px 14px;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-sizing: border-box;
+  }
+
+  /* Center Navigation (Ref Section) */
+  .footer-center-nav {
+    width: 100%;
+    margin: 0 auto clamp(16px, 2.5vw, 24px);
+    transform: none;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-ref-heading {
+    font-size: clamp(1.45rem, 5vw, 1.85rem) !important;
+    margin-bottom: 20px !important;
+  }
+
+  .footer-ref-logo-badge {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 18px;
+  }
+
+  .footer-subscribe-form {
+    max-width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .footer-ref-row {
+    gap: 6px 8px;
+  }
+
+  .footer-ref-link {
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+
+  /* Butterfly watermark positioned comfortably above Copyright section with reduced gap to nav */
+  .footer-watermark-brand {
+    bottom: clamp(14px, 3vw, 24px);
+    padding-bottom: 0;
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .footer-watermark-brand span {
+    font-size: clamp(3rem, 16vw, 4.6rem);
+    line-height: 1.05;
+    text-align: center;
+  }
+
+  .footer-bottom-row {
+    padding-top: 6px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border-top: none !important;
+  }
+
+  .footer-copyright {
+    text-align: center;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-card {
+    padding: 32px 16px 12px;
+    min-height: 480px;
+  }
+
+  .footer-center-nav {
+    margin: 12px auto 8px;
+    transform: none;
+  }
+
+  .footer-ref-row {
+    gap: 5px 6px;
+  }
+
+  .footer-ref-link {
+    font-size: 12.5px;
+    padding: 5px 10px;
+  }
+
+  .footer-watermark-brand {
+    bottom: clamp(12px, 3vw, 20px);
+  }
+
+  .footer-watermark-brand span {
+    font-size: clamp(2.6rem, 15vw, 3.4rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .footer-card {
+    padding: 28px 12px 10px;
+    min-height: 450px;
+  }
+
+  .footer-center-nav {
+    margin: 10px auto 6px;
+    transform: none;
+  }
+
+  .footer-ref-row {
+    gap: 6px 10px;
+  }
+
+  .footer-ref-link {
+    font-size: 12px;
+  }
+
+  .footer-watermark-brand {
+    bottom: 12px;
+  }
+}
