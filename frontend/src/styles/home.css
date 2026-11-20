@@ -2326,7 +2326,7 @@ section {
 }
 
 .footer-card {
-  width: min(1360px, 100%);
+  width: min(1480px, 100%);
   min-height: clamp(560px, 55vw, 680px);
   border-radius: 28px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -2374,18 +2374,12 @@ section {
   height: 52px;
   border-radius: 14px;
   background: #141416;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 22px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.footer-ref-logo-badge:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .footer-ref-logo-img {
@@ -2485,23 +2479,28 @@ section {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px 28px;
+  gap: 8px 10px;
 }
 
 .footer-ref-link {
   color: #ededed;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(13.5px, 1.1vw, 14.5px);
+  font-size: clamp(13px, 1.1vw, 14px);
   font-weight: 500;
   text-decoration: none;
   letter-spacing: -0.01em;
-  transition: color 0.2s ease, opacity 0.2s ease;
-  opacity: 0.92;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  background-color: transparent;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .footer-ref-link:hover {
+  background-color: #27272a;
   color: #ffffff;
-  opacity: 1;
   text-decoration: none;
 }
 
@@ -2603,11 +2602,12 @@ section {
   }
 
   .footer-ref-row {
-    gap: 8px 18px;
+    gap: 6px 8px;
   }
 
   .footer-ref-link {
     font-size: 13px;
+    padding: 6px 12px;
   }
 
   /* Butterfly watermark positioned comfortably above Copyright section with reduced gap to nav */
@@ -2653,11 +2653,12 @@ section {
   }
 
   .footer-ref-row {
-    gap: 6px 14px;
+    gap: 5px 6px;
   }
 
   .footer-ref-link {
     font-size: 12.5px;
+    padding: 5px 10px;
   }
 
   .footer-watermark-brand {
