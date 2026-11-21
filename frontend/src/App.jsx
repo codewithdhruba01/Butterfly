@@ -1,5 +1,5 @@
 import ResponseActions from './components/ResponseActions.jsx'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Lenis from 'lenis'
 import { HugeiconsIcon } from '@hugeicons/react'
@@ -21,7 +21,9 @@ import {
   Info,
   Link2,
   LogOut,
+  Maximize2,
   Menu,
+  Minimize2,
   MessageSquare,
   MessageSquareHeart,
   Mic,
@@ -1193,6 +1195,69 @@ export function ChatPage({ user, onUserChange, onToast }) {
   const { t } = useI18n()
   const [isListening, setIsListening] = useState(false)
   const recognitionRef = useRef(null)
+  const textareaRef = useRef(null)
+  const [isMultiline, setIsMultiline] = useState(false)
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  useLayoutEffect(() => {
+    const el = textareaRef.current
+    if (!el) return
+
+    if (isExpanded) {
+      el.style.height = ''
+      return
+    }
+
+    if (!input || input.trim() === '') {
+      setIsMultiline(false)
+      el.style.height = ''
+      return
+    }
+
+    el.style.height = 'auto'
+    const scrollH = el.scrollHeight
+    const hasNewline = input.includes('\n')
+
+    let shouldMulti = isMultiline
+    if (!isMultiline) {
+      if (hasNewline || scrollH > 38 || input.length > 70) {
+        shouldMulti = true
+      }
+    } else {
+      if (!hasNewline && input.length < 50 && scrollH <= 38) {
+        shouldMulti = false
+      }
+    }
+
+    setIsMultiline(shouldMulti)
+
+    if (shouldMulti) {
+      const newHeight = Math.min(Math.max(scrollH, 56), 200)
+      el.style.height = `${newHeight}px`
+    } else {
+      el.style.height = ''
+    }
+  }, [input, isMultiline, isExpanded])
+
+  useEffect(() => {
+    if (!isExpanded) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setIsExpanded(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isExpanded])
+
+  const handleComposerKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault()
+      if (!loading && input.trim()) {
+        sendMessage(e)
+      }
+    }
+  }
 
   const toggleVoiceInput = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
@@ -1757,6 +1822,9 @@ export function ChatPage({ user, onUserChange, onToast }) {
       try { await addGuidedIndexMessage(text, targetThreadId) }
       finally { setLoading(false) }
       setInput('')
+      setIsMultiline(false)
+      setIsExpanded(false)
+      if (textareaRef.current) textareaRef.current.style.height = ''
       setError('')
       return
     }
@@ -1789,6 +1857,9 @@ export function ChatPage({ user, onUserChange, onToast }) {
       messages: [...thread.messages, userMessage, assistantMessage],
     }))
     setInput('')
+    setIsMultiline(false)
+    setIsExpanded(false)
+    if (textareaRef.current) textareaRef.current.style.height = ''
     setLoading(true)
     setError('')
     const controller = new AbortController()
@@ -2489,7 +2560,20 @@ export function ChatPage({ user, onUserChange, onToast }) {
                   <ArrowDown size={15} strokeWidth={2.2} />
                 </button>
               )}
-              <form className="chat-input-row" onSubmit={sendMessage}>
+              {isExpanded && (
+                <div
+                  className="chat-expand-backdrop"
+                  onClick={() => setIsExpanded(false)}
+                  aria-label="Close expanded prompt"
+                />
+              )}
+              {isExpanded && (
+                <div className="chat-input-row-placeholder" aria-hidden="true" />
+              )}
+              <form
+                className={`chat-input-row ${isMultiline ? 'is-multiline' : ''} ${isExpanded ? 'is-expanded' : ''}`}
+                onSubmit={sendMessage}
+              >
                 <button
                   type="button"
                   className="prompt-tool-btn"
@@ -2497,13 +2581,29 @@ export function ChatPage({ user, onUserChange, onToast }) {
                   onClick={() => setSourceModalOpen(true)}
                   title="Add documents or links"
                 >
-                  <Plus size={19} />
+                  <Plus size={20} />
                 </button>
-                <input
-                  value={input}
-                  onChange={(event) => setInput(event.target.value)}
-                  placeholder={t('askAnything') || 'Ask anything...'}
-                />
+                <div className="chat-textarea-container">
+                  <textarea
+                    ref={textareaRef}
+                    value={input}
+                    onChange={(event) => setInput(event.target.value)}
+                    onKeyDown={handleComposerKeyDown}
+                    placeholder={t('askAnything') || 'Ask anything...'}
+                    rows={1}
+                  />
+                  {(isMultiline || isExpanded) && (
+                    <button
+                      type="button"
+                      className="chat-expand-btn"
+                      aria-label={isExpanded ? 'Collapse prompt' : 'Expand prompt'}
+                      title={isExpanded ? 'Collapse' : 'Expand'}
+                      onClick={() => setIsExpanded((prev) => !prev)}
+                    >
+                      {isExpanded ? <Minimize2 size={16} /> : <Maximize2 size={13} />}
+                    </button>
+                  )}
+                </div>
                 <div className="chat-input-right-tools">
                   <div className="source-dropdown" ref={sourceDropdownRef}>
                     <button
