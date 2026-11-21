@@ -7,7 +7,7 @@ import DocsPage from '../../../frontend/src/components/DocsPage.jsx'
 describe('documentation page', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('renders product documentation and filters its navigation', () => {
+  it('renders product documentation and navigates sections', () => {
     class Observer {
       observe() {}
       disconnect() {}
@@ -20,9 +20,8 @@ describe('documentation page', () => {
     expect(screen.getByRole('heading', { name: 'Contributing' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Code of Conduct' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Documentation' })).toBeTruthy()
-
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search documentation' }), { target: { value: 'Google Drive' } })
     expect(screen.getByRole('link', { name: 'Google Drive' })).toBeTruthy()
-    expect(screen.queryByRole('link', { name: 'Quickstart' })).toBeNull()
+    expect(screen.getByRole('link', { name: 'Installation' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Quickstart' })).toBeTruthy()
   })
 })

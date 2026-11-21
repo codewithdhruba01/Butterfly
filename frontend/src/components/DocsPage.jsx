@@ -9,7 +9,6 @@ import {
   Edit3,
   ExternalLink,
   MessageSquare,
-  Search,
   Share2,
 } from 'lucide-react'
 
@@ -66,7 +65,6 @@ function extractHeadings(markdownText) {
 export default function DocsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const currentDocId = searchParams.get('doc') || 'introduction'
-  const [searchQuery, setSearchQuery] = useState('')
   const [copied, setCopied] = useState(false)
   const [activeHeading, setActiveHeading] = useState('philosophy')
   const [activeTheme, setActiveTheme] = useState('default')
@@ -78,17 +76,6 @@ export default function DocsPage() {
   const headings = useMemo(() => {
     return extractHeadings(activeDoc.content)
   }, [activeDoc.content])
-
-  const filteredDocs = useMemo(() => {
-    if (!searchQuery.trim()) return DOCS
-    const q = searchQuery.toLowerCase()
-    return DOCS.filter(
-      (doc) =>
-        doc.title.toLowerCase().includes(q) ||
-        doc.subtitle.toLowerCase().includes(q) ||
-        doc.content.toLowerCase().includes(q),
-    )
-  }, [searchQuery])
 
   useEffect(() => {
     if (headings.length > 0) {
@@ -145,24 +132,9 @@ export default function DocsPage() {
             Column 1: Left Topic Sections (Independent Scroll, No Scrollbars)
             ========================================================================== */}
         <aside className="docs-col-left" aria-label="Sections navigation">
-          {/* Search Bar */}
-          <div className="docs-search-container">
-            <div className="docs-search-box">
-              <Search size={13} className="text-zinc-500" aria-hidden="true" />
-              <input
-                type="search"
-                role="searchbox"
-                aria-label="Search documentation"
-                placeholder="Search..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-            </div>
-          </div>
-
           <div className="docs-section-heading">Sections</div>
           <ul className="docs-nav-list">
-            {filteredDocs.map((doc) => {
+            {DOCS.map((doc) => {
               const isActive = activeDoc.id === doc.id
               return (
                 <li key={doc.id}>
