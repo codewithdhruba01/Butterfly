@@ -2,8 +2,7 @@
 /* The editorial serif belongs only to the primary headings on the homepage.
    Product UI, legal pages, cards, modals, and chat keep the interface font. */
 .hero-section h1,
-.bento-section .section-head-dark>h2,
-.cta-section>h2{font-family:var(--heading-font)!important}
+.bento-section .section-head-dark>h2{font-family:var(--heading-font)!important}
 
 .faq-root-section .faq-headline,
 .feature-showcase-section .feature-header h2,

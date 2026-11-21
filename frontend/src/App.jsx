@@ -82,7 +82,7 @@ import SettingsModal from './components/SettingsModal.jsx'
 import { useI18n } from './lib/i18n.jsx'
 import { parseMarkdownTable } from './lib/markdownTable.js'
 import useHomepageReveal from './lib/useHomepageReveal.js'
-import ctaTexture from './assets/cta-texture.webp'
+import IntegrationCTA from './components/landing/IntegrationCTA.jsx'
 import KnowledgeSources from './components/landing/KnowledgeSources.jsx'
 import ServicesSection from './components/landing/ServicesSection.jsx'
 import FeatureSection from './components/landing/FeatureSection.jsx'
@@ -244,14 +244,8 @@ function HomePage() {
       {/* 7. Frequently Asked Questions */}
       <FrequentlyAskedQuestions />
 
-      {/* 8. Final CTA (Dark Texture) */}
-      <section className="cta-section" data-nav-theme="dark" style={{ '--cta-image': `url(${ctaTexture})` }}>
-        <h2>Turn your knowledge into answers</h2>
-        <div className="cta-actions">
-          <Link className="btn-primary-solid" to="/data">Get Started Now</Link>
-          <Link className="btn-outline" to="/chat">Request Demo</Link>
-        </div>
-      </section>
+      {/* 8. Final CTA - All types of integration */}
+      <IntegrationCTA />
 
       <Footer />
     </div>
