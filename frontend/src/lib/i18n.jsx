@@ -5,6 +5,7 @@ export const TRANSLATIONS = {
     // Sidebar
     newChat: 'New Chat',
     connectApps: 'Connect Apps',
+    plugins: 'Plugins',
     yourChats: 'Your chats',
     pinnedChats: 'Pinned',
     noChats: 'No chats yet',
@@ -102,6 +103,7 @@ export const TRANSLATIONS = {
     // Sidebar
     newChat: 'Nuevo chat',
     connectApps: 'Conectar apps',
+    plugins: 'Plugins',
     yourChats: 'Tus conversaciones',
     pinnedChats: 'Fijados',
     noChats: 'Sin conversaciones aún',
@@ -199,6 +201,7 @@ export const TRANSLATIONS = {
     // Sidebar
     newChat: 'Nouvelle discussion',
     connectApps: 'Connecter des applis',
+    plugins: 'Extensions',
     yourChats: 'Vos discussions',
     pinnedChats: 'Épinglés',
     noChats: 'Aucune discussion',
@@ -296,6 +299,7 @@ export const TRANSLATIONS = {
     // Sidebar
     newChat: 'Neuer Chat',
     connectApps: 'Apps verbinden',
+    plugins: 'Plugins',
     yourChats: 'Ihre Chats',
     pinnedChats: 'Angepinnt',
     noChats: 'Noch keine Chats',
@@ -393,6 +397,7 @@ export const TRANSLATIONS = {
     // Sidebar
     newChat: 'नई बातचीत',
     connectApps: 'ऐप्स कनेक्ट करें',
+    plugins: 'प्लगइन्स',
     yourChats: 'आपकी बातचीत',
     pinnedChats: 'पिन की गई बातचीत',
     noChats: 'अभी कोई बातचीत नहीं',

@@ -6,6 +6,7 @@ import { HugeiconsIcon } from '@hugeicons/react'
 import { LayoutAlignLeftIcon, LayoutAlignRightIcon } from '@hugeicons/core-free-icons'
 import {
   ArrowUp,
+  Blocks,
   Check,
   ChevronDown,
   ChevronRight,
@@ -92,6 +93,7 @@ import LegalPage from './components/LegalPage.jsx'
 import DocsPage from './components/DocsPage.jsx'
 import ChatErrorBoundary from './components/ChatErrorBoundary.jsx'
 import UserAvatar from './components/UserAvatar.jsx'
+import PluginsPage from './components/PluginsPage.jsx'
 import Footer from './components/Footer.jsx'
 import Navbar from './layout/Navbar.jsx'
 
@@ -547,8 +549,40 @@ function DataPage({ onToast }) {
   return (
     <section className="data-page">
       <header className="data-header">
-        <span>Ingestion Engine</span>
-        <h1>Data Sources.</h1>
+        <div className="data-header-content">
+          <div className="data-kicker">
+            <Database size={14} className="data-kicker-icon" />
+            <span>Knowledge Base & Grounding</span>
+          </div>
+          <h1>Data Center & Sources</h1>
+          <p>
+            Connect cloud repositories, upload local documents, and index web URLs to ground Butterfly responses on verified private knowledge.
+          </p>
+          <div className="data-header-pills">
+            <div className="data-header-pill">
+              <FolderSync size={13} />
+              <span>Google Drive Sync</span>
+            </div>
+            <div className="data-header-pill">
+              <Upload size={13} />
+              <span>Document Uploads</span>
+            </div>
+            <div className="data-header-pill">
+              <Globe size={13} />
+              <span>Web Crawling</span>
+            </div>
+            <div className="data-header-pill data-header-pill-shield">
+              <Shield size={13} />
+              <span>Private Vector Storage</span>
+            </div>
+            {indexedSources.length > 0 && (
+              <div className="data-header-pill data-header-pill-live">
+                <CircleDot size={10} className="pulse-dot" />
+                <span>{indexedSources.length} Active {indexedSources.length === 1 ? 'Source' : 'Sources'}</span>
+              </div>
+            )}
+          </div>
+        </div>
       </header>
 
       <div className="data-grid">
@@ -1434,7 +1468,9 @@ export function ChatPage({ user, onUserChange, onToast }) {
     ? 'data'
     : location.pathname.endsWith('/apps')
       ? 'apps'
-      : 'chat'
+      : location.pathname.endsWith('/plugins')
+        ? 'plugins'
+        : 'chat'
 
   const requestedThreadId = useMemo(
     () => new URLSearchParams(location.search).get('thread'),
@@ -2290,6 +2326,16 @@ export function ChatPage({ user, onUserChange, onToast }) {
             <Cloud size={17} />
           </button>
 
+          <button
+            className={`rail-icon-btn ${appView === 'plugins' ? 'active' : ''}`}
+            type="button"
+            onClick={() => navigate('/chat/plugins')}
+            aria-label={t('plugins') || 'Plugins'}
+            title={t('plugins') || 'Plugins'}
+          >
+            <Blocks size={17} />
+          </button>
+
           <div
             className="rail-spacer"
             onClick={() => setSidebarCollapsed(false)}
@@ -2369,6 +2415,9 @@ export function ChatPage({ user, onUserChange, onToast }) {
             </button>
             <button className={`history-btn ${appView === 'apps' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/apps')}>
               <Cloud size={18} /> <span>{t('connectApps') || 'Connect Apps'}</span>
+            </button>
+            <button className={`history-btn ${appView === 'plugins' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/plugins')}>
+              <Blocks size={18} /> <span>{t('plugins') || 'Plugins'}</span>
             </button>
           </div>
 
@@ -2605,6 +2654,12 @@ export function ChatPage({ user, onUserChange, onToast }) {
             <button className="btn-primary-solid" type="button" onClick={() => navigate('/chat/data')}>
               Open Data Center
             </button>
+          </div>
+        )}
+
+        {appView === 'plugins' && (
+          <div className="embedded-plugins-view">
+            <PluginsPage onToast={onToast} />
           </div>
         )}
 
@@ -3290,6 +3345,7 @@ export default function App() {
           <Route path="/terms" element={<LegalPage kind="terms" />} />
           <Route path="/cookies" element={<LegalPage kind="cookies" />} />
           <Route path="/data" element={<Navigate to="/chat/data" replace />} />
+          <Route path="/plugins" element={<Navigate to="/chat/plugins" replace />} />
           <Route
             path="/chat/*"
             element={(
