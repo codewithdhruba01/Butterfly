@@ -678,8 +678,10 @@
 }
 
 .embedded-data-center {
-  min-height: 100%;
-  padding: 24px 0 60px;
+  width: 100% !important;
+  min-height: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
 }
 
 .connect-apps-view {
@@ -1579,7 +1581,7 @@
   max-width: 100vw !important;
   min-height: 100vh !important;
   height: 100vh !important;
-  background: #000000 !important;
+  background: #131314 !important;
   color: #efede8 !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
@@ -1604,9 +1606,8 @@
   box-sizing: border-box !important;
 }
 
-.chat-sidebar,
 .chat-canvas {
-  background: #000000 !important;
+  background: #131314 !important;
 }
 
 .chat-sidebar {
@@ -2153,9 +2154,9 @@
   padding-bottom: 28px;
 }
 
-/* Chat Canvas - Pure Black */
+/* Chat Canvas - Gemini Dark #131314 */
 .chat-canvas {
-  background: #000000 !important;
+  background: #131314 !important;
   color: #ececec;
   height: 100vh;
   display: flex;
@@ -3381,7 +3382,7 @@
   transform: none !important;
   z-index: 20 !important;
   padding: 0 0 12px !important;
-  background: #000000 !important;
+  background: #131314 !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -3395,7 +3396,7 @@
   left: 0;
   right: 0;
   height: 50px;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%);
+  background: linear-gradient(180deg, rgba(19, 19, 20, 0) 0%, #131314 100%);
   pointer-events: none;
 }
 
@@ -3553,14 +3554,22 @@
 .chat-page .embedded-data-center {
   width: 100% !important;
   min-height: 100% !important;
-  overflow: visible !important;
-  background: #000000 !important;
+  height: 100% !important;
+  overflow-y: auto !important;
+  background: #131314 !important;
+  color: #efede8 !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
 }
 
 .chat-page .embedded-data-center .data-page {
+  width: min(1080px, calc(100% - 64px)) !important;
+  max-width: 1080px !important;
   min-height: auto !important;
-  padding-bottom: 120px !important;
-  background: #000000 !important;
+  margin: 0 auto !important;
+  padding: 40px 0 80px !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
 }
 
 .connect-apps-view {
@@ -3588,12 +3597,12 @@
    experiments cannot mix a light canvas with dark message controls. */
 .chat-page .chat-canvas:not(.utility-view),
 .chat-page .chat-canvas.is-empty:not(.utility-view) {
-  background: #171717 !important;
+  background: #131314 !important;
   color: #ecebe8 !important;
 }
 
 .chat-page .chat-canvas:not(.utility-view) .chat-scroll-container {
-  background: #171717 !important;
+  background: #131314 !important;
   color: #ecebe8 !important;
 }
 
@@ -3621,7 +3630,7 @@
 }
 
 .chat-page .chat-canvas:not(.utility-view) .chat-composer-container {
-  background: #171717 !important;
+  background: #131314 !important;
   padding: 10px 0 12px !important;
   overflow: visible !important;
 }
@@ -3629,7 +3638,7 @@
 .chat-page .chat-canvas:not(.is-empty):not(.utility-view) .chat-composer-container::before {
   height: 64px !important;
   top: -64px !important;
-  background: linear-gradient(180deg, rgba(23, 23, 23, 0), #171717 86%) !important;
+  background: linear-gradient(180deg, rgba(19, 19, 20, 0), #131314 86%) !important;
 }
 
 .chat-page .chat-input-row {
@@ -3994,15 +4003,15 @@
 .chat-page .chat-canvas:not(.utility-view) .chat-scroll-container,
 .chat-page .chat-canvas:not(.utility-view) .chat-composer-container,
 .chat-page .chat-startup-state {
-  background: #000 !important;
+  background: #131314 !important;
 }
 
 .chat-page .chat-canvas:not(.is-empty):not(.utility-view) .chat-composer-container::before {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0), #000 86%) !important;
+  background: linear-gradient(180deg, rgba(19, 19, 20, 0), #131314 86%) !important;
 }
 
 .chat-page .retrieval-step-icon {
-  background: #000 !important;
+  background: #131314 !important;
 }
 
 .chat-page .chat-canvas.is-empty:not(.utility-view) .message-stack,

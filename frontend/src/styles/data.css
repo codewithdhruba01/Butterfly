@@ -1,7 +1,9 @@
 .data-page {
-  width: min(1220px, calc(100% - 48px));
+  width: min(1080px, calc(100% - 64px));
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 56px 0 80px;
+  padding: 40px 0 80px;
+  box-sizing: border-box;
 }
 
 .data-header {
@@ -1059,10 +1061,12 @@
 
 /* Embedded dark app treatment for /chat/data */
 .embedded-data-center .data-page {
-  width: min(1120px, calc(100% - 48px));
+  width: min(1080px, calc(100% - 64px));
+  max-width: 1080px;
   min-height: 100%;
   margin: 0 auto;
   padding: 40px 0 80px;
+  box-sizing: border-box;
   color: #efede8;
 }
 
@@ -1279,7 +1283,8 @@
 
 @media (max-width: 760px) {
   .embedded-data-center .data-page {
-    width: min(100% - 28px, 680px);
+    width: min(1080px, calc(100% - 32px));
+    padding: 24px 0 60px;
   }
 
   .embedded-data-center .data-grid {
@@ -1399,8 +1404,8 @@
 
 @media (max-width: 620px) {
   .data-page {
-    width: min(1220px, calc(100% - 30px));
-    padding-top: 42px;
+    width: min(1080px, calc(100% - 32px));
+    padding-top: 24px;
   }
 
   .url-row {

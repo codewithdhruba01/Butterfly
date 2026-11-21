@@ -554,7 +554,7 @@ function DataPage({ onToast }) {
             <Database size={14} className="data-kicker-icon" />
             <span>Knowledge Base & Grounding</span>
           </div>
-          <h1>Data Center & Sources</h1>
+          <h1>Knowledge Base & Sources</h1>
           <p>
             Connect cloud repositories, upload local documents, and index web URLs to ground Butterfly responses on verified private knowledge.
           </p>
@@ -3108,7 +3108,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 </div>
               </form>
 
-              <p className="chat-disclaimer">{t('disclaimer') || 'Butterfly can make mistakes. verify important info.'}</p>
+              <p className="chat-disclaimer">{t('disclaimer') || 'Butterfly.ai can make mistakes. Verify important info and sources.'}</p>
             </div>
           </>
         )}

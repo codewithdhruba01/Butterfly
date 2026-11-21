@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
 
     // Chat
     askAnything: 'Ask anything',
-    disclaimer: 'Butterfly synthesizes knowledge from your connected documents. Verify important info.',
+    disclaimer: 'Butterfly.ai can make mistakes. Verify important info and sources.',
     sources: 'Sources',
     allSources: 'All indexed sources',
     searchSources: 'Search indexed sources...',
@@ -115,7 +115,7 @@ export const TRANSLATIONS = {
 
     // Chat
     askAnything: 'Pregunta cualquier cosa',
-    disclaimer: 'Butterfly sintetiza conocimiento de tu Google Drive y documentos conectados. Verifica datos importantes.',
+    disclaimer: 'Butterfly puede cometer errores. Verifica la información importante y las fuentes.',
     sources: 'Fuentes',
     allSources: 'Todas las fuentes indexadas',
     searchSources: 'Buscar fuentes indexadas...',
@@ -213,7 +213,7 @@ export const TRANSLATIONS = {
 
     // Chat
     askAnything: 'Posez n’importe quelle question',
-    disclaimer: 'Butterfly synthétise les connaissances de votre Google Drive et documents connectés. Vérifiez les informations importantes.',
+    disclaimer: 'Butterfly peut faire des erreurs. Vérifiez les informations importantes et les sources.',
     sources: 'Sources',
     allSources: 'Toutes les sources indexées',
     searchSources: 'Rechercher des sources indexées...',
@@ -311,7 +311,7 @@ export const TRANSLATIONS = {
 
     // Chat
     askAnything: 'Fragen Sie alles',
-    disclaimer: 'Butterfly fasst Wissen aus Google Drive und Dokumenten zusammen. Überprüfen Sie wichtige Infos.',
+    disclaimer: 'Butterfly kann Fehler machen. Überprüfen Sie wichtige Informationen und Quellen.',
     sources: 'Quellen',
     allSources: 'Alle indexierten Quellen',
     searchSources: 'Indexierte Quellen durchsuchen...',
@@ -409,7 +409,7 @@ export const TRANSLATIONS = {
 
     // Chat
     askAnything: 'कुछ भी पूछें',
-    disclaimer: 'Butterfly आपके कनेक्टेड गूगल ड्राइव और दस्तावेज़ों से जानकारी संश्लेषित करता है। महत्वपूर्ण जानकारी सत्यापित करें।',
+    disclaimer: 'Butterfly से गलतियाँ हो सकती हैं। महत्वपूर्ण जानकारी और स्रोतों की पुष्टि अवश्य करें।',
     sources: 'स्रोत',
     allSources: 'सभी इंडेक्स किए गए स्रोत',
     searchSources: 'इंडेक्स किए गए स्रोत खोजें...',
