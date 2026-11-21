@@ -106,25 +106,6 @@
   font-weight: 500;
 }
 
-/* Themes buttons under Sections */
-.docs-theme-btn {
-  color: #71717a;
-  background: transparent !important;
-  border-color: transparent !important;
-}
-
-.docs-theme-btn:hover {
-  color: #fafafa !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-}
-
-.docs-theme-btn.active {
-  color: #fafafa !important;
-  font-weight: 600;
-  background: transparent !important;
-  border-color: transparent !important;
-}
-
 .docs-blue-dot {
   width: 7px;
   height: 7px;

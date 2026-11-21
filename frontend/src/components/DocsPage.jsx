@@ -39,12 +39,6 @@ const DOCS = [
   { id: 'changelog', title: 'Changelog', content: changelogDoc, subtitle: 'All notable updates, performance improvements, and releases.', hasDot: true },
 ]
 
-const THEMES = [
-  { id: 'default', label: 'Default' },
-  { id: 'catppuccin', label: 'Catppuccin' },
-  { id: 'dracula', label: 'Dracula' },
-]
-
 function extractHeadings(markdownText) {
   const lines = markdownText.split('\n')
   const headings = []
@@ -67,7 +61,6 @@ export default function DocsPage() {
   const currentDocId = searchParams.get('doc') || 'introduction'
   const [copied, setCopied] = useState(false)
   const [activeHeading, setActiveHeading] = useState('philosophy')
-  const [activeTheme, setActiveTheme] = useState('default')
 
   const activeDoc = useMemo(() => {
     return DOCS.find((d) => d.id === currentDocId) || DOCS[0]
@@ -149,21 +142,6 @@ export default function DocsPage() {
                 </li>
               )
             })}
-          </ul>
-
-          <div className="docs-section-heading">Themes</div>
-          <ul className="docs-nav-list docs-themes-list">
-            {THEMES.map((theme) => (
-              <li key={theme.id}>
-                <button
-                  type="button"
-                  onClick={() => setActiveTheme(theme.id)}
-                  className={`docs-nav-link docs-theme-btn ${activeTheme === theme.id ? 'active' : ''}`}
-                >
-                  {theme.label}
-                </button>
-              </li>
-            ))}
           </ul>
         </aside>
 
