@@ -30,7 +30,7 @@ Before setting up Butterfly, ensure your local development machine meets the fol
 Clone the official Butterfly repository to your machine and enter the project folder:
 
 ```bash
-git clone https://github.com/GitHpriyanshu23/Butterfly.git
+git clone https://github.com/codewithdhruba01/Butterfly.git
 cd Butterfly
 ```
 
@@ -49,7 +49,7 @@ Understanding the project structure makes development and troubleshooting straig
   - `ingestion_jobs.py`: Asynchronous background worker queue with stage-by-stage progress tracking.
 - **`pyproject.toml` & `uv.lock`**: Python dependency manifests, pinned versions, PyTorch CPU index, and dev dependency groups.
 
-## 2. Environment Configuration (.env)
+## 2. .env Configuration
 
 Butterfly reads all configuration parameters from a `.env` file located in the repository root. Create your `.env` from the provided example:
 
@@ -128,7 +128,7 @@ GOOGLE_REDIRECT_URI=http://localhost:8000/auth/callback
 - **`BUTTERFLY_SESSION_SECRET`**: Every authenticated session is signed via HMAC-SHA256 and stored in an `HttpOnly` cookie (`butterfly_session`). In production (`ENV=production`), the backend enforces that this secret must be at least 32 characters.
 - **`LLM_AGENTROUTER_FALLBACK_ENABLED`**: When set to `true`, if your primary provider is Google and rate limits or daily quotas are exceeded, the backend automatically cascades down to AgentRouter.
 
-## 3. Python Backend Installation & Activation
+## 3. Backend Installation
 
 The backend requires Python 3.13, FastAPI, Uvicorn, ChromaDB, SentenceTransformers, and LangChain document parsers.
 
@@ -182,7 +182,7 @@ Upon launching, the backend will:
 
 You can view the interactive OpenAPI documentation at **`http://localhost:8000/docs`**.
 
-## 4. React Frontend Installation & Development
+## 4. Frontend Installation
 
 Open a **separate terminal window** for the frontend (leave the backend terminal running).
 
@@ -216,7 +216,7 @@ In development, `frontend/vite.config.js` includes a proxy rule that routes all 
 
 Because of this built-in proxy, session cookies (`butterfly_session`) and CSRF tokens (`X-CSRF-Token`) work out of the box with zero CORS issues on localhost.
 
-## 5. Google OAuth & Google Drive Sync (Step-by-Step)
+## 5. Google OAuth & Google Drive Sync
 
 If you wish to enable **Google Sign-In** and **Google Drive synchronization**, follow these steps in Google Cloud Console:
 
@@ -268,7 +268,7 @@ GOOGLE_REDIRECT_URI=http://localhost:8000/auth/callback
 
 Restart your backend server so the new OAuth settings take effect.
 
-## 6. Verifying System Health & First Run
+## 6. Verify System Health
 
 Once both the backend and frontend are running, you can test and verify your installation:
 
@@ -301,24 +301,6 @@ npm --prefix frontend test
 
 All tests should pass cleanly.
 
-## 7. Docker Deployment (Optional)
-
-Butterfly includes a production-grade multi-stage `Dockerfile` and startup script `backend/start.sh`:
-
-```bash
-# 1. Build the backend Docker image:
-docker build -t butterfly-backend .
-
-# 2. Run the container with persistent storage mounted at /data:
-docker run -d \
-  --name butterfly \
-  -p 8000:7860 \
-  -v butterfly_data:/data \
-  --env-file .env \
-  butterfly-backend
-```
-
-The container runs as non-root user `butterfly` (UID 1000) with Python 3.13-slim, CPU-only PyTorch, built-in healthchecks on `/health/live`, and persistent storage at `/data`.
 
 ## 8. Common Troubleshooting & Diagnostics
 

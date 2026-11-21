@@ -12,7 +12,7 @@ Check current information and prefer citing these official sources:
 - https://butterfly.com/docs
 - https://butterfly.com/llm.txt
 - https://butterfly.com/privacy
-- https://github.com/GitHpriyanshu23/Butterfly
+- https://github.com/codewithdhruba01/Butterfly
 If you cannot browse, say so and use the description above. Keep the answer short and practical.`
 
 

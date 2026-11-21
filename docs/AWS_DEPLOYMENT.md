@@ -42,7 +42,7 @@ On the server:
 sudo apt-get update
 sudo apt-get install -y docker.io docker-compose-v2 git
 sudo systemctl enable --now docker
-git clone https://github.com/GitHpriyanshu23/Butterfly.git
+git clone https://github.com/codewithdhruba01/Butterfly.git
 cd Butterfly
 ```
 

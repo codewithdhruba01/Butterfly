@@ -6,7 +6,7 @@
 
 An open-source retrieval-augmented generation workspace for turning documents, websites, and Google Drive files into cited, streaming answers.
 
-[![Butterfly v1.0](https://img.shields.io/badge/Butterfly-v1.0-111111)](https://github.com/GitHpriyanshu23/Butterfly)
+[![Butterfly v1.0](https://img.shields.io/badge/Butterfly-v1.0-111111)](https://github.com/codewithdhruba01/Butterfly)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.md)
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=111)](https://react.dev/)
@@ -73,7 +73,7 @@ The React client talks to FastAPI through `/api`. In production, a Cloudflare Pa
 ### 1. Clone and configure
 
 ```bash
-git clone https://github.com/GitHpriyanshu23/Butterfly.git
+git clone https://github.com/codewithdhruba01/Butterfly.git
 cd Butterfly
 cp .env.example .env
 ```
@@ -123,12 +123,12 @@ Start from [`.env.example`](.env.example). The production-critical settings are:
 | `DATABASE_URL`                              | PostgreSQL connection used for users, sessions, chats, metadata, and OAuth tokens     |
 | `AGENTROUTER_API_KEY`                       | Primary model-provider credential                                                     |
 | `LLM_PROVIDER`                              | `agentrouter` or `google`                                                             |
-| `BUTTERFLY_SESSION_SECRET`                 | Random secret of at least 32 characters                                               |
+| `BUTTERFLY_SESSION_SECRET`                  | Random secret of at least 32 characters                                               |
 | `FRONTEND_URL`                              | Canonical HTTPS frontend origin                                                       |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google login and Drive OAuth credentials                                              |
 | `GOOGLE_APP_REDIRECT_URI`                   | Google sign-in callback, normally `https://app.example.com/api/login/google/callback` |
 | `GOOGLE_REDIRECT_URI`                       | Drive callback, normally `https://app.example.com/api/auth/callback`                  |
-| `BUTTERFLY_DATA_DIR`                       | Durable runtime directory; `/data` in the Docker deployment                           |
+| `BUTTERFLY_DATA_DIR`                        | Durable runtime directory; `/data` in the Docker deployment                           |
 | `CHROMA_PERSIST_DIR`                        | Optional explicit Chroma location                                                     |
 
 Never commit `.env`, provider keys, OAuth credentials, database files, uploaded documents, or vector-store data. The repository ignore rules cover these artifacts; run the readiness checks below before every public release.

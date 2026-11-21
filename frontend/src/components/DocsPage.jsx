@@ -313,7 +313,7 @@ export default function DocsPage() {
 
           <div className="docs-community-links">
             <a
-              href="https://github.com/GitHpriyanshu23/Butterfly"
+              href="https://github.com/codewithdhruba01/Butterfly"
               target="_blank"
               rel="noreferrer"
               className="docs-community-link"
@@ -322,7 +322,7 @@ export default function DocsPage() {
               <span>Edit this page</span>
             </a>
             <a
-              href="https://github.com/GitHpriyanshu23/Butterfly"
+              href="https://github.com/codewithdhruba01/Butterfly"
               target="_blank"
               rel="noreferrer"
               className="docs-community-link"
@@ -331,7 +331,7 @@ export default function DocsPage() {
               <span>GitHub Repository</span>
             </a>
             <a
-              href="https://github.com/GitHpriyanshu23/Butterfly/issues"
+              href="https://github.com/codewithdhruba01/Butterfly/issues"
               target="_blank"
               rel="noreferrer"
               className="docs-community-link"
