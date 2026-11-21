@@ -2600,7 +2600,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
                       title={isExpanded ? 'Collapse' : 'Expand'}
                       onClick={() => setIsExpanded((prev) => !prev)}
                     >
-                      {isExpanded ? <Minimize2 size={16} /> : <Maximize2 size={13} />}
+                      {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
                     </button>
                   )}
                 </div>

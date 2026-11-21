@@ -2415,12 +2415,13 @@
 
 .chat-input-row.is-expanded textarea,
 .chat-page .chat-input-row.is-expanded textarea {
-  width: 100% !important;
+  width: calc(100% - 46px) !important;
   flex: 1 1 auto !important;
   height: 100% !important;
   min-height: 0 !important;
   max-height: none !important;
-  padding: 0 32px 0 0 !important;
+  padding: 0 4px 0 0 !important;
+  margin-right: 10px !important;
   font-size: 1.05rem !important;
   line-height: 1.65 !important;
   overflow-y: auto !important;
@@ -2530,10 +2531,12 @@
 /* Multi-line textarea (expands up to 200px max height with scrollbar) */
 .chat-input-row.is-multiline textarea,
 .chat-page .chat-input-row.is-multiline textarea {
+  width: calc(100% - 46px) !important;
   min-height: 56px !important;
   max-height: 200px !important;
   line-height: 1.55 !important;
-  padding: 0 28px 0 0 !important;
+  padding: 0 4px 0 0 !important;
+  margin-right: 10px !important;
   overflow-y: auto !important;
   white-space: pre-wrap !important;
   word-break: break-word !important;
@@ -2544,26 +2547,52 @@
   max-height: 360px !important;
 }
 
-/* Custom scrollbar matching Image 2 */
-.chat-input-row.is-multiline textarea::-webkit-scrollbar,
-.chat-page .chat-input-row.is-multiline textarea::-webkit-scrollbar {
+/* Custom scrollbar with auto-hide behavior */
+.chat-input-row textarea,
+.chat-page .chat-input-row textarea {
+  scrollbar-width: thin !important;
+  scrollbar-color: transparent transparent !important;
+  transition: scrollbar-color 0.2s ease !important;
+}
+
+.chat-input-row:hover textarea,
+.chat-page .chat-input-row:hover textarea,
+.chat-input-row textarea:focus,
+.chat-page .chat-input-row textarea:focus {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent !important;
+}
+
+.chat-input-row textarea::-webkit-scrollbar,
+.chat-page .chat-input-row textarea::-webkit-scrollbar {
   width: 6px !important;
 }
 
-.chat-input-row.is-multiline textarea::-webkit-scrollbar-track,
-.chat-page .chat-input-row.is-multiline textarea::-webkit-scrollbar-track {
+.chat-input-row textarea::-webkit-scrollbar-track,
+.chat-page .chat-input-row textarea::-webkit-scrollbar-track {
   background: transparent !important;
 }
 
-.chat-input-row.is-multiline textarea::-webkit-scrollbar-thumb,
-.chat-page .chat-input-row.is-multiline textarea::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.22) !important;
+/* Scrollbar thumb auto-hides: transparent by default */
+.chat-input-row textarea::-webkit-scrollbar-thumb,
+.chat-page .chat-input-row textarea::-webkit-scrollbar-thumb {
+  background: transparent !important;
   border-radius: 9999px !important;
+  transition: background-color 0.2s ease !important;
 }
 
-.chat-input-row.is-multiline textarea::-webkit-scrollbar-thumb:hover,
-.chat-page .chat-input-row.is-multiline textarea::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.4) !important;
+/* Reveals when hovering over input card or focusing/hovering textarea */
+.chat-input-row:hover textarea::-webkit-scrollbar-thumb,
+.chat-page .chat-input-row:hover textarea::-webkit-scrollbar-thumb,
+.chat-input-row textarea:hover::-webkit-scrollbar-thumb,
+.chat-page .chat-input-row textarea:hover::-webkit-scrollbar-thumb,
+.chat-input-row textarea:focus::-webkit-scrollbar-thumb,
+.chat-page .chat-input-row textarea:focus::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+
+.chat-input-row textarea::-webkit-scrollbar-thumb:hover,
+.chat-page .chat-input-row textarea::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45) !important;
 }
 
 .chat-input-row textarea::placeholder,
@@ -2572,28 +2601,41 @@
   opacity: 1 !important;
 }
 
-/* Expand button at top-right of textarea (from Image 1 & 2) */
+/* Expand button at top-right of textarea (matching mic button style and hover) */
 .chat-expand-btn {
   position: absolute !important;
   top: 0 !important;
   right: 0 !important;
-  width: 22px !important;
-  height: 22px !important;
-  background: transparent !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
+  border-radius: 50% !important;
   border: none !important;
-  color: #9aa0a6 !important;
+  background: transparent !important;
+  color: #c4c7c5 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
   padding: 0 !important;
-  border-radius: 4px !important;
-  transition: color 0.15s ease, background-color 0.15s ease !important;
+  flex-shrink: 0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease !important;
+}
+
+.chat-expand-btn svg {
+  color: #c4c7c5 !important;
+  flex-shrink: 0 !important;
+  transition: color 0.15s ease !important;
 }
 
 .chat-expand-btn:hover {
-  color: #ffffff !important;
   background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.chat-expand-btn:hover svg {
+  color: #ffffff !important;
 }
 
 .chat-input-right-tools {
