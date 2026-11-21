@@ -16,6 +16,7 @@ import {
   Database,
   Download,
   FileText,
+  Filter,
   FolderSync,
   Globe,
   Info,
@@ -2250,7 +2251,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
           </button>
 
           <button
-            className="rail-icon-btn"
+            className={`rail-icon-btn ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
             type="button"
             onClick={startNewChat}
             aria-label={t('newChat') || 'New chat'}
@@ -2267,16 +2268,6 @@ export function ChatPage({ user, onUserChange, onToast }) {
             title="Search chats"
           >
             <Search size={17} />
-          </button>
-
-          <button
-            className={`rail-icon-btn ${appView === 'chat' ? 'active' : ''}`}
-            type="button"
-            onClick={() => navigate('/chat')}
-            aria-label="Chats"
-            title="Chats"
-          >
-            <MessageSquare size={17} />
           </button>
 
           <button
@@ -2350,7 +2341,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 aria-label="Search chats"
                 title="Search chats"
               >
-                <Search size={16} />
+                <Search size={18} />
               </button>
               <button
                 className="sidebar-toggle-btn"
@@ -2364,20 +2355,20 @@ export function ChatPage({ user, onUserChange, onToast }) {
             </div>
           </div>
 
-          <button className="history-btn new-chat-pill" onClick={startNewChat}>
-            <SquarePen size={14} />
+          <button
+            className={`new-chat-pill ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
+            onClick={startNewChat}
+          >
+            <SquarePen size={18} />
             <span>{t('newChat') || 'New chat'}</span>
           </button>
 
           <div className="sidebar-nav-group">
-            <button className={`history-btn ${appView === 'chat' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat')}>
-              <MessageSquare size={14} /> <span>Chats</span>
-            </button>
             <button className={`history-btn ${appView === 'data' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/data')}>
-              <Database size={14} /> <span>Data Center</span>
+              <Database size={18} /> <span>Data Center</span>
             </button>
             <button className={`history-btn ${appView === 'apps' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/apps')}>
-              <Cloud size={14} /> <span>{t('connectApps') || 'Connect Apps'}</span>
+              <Cloud size={18} /> <span>{t('connectApps') || 'Connect Apps'}</span>
             </button>
           </div>
 
@@ -2432,8 +2423,17 @@ export function ChatPage({ user, onUserChange, onToast }) {
               </div>
             )}
 
-            <div className="chat-sidebar-section-title">
-              <span>{t('yourChats') || 'Chats'}</span>
+            <div className="chat-sidebar-section-title all-chats-section-title">
+              <span>{t('yourChats') || 'All'}</span>
+              <button
+                type="button"
+                className="sidebar-filter-btn"
+                title="Filter chats"
+                aria-label="Filter chats"
+                onClick={() => onToast?.('Filter chats')}
+              >
+                <Filter size={14} />
+              </button>
             </div>
 
             {unpinnedThreads.map((thread) => (
@@ -2474,15 +2474,32 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 </div>
               </div>
             )}
-            <button className="user-pill" type="button" onClick={() => setProfileMenuOpen((open) => !open)} aria-expanded={profileMenuOpen}>
-              <div className="user-avatar-badge">
-                <UserAvatar user={user} displayName={displayName} />
-              </div>
-              <div className="user-info-text">
-                <strong>{displayName}</strong>
-              </div>
-              <ChevronsUpDown size={13} className="user-pill-chevron" />
-            </button>
+            <div className="sidebar-user-row">
+              <button
+                className="user-pill-btn"
+                type="button"
+                onClick={() => setProfileMenuOpen((open) => !open)}
+                aria-expanded={profileMenuOpen}
+                title="Account menu"
+              >
+                <div className="user-avatar-badge">
+                  <UserAvatar user={user} displayName={displayName} />
+                </div>
+                <div className="user-info-text">
+                  <span className="user-display-name">{user?.name || displayName}</span>
+                  <span className="user-plan-badge">Free</span>
+                </div>
+              </button>
+              <button
+                className="sidebar-settings-gear-btn"
+                type="button"
+                onClick={() => openSettingsModal('general')}
+                aria-label={t('settings') || 'Settings'}
+                title={t('settings') || 'Settings'}
+              >
+                <Settings size={18} />
+              </button>
+            </div>
           </div>
         </aside>
       )}
