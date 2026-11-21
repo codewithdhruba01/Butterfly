@@ -2325,6 +2325,8 @@
   width: 100% !important;
 }
 
+.chat-input-row.is-multiline:not(.is-expanded) .prompt-tool-wrap,
+.chat-page .chat-input-row.is-multiline:not(.is-expanded) .prompt-tool-wrap,
 .chat-input-row.is-multiline:not(.is-expanded) .prompt-tool-btn,
 .chat-page .chat-input-row.is-multiline:not(.is-expanded) .prompt-tool-btn {
   grid-column: 1 !important;
@@ -2427,6 +2429,8 @@
   overflow-y: auto !important;
 }
 
+.chat-input-row.is-expanded .prompt-tool-wrap,
+.chat-page .chat-input-row.is-expanded .prompt-tool-wrap,
 .chat-input-row.is-expanded .prompt-tool-btn,
 .chat-page .chat-input-row.is-expanded .prompt-tool-btn {
   grid-column: 1 !important;
@@ -2444,10 +2448,23 @@
   margin-left: auto !important;
 }
 
+/* Prompt tool wrap */
+.prompt-tool-wrap {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+  order: 1 !important;
+  flex-shrink: 0 !important;
+}
+
 /* Plus button inside input row (matching Image 1 circular dark button) */
 .prompt-tool-btn,
 .chat-input-row .prompt-tool-btn {
-  order: 1 !important;
   width: 40px !important;
   height: 40px !important;
   min-width: 40px !important;
@@ -2473,8 +2490,8 @@
 .prompt-tool-btn svg,
 .chat-input-row .prompt-tool-btn svg {
   display: block !important;
-  width: 22px !important;
-  height: 22px !important;
+  width: 20px !important;
+  height: 20px !important;
   stroke: #c4c7c5 !important;
   color: #c4c7c5 !important;
   stroke-width: 2.2 !important;
@@ -2482,15 +2499,195 @@
 }
 
 .prompt-tool-btn:hover,
-.chat-input-row .prompt-tool-btn:hover {
+.chat-input-row .prompt-tool-btn:hover,
+.prompt-tool-btn.active,
+.chat-input-row .prompt-tool-btn.active {
   background: #37393b !important;
   color: #ffffff !important;
 }
 
 .prompt-tool-btn:hover svg,
-.chat-input-row .prompt-tool-btn:hover svg {
+.chat-input-row .prompt-tool-btn:hover svg,
+.prompt-tool-btn.active svg,
+.chat-input-row .prompt-tool-btn.active svg {
   stroke: #ffffff !important;
   color: #ffffff !important;
+}
+
+/* Gemini-style Add Source Popover Menu */
+.add-source-popover {
+  position: absolute !important;
+  bottom: calc(100% + 14px) !important;
+  left: 0 !important;
+  z-index: 120 !important;
+  width: 240px !important;
+  background: #1e1f20 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 20px !important;
+  padding: 8px 6px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  transform-origin: bottom left !important;
+  animation: addSourceFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  user-select: none !important;
+}
+
+@keyframes addSourceFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.add-source-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  width: 100% !important;
+  padding: 10px 14px !important;
+  border-radius: 12px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #e3e3e3 !important;
+  font-family: inherit !important;
+  font-size: 14.5px !important;
+  font-weight: 450 !important;
+  letter-spacing: -0.01em !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+}
+
+.add-source-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.add-source-icon {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: #c4c7c5 !important;
+  color: #c4c7c5 !important;
+  stroke-width: 1.9 !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  transition: stroke 0.12s ease, color 0.12s ease !important;
+}
+
+.add-source-drive-img {
+  width: 18px !important;
+  height: 18px !important;
+  object-fit: contain !important;
+  border-radius: 2px !important;
+}
+
+.add-source-item:hover .add-source-icon {
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
+
+.add-source-chevron {
+  margin-left: auto !important;
+  color: #8e918f !important;
+  stroke-width: 2 !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.15s ease, color 0.12s ease !important;
+}
+
+.add-source-chevron.open {
+  transform: rotate(90deg) !important;
+}
+
+.add-source-item:hover .add-source-chevron {
+  color: #ffffff !important;
+}
+
+.add-source-divider {
+  height: 1px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  margin: 6px 10px !important;
+  border: none !important;
+}
+
+.add-source-group {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+.add-source-sub-panel {
+  padding: 6px 8px 8px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  border-radius: 10px !important;
+  margin: 2px 4px 4px !important;
+}
+
+.add-source-url-input-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+}
+
+.add-source-url-input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  background: #141517 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  font-size: 12.5px !important;
+  color: #f1ece2 !important;
+  outline: none !important;
+}
+
+.add-source-url-input:focus {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.add-source-url-input::placeholder {
+  color: #7d8082 !important;
+}
+
+.add-source-url-btn {
+  background: #2a2b2e !important;
+  color: #f1ece2 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 8px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background-color 0.12s ease !important;
+}
+
+.add-source-url-btn:hover:not(:disabled) {
+  background: #37393b !important;
+  color: #ffffff !important;
+}
+
+.add-source-url-btn:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+.chat-upload-progress-wrap {
+  width: min(900px, 100%) !important;
+  margin: 0 auto 8px !important;
+  padding: 0 10px !important;
+  box-sizing: border-box !important;
 }
 
 /* Textarea Container */
@@ -2738,255 +2935,253 @@
   }
 }
 
-/* Dropdown Menu (matching user's provided design: rounded-xl overflow-hidden bg-neutral-900/95 backdrop-blur-xl shadow-lg border border-neutral-700 animate-fade-in) */
+/* Source Dropdown Menu (Gemini Style Popover matching user screenshot) */
 .source-dropdown-menu {
   position: absolute !important;
   right: 0 !important;
-  bottom: calc(100% + 10px) !important;
-  z-index: 100 !important;
-  width: 290px !important;
-  max-width: 88vw !important;
-  border-radius: 14px !important;
-  overflow: hidden !important;
-  background: rgba(5, 5, 5, 0.96) !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.053) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.003), 0 0 1px rgba(255, 255, 255, 0.682) !important;
-  animation: sourceDropdownFadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  bottom: calc(100% + 12px) !important;
+  z-index: 120 !important;
+  width: 275px !important;
+  max-width: calc(100vw - 32px) !important;
+  border-radius: 22px !important;
+  background: #1e1f20 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+  animation: sourceDropdownFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
   display: flex !important;
   flex-direction: column !important;
-  padding: 0 !important;
+  padding: 8px 6px !important;
   box-sizing: border-box !important;
+  transform-origin: bottom right !important;
+  user-select: none !important;
 }
 
 @keyframes sourceDropdownFadeIn {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.98);
+    transform: translateY(8px) scale(0.96);
   }
-
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 }
 
-/* Dropdown Header */
-.source-dropdown-head {
-  padding: 10px 14px !important;
+/* Subtle Mini Header */
+.source-gemini-header {
+  padding: 4px 10px 4px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  background: rgba(255, 255, 255, 0.02) !important;
+  gap: 8px !important;
   box-sizing: border-box !important;
 }
 
-.source-dropdown-head strong {
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  color: #ececec !important;
-  display: block !important;
+.source-gemini-count {
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #8e918f !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
 }
 
-.source-dropdown-head small {
-  font-size: 0.7rem !important;
-  color: #8c8c8c !important;
-  display: block !important;
-  margin-top: 1px !important;
-}
-
-.source-head-actions {
+.source-gemini-header-actions {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: 4px !important;
 }
 
-.source-action-link {
+.source-gemini-header-link {
   background: transparent !important;
   border: none !important;
-  color: #f8f8f8 !important;
-  font-size: 0.74rem !important;
+  color: #c4c7c5 !important;
+  font-size: 11.5px !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   padding: 2px 6px !important;
-  border-radius: 4px !important;
-  transition: all 0.15s ease !important;
+  border-radius: 6px !important;
+  transition: all 0.12s ease !important;
 }
 
+.source-gemini-header-link:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
 
-.source-refresh-btn {
-  width: 24px !important;
-  height: 24px !important;
+.source-gemini-refresh-btn {
+  width: 22px !important;
+  height: 22px !important;
   border-radius: 6px !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border: none !important;
   background: transparent !important;
-  color: #9e9e9e !important;
+  color: #8e918f !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
   padding: 0 !important;
-  transition: all 0.15s ease !important;
+  transition: all 0.12s ease !important;
 }
 
-.source-refresh-btn:hover:not(:disabled) {
+.source-gemini-refresh-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
 }
 
+.source-gemini-divider {
+  height: 1px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  margin: 5px 6px !important;
+  border: none !important;
+}
+
 /* Source List */
-.source-dropdown-list {
-  max-height: 220px !important;
-  overflow-y: auto !important;
-  padding: 6px !important;
+.source-gemini-list {
   display: flex !important;
   flex-direction: column !important;
   gap: 2px !important;
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: rgba(255, 255, 255, 0.12) transparent !important;
   box-sizing: border-box !important;
 }
 
-.source-empty {
-  padding: 20px 14px !important;
-  text-align: center !important;
-  color: #8c8c8c !important;
-  font-size: 0.8rem !important;
-  margin: 0 !important;
+.source-gemini-list::-webkit-scrollbar {
+  width: 4px !important;
 }
 
-/* Source Option Row (multiple selector items matching user's design) */
-.source-option-btn {
+.source-gemini-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 4px !important;
+}
+
+/* Source Items (matching user screenshot) */
+.source-gemini-item {
   display: flex !important;
   align-items: center !important;
-  gap: 10px !important;
+  gap: 12px !important;
   width: 100% !important;
-  padding: 8px 10px !important;
-  border-radius: 8px !important;
+  padding: 9px 12px !important;
+  border-radius: 14px !important;
   border: none !important;
   background: transparent !important;
-  color: #d4d4d4 !important;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
-  font-size: 0.84rem !important;
+  color: #e3e3e3 !important;
+  font-family: inherit !important;
   text-align: left !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  transition: background-color 0.12s ease, color 0.12s ease !important;
   box-sizing: border-box !important;
 }
 
-.source-option-btn:hover {
-  background: rgba(255, 255, 255, 0.225) !important;
+.source-gemini-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
 }
 
-.source-option-btn.selected {
-  background: rgba(59, 130, 246, 0.12) !important;
-  color: #c7dcf6 !important;
-  font-weight: 500 !important;
+.source-gemini-item.is-selected {
+  background: rgba(255, 255, 255, 0.04) !important;
 }
 
-.source-option-btn.selected .source-option-title {
-  color: #bcdafb !important;
-  font-weight: 600 !important;
+.source-gemini-item.is-selected:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
 }
 
-.source-option-btn.selected .source-option-icon {
-  color: #cbe2ff !important;
-  background: rgba(59, 130, 246, 0.18) !important;
-}
-
-.source-option-icon {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 24px !important;
-  height: 24px !important;
-  border-radius: 6px !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-  color: #9e9e9e !important;
-  flex-shrink: 0 !important;
-}
-
-.source-option-text {
-  flex: 1 !important;
-  min-width: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 1px !important;
-}
-
-.source-option-title {
-  display: block !important;
-  font-size: 0.83rem !important;
-  font-weight: 500 !important;
-  color: inherit !important;
-  white-space: nowrap !important;
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
-}
-
-.source-option-type {
-  display: block !important;
-  font-size: 0.68rem !important;
-  color: #737373 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.04em !important;
-}
-
-.source-option-check {
-  color: #e2ecf9 !important;
-  flex-shrink: 0 !important;
-  stroke-width: 2.4 !important;
-}
-
-/* Dropdown Footer Actions */
-.source-dropdown-actions {
-  padding: 8px 10px !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 8px !important;
-  background: rgba(20, 20, 20, 0.6) !important;
-  box-sizing: border-box !important;
-}
-
-.source-footer-btn {
-  height: 26px !important;
-  padding: 0 10px !important;
-  border-radius: 6px !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  background: transparent !important;
-  color: #a3a3a3 !important;
-  font-size: 0.75rem !important;
-  font-weight: 500 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 5px !important;
-  cursor: pointer !important;
-  transition: all 0.15s ease !important;
-}
-
-.source-footer-btn:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.05) !important;
-}
-
-.source-footer-btn.danger {
+.source-gemini-item.is-danger {
   color: #f87171 !important;
-  border-color: rgba(239, 68, 68, 0.25) !important;
 }
 
-.source-footer-btn.danger:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.15) !important;
-  border-color: rgba(239, 68, 68, 0.4) !important;
+.source-gemini-item.is-danger:hover {
+  background: rgba(239, 68, 68, 0.12) !important;
   color: #fca5a5 !important;
 }
 
-.source-footer-btn:disabled {
-  opacity: 0.4 !important;
-  cursor: not-allowed !important;
+.source-item-check-slot {
+  width: 20px !important;
+  height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  color: #ffffff !important;
+}
+
+.source-item-text {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 1.5px !important;
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.source-item-title {
+  display: block !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+.source-item-sub {
+  display: block !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: #8e918f !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+.source-gemini-item:hover .source-item-sub {
+  color: #a8a8a8 !important;
+}
+
+.source-item-badge {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #e3e3e3 !important;
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  margin-left: auto !important;
+  flex-shrink: 0 !important;
+}
+
+.source-item-arrow {
+  margin-left: auto !important;
+  color: #8e918f !important;
+  stroke-width: 2 !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.15s ease, color 0.12s ease !important;
+}
+
+.source-gemini-item:hover .source-item-arrow {
+  color: #ffffff !important;
+}
+
+.source-empty-msg {
+  padding: 16px 12px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+}
+
+.source-empty-msg strong {
+  font-size: 13.5px !important;
+  color: #e3e3e3 !important;
+}
+
+.source-empty-msg span {
+  font-size: 12px !important;
+  color: #8e918f !important;
 }
 
 .chat-subtle-tool-btn {
@@ -4225,6 +4420,7 @@
     font-size: 16px !important;
   }
 
+  .chat-page .chat-input-row .prompt-tool-wrap,
   .chat-page .chat-input-row .prompt-tool-btn {
     grid-column: 1;
     grid-row: 2;

@@ -30,6 +30,7 @@ import {
   MoreHorizontal,
   PanelLeft,
   PanelLeftClose,
+  Paperclip,
   Plus,
   Pencil,
   RefreshCw,
@@ -1357,6 +1358,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
   const sourcesBusy = sourcesLoading || sourcesUnindexing
   const [sourceMenuOpen, setSourceMenuOpen] = useState(false)
   const [sourceModalOpen, setSourceModalOpen] = useState(false)
+  const [moreUploadsOpen, setMoreUploadsOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const [threadMenu, setThreadMenu] = useState(null)
   const [renameDialog, setRenameDialog] = useState(null)
@@ -1367,6 +1369,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
   const [quickUploading, setQuickUploading] = useState(false)
   const [quickUploadProgress, setQuickUploadProgress] = useState(null)
   const [quickAddingUrl, setQuickAddingUrl] = useState(false)
+  const addSourceMenuRef = useRef(null)
   const quickFileInputRef = useRef(null)
   const bottomRef = useRef(null)
   const chatScrollRef = useRef(null)
@@ -1563,6 +1566,29 @@ export function ChatPage({ user, onUserChange, onToast }) {
   }, [sourceMenuOpen])
 
   useEffect(() => {
+    function handleClickOutside(event) {
+      if (addSourceMenuRef.current && !addSourceMenuRef.current.contains(event.target)) {
+        setSourceModalOpen(false)
+        setMoreUploadsOpen(false)
+      }
+    }
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setSourceModalOpen(false)
+        setMoreUploadsOpen(false)
+      }
+    }
+    if (sourceModalOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('keydown', handleKeyDown)
+      return () => {
+        document.removeEventListener('mousedown', handleClickOutside)
+        document.removeEventListener('keydown', handleKeyDown)
+      }
+    }
+  }, [sourceModalOpen])
+
+  useEffect(() => {
     if (!threadMenu) return undefined
     function closeThreadMenu(event) {
       if (!threadMenuRef.current?.contains(event.target)) setThreadMenu(null)
@@ -1609,6 +1635,16 @@ export function ChatPage({ user, onUserChange, onToast }) {
       return <Cloud size={13} />
     }
     return <FileText size={13} />
+  }
+
+  function formatSourceSubtitle(type) {
+    const t = String(type || '').toLowerCase()
+    if (t.includes('pdf')) return 'PDF document'
+    if (t.includes('docx') || t.includes('word')) return 'Word document'
+    if (t.includes('txt') || t.includes('text')) return 'Text file'
+    if (t.includes('drive') || t.includes('google')) return 'Google Drive'
+    if (t.includes('web') || t.includes('url') || t.includes('http')) return 'Web link'
+    return type ? `${type} source` : 'Indexed source'
   }
 
   async function addGuidedIndexMessage(userText, threadId) {
@@ -2574,15 +2610,102 @@ export function ChatPage({ user, onUserChange, onToast }) {
                 className={`chat-input-row ${isMultiline ? 'is-multiline' : ''} ${isExpanded ? 'is-expanded' : ''}`}
                 onSubmit={sendMessage}
               >
-                <button
-                  type="button"
-                  className="prompt-tool-btn"
-                  aria-label="Add source"
-                  onClick={() => setSourceModalOpen(true)}
-                  title="Add documents or links"
-                >
-                  <Plus size={20} />
-                </button>
+                <div className="prompt-tool-wrap" ref={addSourceMenuRef}>
+                  <button
+                    type="button"
+                    className={`prompt-tool-btn ${sourceModalOpen ? 'active' : ''}`}
+                    aria-label={sourceModalOpen ? 'Close add source' : 'Add source'}
+                    onClick={() => {
+                      setSourceModalOpen((prev) => !prev)
+                      setMoreUploadsOpen(false)
+                    }}
+                    title={sourceModalOpen ? 'Close' : 'Add documents or links'}
+                  >
+                    {sourceModalOpen ? <X size={20} /> : <Plus size={20} />}
+                  </button>
+
+                  {sourceModalOpen && (
+                    <div className="add-source-popover" role="dialog" aria-label="Add source menu">
+                      <button
+                        type="button"
+                        className="add-source-item"
+                        onClick={() => {
+                          setSourceModalOpen(false)
+                          quickFileInputRef.current?.click()
+                        }}
+                      >
+                        <Paperclip size={18} className="add-source-icon" />
+                        <span>Upload files</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        className="add-source-item"
+                        onClick={() => {
+                          setSourceModalOpen(false)
+                          navigate('/chat/data')
+                        }}
+                      >
+                        <img src="/icons/Gdrive.png" alt="Google Drive" className="add-source-icon add-source-drive-img" />
+                        <span>Add from Drive</span>
+                      </button>
+
+                      <div className="add-source-group">
+                        <button
+                          type="button"
+                          className="add-source-item"
+                          onClick={() => setMoreUploadsOpen((prev) => !prev)}
+                        >
+                          <MoreHorizontal size={18} className="add-source-icon" />
+                          <span>More uploads</span>
+                          <ChevronRight size={16} className={`add-source-chevron ${moreUploadsOpen ? 'open' : ''}`} />
+                        </button>
+                        {moreUploadsOpen && (
+                          <div className="add-source-sub-panel">
+                            <div className="add-source-url-input-wrap">
+                              <input
+                                type="url"
+                                value={quickUrl}
+                                onChange={(event) => setQuickUrl(event.target.value)}
+                                placeholder="https://example.com/docs"
+                                className="add-source-url-input"
+                                onKeyDown={(event) => {
+                                  if (event.key === 'Enter') {
+                                    event.preventDefault()
+                                    void quickAddUrl()
+                                  }
+                                }}
+                              />
+                              <button
+                                type="button"
+                                className="add-source-url-btn"
+                                onClick={quickAddUrl}
+                                disabled={!quickUrl.trim() || quickAddingUrl}
+                              >
+                                {quickAddingUrl ? 'Adding...' : 'Add'}
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="add-source-divider" role="separator" />
+
+                      <button
+                        type="button"
+                        className="add-source-item"
+                        onClick={() => {
+                          setSourceModalOpen(false)
+                          navigate('/chat/data')
+                        }}
+                      >
+                        <MoreHorizontal size={18} className="add-source-icon" />
+                        <span>More tools</span>
+                        <ChevronRight size={16} className="add-source-chevron" />
+                      </button>
+                    </div>
+                  )}
+                </div>
                 <div className="chat-textarea-container">
                   <textarea
                     ref={textareaRef}
@@ -2624,21 +2747,18 @@ export function ChatPage({ user, onUserChange, onToast }) {
                       <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
                     </button>
                     {sourceMenuOpen && (
-                      <div className="source-dropdown-menu" aria-busy={sourcesBusy}>
-                        <div className="source-dropdown-head">
-                          <div>
-                            <strong>Sources</strong>
-                            <small>
-                              {selectedSourceKeys.size > 0
-                                ? `${selectedSourceKeys.size} of ${indexedSources.length} selected`
-                                : `${indexedSources.length} available`}
-                            </small>
-                          </div>
-                          <div className="source-head-actions">
+                      <div className="source-dropdown-menu" aria-busy={sourcesBusy} role="dialog" aria-label="Sources selector">
+                        <div className="source-gemini-header">
+                          <span className="source-gemini-count">
+                            {selectedSourceKeys.size > 0
+                              ? `${selectedSourceKeys.size} of ${indexedSources.length} selected`
+                              : `${indexedSources.length} sources available`}
+                          </span>
+                          <div className="source-gemini-header-actions">
                             {indexedSources.length > 0 && (
                               <button
                                 type="button"
-                                className="source-action-link"
+                                className="source-gemini-header-link"
                                 disabled={sourcesUnindexing}
                                 onClick={() => {
                                   if (selectedSourceKeys.size === indexedSources.length) {
@@ -2653,7 +2773,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
                             )}
                             <button
                               type="button"
-                              className="source-refresh-btn"
+                              className="source-gemini-refresh-btn"
                               onClick={refreshIndexedSources}
                               disabled={sourcesBusy}
                               title={sourcesUnindexing ? 'Unindexing sources…' : 'Refresh sources'}
@@ -2664,55 +2784,99 @@ export function ChatPage({ user, onUserChange, onToast }) {
                           </div>
                         </div>
 
-                        <div className="source-dropdown-list">
+                        <div className="source-gemini-divider" />
+
+                        <div className="source-gemini-list">
+                          {/* "All sources" Option (matches "Auto / Adapts to your needs") */}
+                          <button
+                            type="button"
+                            className={`source-gemini-item ${selectedSourceKeys.size === 0 ? 'is-selected' : ''}`}
+                            onClick={() => setSelectedSourceKeys(new Set())}
+                          >
+                            <span className="source-item-check-slot">
+                              {selectedSourceKeys.size === 0 && <Check size={17} strokeWidth={2.4} />}
+                            </span>
+                            <span className="source-item-text">
+                              <span className="source-item-title">All sources</span>
+                              <span className="source-item-sub">Search across all indexed data</span>
+                            </span>
+                            {selectedSourceKeys.size === 0 && (
+                              <span className="source-item-badge">Active</span>
+                            )}
+                          </button>
+
+                          {/* Individual Sources */}
                           {indexedSources.length === 0 && (
-                            <p className="source-empty">No sources indexed yet.</p>
+                            <div className="source-empty-msg">
+                              <strong>No sources indexed</strong>
+                              <span>Upload files or links to start grounding</span>
+                            </div>
                           )}
+
                           {indexedSources.map((source) => {
                             const isSelected = selectedSourceKeys.has(source.key)
                             return (
                               <button
                                 key={source.key}
                                 type="button"
-                                className={`source-option-btn ${isSelected ? 'selected' : ''}`}
+                                className={`source-gemini-item ${isSelected ? 'is-selected' : ''}`}
                                 disabled={sourcesUnindexing}
                                 onClick={() => toggleSourceSelection(source.key)}
                               >
-                                <span className="source-option-icon">
-                                  {getSourceIcon(source.type)}
+                                <span className="source-item-check-slot">
+                                  {isSelected && <Check size={17} strokeWidth={2.4} />}
                                 </span>
-                                <span className="source-option-text">
-                                  <strong className="source-option-title">{source.source}</strong>
-                                  <small className="source-option-type">{source.type}</small>
+                                <span className="source-item-text">
+                                  <span className="source-item-title">{source.source}</span>
+                                  <span className="source-item-sub">{formatSourceSubtitle(source.type)}</span>
                                 </span>
-                                {isSelected && (
-                                  <Check size={15} className="source-option-check" />
-                                )}
                               </button>
                             )
                           })}
                         </div>
 
-                        <div className="source-dropdown-actions">
-                          <button
-                            type="button"
-                            className="source-footer-btn"
-                            onClick={() => {
-                              setSourceMenuOpen(false)
-                              navigate('/chat/data')
-                            }}
-                          >
-                            Data Center
-                          </button>
-                          <button
-                            type="button"
-                            className="source-footer-btn danger"
-                            onClick={unindexSelectedSources}
-                            disabled={sourcesBusy || selectedSourceKeys.size === 0}
-                          >
-                            <Trash2 size={12} /> {sourcesUnindexing ? 'Unindexing…' : `Unindex ${selectedSourceKeys.size > 0 ? `(${selectedSourceKeys.size})` : ''}`}
-                          </button>
-                        </div>
+                        {selectedSourceKeys.size > 0 && (
+                          <>
+                            <div className="source-gemini-divider" />
+                            <button
+                              type="button"
+                              className="source-gemini-item is-danger"
+                              onClick={unindexSelectedSources}
+                              disabled={sourcesBusy}
+                            >
+                              <span className="source-item-check-slot">
+                                <Trash2 size={16} />
+                              </span>
+                              <span className="source-item-text">
+                                <span className="source-item-title">
+                                  {sourcesUnindexing ? 'Unindexing…' : `Unindex selected (${selectedSourceKeys.size})`}
+                                </span>
+                                <span className="source-item-sub">Remove from search index</span>
+                              </span>
+                            </button>
+                          </>
+                        )}
+
+                        <div className="source-gemini-divider" />
+
+                        {/* Data Center Nav (matches "Thinking level ▸") */}
+                        <button
+                          type="button"
+                          className="source-gemini-item is-nav"
+                          onClick={() => {
+                            setSourceMenuOpen(false)
+                            navigate('/chat/data')
+                          }}
+                        >
+                          <span className="source-item-check-slot">
+                            <Database size={16} />
+                          </span>
+                          <span className="source-item-text">
+                            <span className="source-item-title">Data Center</span>
+                            <span className="source-item-sub">Manage & sync sources</span>
+                          </span>
+                          <ChevronRight size={16} className="source-item-arrow" />
+                        </button>
                       </div>
                     )}
                   </div>
@@ -2748,60 +2912,23 @@ export function ChatPage({ user, onUserChange, onToast }) {
         )}
       </section>
 
-      {sourceModalOpen && (
-        <div className="source-modal-backdrop" role="presentation" onMouseDown={() => setSourceModalOpen(false)}>
-          <div className="source-modal" role="dialog" aria-modal="true" aria-label="Add source" onMouseDown={(event) => event.stopPropagation()}>
-            <header>
-              <div>
-                <span className="view-kicker">Add Source</span>
-                <h2>Index new data without leaving chat.</h2>
-              </div>
-              <button type="button" onClick={() => setSourceModalOpen(false)} aria-label="Close add source">
-                <X size={18} />
-              </button>
-            </header>
-
-            <div className="source-modal-grid">
-              <button className="source-modal-card" type="button" disabled={quickUploading} onClick={() => quickFileInputRef.current?.click()}>
-                <Upload size={24} />
-                <strong>{quickUploading ? quickUploadProgress?.stage === 'indexing' ? 'Indexing…' : 'Uploading…' : 'Upload files'}</strong>
-                <span>PDF, DOCX, and TXT documents.</span>
-              </button>
-              <button className="source-modal-card" type="button" onClick={() => navigate('/chat/data')}>
-                <Cloud size={24} />
-                <strong>Connect Drive</strong>
-                <span>Open Data Center for Google Drive sync.</span>
-              </button>
-            </div>
-
-            <UploadProgress upload={quickUploadProgress} onDismiss={() => setQuickUploadProgress(null)} />
-
-            <div className="source-url-row">
-              <input
-                type="url"
-                value={quickUrl}
-                onChange={(event) => setQuickUrl(event.target.value)}
-                placeholder="https://example.com/docs"
-              />
-              <button type="button" onClick={quickAddUrl} disabled={!quickUrl.trim() || quickAddingUrl}>
-                {quickAddingUrl ? 'Adding...' : 'Add URL'}
-              </button>
-            </div>
-
-            <input
-              ref={quickFileInputRef}
-              type="file"
-              accept=".pdf,.docx,.txt"
-              multiple
-              hidden
-              onChange={(event) => {
-                void quickUploadFiles(event.target.files)
-                event.target.value = ''
-              }}
-            />
-          </div>
+      {quickUploadProgress && (
+        <div className="chat-upload-progress-wrap">
+          <UploadProgress upload={quickUploadProgress} onDismiss={() => setQuickUploadProgress(null)} />
         </div>
       )}
+
+      <input
+        ref={quickFileInputRef}
+        type="file"
+        accept=".pdf,.docx,.txt"
+        multiple
+        hidden
+        onChange={(event) => {
+          void quickUploadFiles(event.target.files)
+          event.target.value = ''
+        }}
+      />
 
       <SettingsModal
         isOpen={settingsModalOpen}
