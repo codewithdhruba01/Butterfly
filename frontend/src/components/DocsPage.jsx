@@ -152,13 +152,13 @@ export default function DocsPage() {
           </ul>
 
           <div className="docs-section-heading">Themes</div>
-          <ul className="docs-nav-list">
+          <ul className="docs-nav-list docs-themes-list">
             {THEMES.map((theme) => (
               <li key={theme.id}>
                 <button
                   type="button"
                   onClick={() => setActiveTheme(theme.id)}
-                  className={`docs-nav-link ${activeTheme === theme.id ? 'active' : ''}`}
+                  className={`docs-nav-link docs-theme-btn ${activeTheme === theme.id ? 'active' : ''}`}
                 >
                   {theme.label}
                 </button>
@@ -173,40 +173,46 @@ export default function DocsPage() {
         <main className="docs-col-center">
           <div className="docs-content-wrapper">
             <header className="docs-content-header">
-              <h1 className="docs-main-title">{activeDoc.title}</h1>
+              <div className="docs-title-row">
+                <h1 className="docs-main-title">{activeDoc.title}</h1>
 
-              <div className="docs-toolbar">
-                <button
-                  type="button"
-                  className={`docs-toolbar-btn ${copied ? 'copied' : ''}`}
-                  onClick={handleCopyPage}
-                  title="Copy markdown of this page"
-                >
-                  {copied ? <Check size={13} /> : <Copy size={13} />}
-                  <span>{copied ? 'Copied' : 'Copy Page'}</span>
-                  <ChevronDown size={12} className="opacity-60" />
-                </button>
+                <div className="docs-toolbar">
+                  <button
+                    type="button"
+                    className={`docs-toolbar-btn ${copied ? 'copied' : ''}`}
+                    onClick={handleCopyPage}
+                    title="Copy markdown of this page"
+                  >
+                    {copied ? <Check size={13} /> : <Copy size={13} />}
+                    <span>{copied ? 'Copied' : 'Copy Page'}</span>
+                    <ChevronDown size={12} className="opacity-60" />
+                  </button>
 
-                <button
-                  type="button"
-                  className="docs-icon-btn"
-                  onClick={handleShare}
-                  title="Share page URL"
-                  aria-label="Share page"
-                >
-                  <Share2 size={13} />
-                </button>
+                  <button
+                    type="button"
+                    className="docs-icon-btn"
+                    onClick={handleShare}
+                    title="Share page URL"
+                    aria-label="Share page"
+                  >
+                    <Share2 size={13} />
+                  </button>
 
-                <button
-                  type="button"
-                  className="docs-icon-btn"
-                  onClick={handleNextDoc}
-                  title="Next section"
-                  aria-label="Next section"
-                >
-                  <ArrowRight size={13} />
-                </button>
+                  <button
+                    type="button"
+                    className="docs-icon-btn"
+                    onClick={handleNextDoc}
+                    title="Next section"
+                    aria-label="Next section"
+                  >
+                    <ArrowRight size={13} />
+                  </button>
+                </div>
               </div>
+
+              {activeDoc.subtitle && (
+                <p className="docs-lead-text">{activeDoc.subtitle}</p>
+              )}
             </header>
 
             <article className="docs-article">
@@ -282,7 +288,7 @@ export default function DocsPage() {
               rel="noreferrer"
               className="docs-community-link"
             >
-              <Edit3 size={13} />
+              <Edit3 size={14} />
               <span>Edit this page</span>
             </a>
             <a
@@ -291,7 +297,7 @@ export default function DocsPage() {
               rel="noreferrer"
               className="docs-community-link"
             >
-              <ExternalLink size={13} />
+              <ExternalLink size={14} />
               <span>Follow @butterfly</span>
             </a>
             <a
@@ -300,7 +306,7 @@ export default function DocsPage() {
               rel="noreferrer"
               className="docs-community-link"
             >
-              <MessageSquare size={13} />
+              <MessageSquare size={14} />
               <span>Join community</span>
             </a>
           </div>
