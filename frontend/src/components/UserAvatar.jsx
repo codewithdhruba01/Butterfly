@@ -17,8 +17,16 @@ function AvatarImage({ sources, initial, displayName, className }) {
   )
 }
 
-export default function UserAvatar({ user, displayName, className = ' ' }) {
-  const initial = (displayName || user?.name || user?.email || 'U').trim().slice(0, 1).toUpperCase()
+export default function UserAvatar({ user, displayName, className = ' ', maxInitials = 1, initials: customInitials }) {
+  const initial = customInitials || (() => {
+    const name = (displayName || user?.name || user?.email || 'U').trim()
+    if (maxInitials === 1) return name.slice(0, 1).toUpperCase()
+    const parts = name.split(/\s+/).filter(Boolean)
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+    }
+    return name.slice(0, 2).toUpperCase()
+  })()
   const sources = []
   if (user?.picture) {
     // Bind the request to this displayed profile, even if another window has

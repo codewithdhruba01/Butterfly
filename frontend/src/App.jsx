@@ -2681,105 +2681,130 @@ export function ChatPage({ user, onUserChange, onToast }) {
                   </div>
                 )}
 
-                {messages.map((message) => (
-                  <div key={message.id} className={`message ${message.role}`}>
-                    {message.role === 'assistant' && message.activity && (
-                      <RetrievalActivity activity={message.activity} />
-                    )}
-                    {message.role === 'assistant' && !message.activity && Array.isArray(message.sources) && message.sources.length > 0 && (
-                      <div className="message-sources">
-                        <div
-                          className="source-trigger-wrap"
-                          onMouseEnter={() => setHoveredSourceMessage(message.id)}
-                          onMouseLeave={() => setHoveredSourceMessage(null)}
-                        >
-                          <button
-                            type="button"
-                            className={`source-trigger ${expandedSourceMessages.has(message.id) ? 'open' : ''}`}
-                            onClick={() => toggleMessageSources(message.id)}
-                            aria-expanded={expandedSourceMessages.has(message.id)}
-                          >
-                            <Database size={14} aria-hidden="true" />
-                            <span>Used {message.sources.length} {message.sources.length === 1 ? 'source' : 'sources'}</span>
-                            <ChevronDown size={14} className="source-trigger-chevron" aria-hidden="true" />
-                          </button>
+                {messages.map((message) => {
+                  if (message.role === 'user') {
+                    return (
+                      <div key={message.id} className="message user">
+                        <div className="user-message-row">
+                          <div className="user-message-body">
+                            <div className="bubble">
+                              {message.text}
+                              {message.action?.to && (
+                                <Link className="message-action-link" to={message.action.to}>
+                                  {message.action.label || 'Open'}
+                                </Link>
+                              )}
+                            </div>
+                            <span className="user-message-time">{message.ts}</span>
+                          </div>
+                          <div className="user-message-avatar" aria-hidden="true" title={user?.name || displayName}>
+                            <UserAvatar user={user} displayName={displayName} maxInitials={2} className="user-message-avatar-inner" />
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  }
 
-                          {hoveredSourceMessage === message.id && !expandedSourceMessages.has(message.id) && (
-                            <div className="source-hover-preview">
-                              {message.sources.slice(0, 3).map((source, sourceIndex) => {
+                  return (
+                    <div key={message.id} className="message assistant">
+                      {message.activity && (
+                        <RetrievalActivity activity={message.activity} />
+                      )}
+                      {!message.activity && Array.isArray(message.sources) && message.sources.length > 0 && (
+                        <div className="message-sources">
+                          <div
+                            className="source-trigger-wrap"
+                            onMouseEnter={() => setHoveredSourceMessage(message.id)}
+                            onMouseLeave={() => setHoveredSourceMessage(null)}
+                          >
+                            <button
+                              type="button"
+                              className={`source-trigger ${expandedSourceMessages.has(message.id) ? 'open' : ''}`}
+                              onClick={() => toggleMessageSources(message.id)}
+                              aria-expanded={expandedSourceMessages.has(message.id)}
+                            >
+                              <Database size={14} aria-hidden="true" />
+                              <span>Used {message.sources.length} {message.sources.length === 1 ? 'source' : 'sources'}</span>
+                              <ChevronDown size={14} className="source-trigger-chevron" aria-hidden="true" />
+                            </button>
+
+                            {hoveredSourceMessage === message.id && !expandedSourceMessages.has(message.id) && (
+                              <div className="source-hover-preview">
+                                {message.sources.slice(0, 3).map((source, sourceIndex) => {
+                                  const index = Number(source.index || sourceIndex + 1)
+                                  const fullText = String(source.text || '')
+                                  const previewText = String(source.preview || fullText.slice(0, 120))
+                                  return (
+                                    <p key={`${message.id}-preview-${index}`}>
+                                      <strong>[{index}]</strong> {previewText}
+                                    </p>
+                                  )
+                                })}
+                              </div>
+                            )}
+                          </div>
+
+                          {expandedSourceMessages.has(message.id) && (
+                            <div className="source-cards">
+                              {message.sources.map((source, sourceIndex) => {
                                 const index = Number(source.index || sourceIndex + 1)
+                                const highlighted = hoveredCitation?.messageId === message.id
+                                  && Number(hoveredCitation.sourceIndex) === index
                                 const fullText = String(source.text || '')
-                                const previewText = String(source.preview || fullText.slice(0, 120))
+
                                 return (
-                                  <p key={`${message.id}-preview-${index}`}>
-                                    <strong>[{index}]</strong> {previewText}
-                                  </p>
+                                  <article key={`${message.id}-${index}`} className={`source-card ${highlighted ? 'highlighted' : ''}`}>
+                                    <header>
+                                      <span className="source-index">[{index}]</span>
+                                      {source.link ? (
+                                        <a href={source.link} target="_blank" rel="noreferrer">{source.title || source.source}</a>
+                                      ) : (
+                                        <strong>{source.title || source.source}</strong>
+                                      )}
+                                    </header>
+                                    <p>{fullText}</p>
+                                    <div className="source-meta-row">
+                                      <small>Relevance: {Number(source.score || 0).toFixed(3)}</small>
+                                    </div>
+                                  </article>
                                 )
                               })}
                             </div>
                           )}
                         </div>
+                      )}
 
-                        {expandedSourceMessages.has(message.id) && (
-                          <div className="source-cards">
-                            {message.sources.map((source, sourceIndex) => {
-                              const index = Number(source.index || sourceIndex + 1)
-                              const highlighted = hoveredCitation?.messageId === message.id
-                                && Number(hoveredCitation.sourceIndex) === index
-                              const fullText = String(source.text || '')
-
-                              return (
-                                <article key={`${message.id}-${index}`} className={`source-card ${highlighted ? 'highlighted' : ''}`}>
-                                  <header>
-                                    <span className="source-index">[{index}]</span>
-                                    {source.link ? (
-                                      <a href={source.link} target="_blank" rel="noreferrer">{source.title || source.source}</a>
-                                    ) : (
-                                      <strong>{source.title || source.source}</strong>
-                                    )}
-                                  </header>
-                                  <p>{fullText}</p>
-                                  <div className="source-meta-row">
-                                    <small>Relevance: {Number(source.score || 0).toFixed(3)}</small>
-                                  </div>
-                                </article>
-                              )
-                            })}
-                          </div>
+                      <div className="bubble">
+                        {renderAssistantText(message.text, message)}
+                        {message.action?.to && (
+                          <Link className="message-action-link" to={message.action.to}>
+                            {message.action.label || 'Open'}
+                          </Link>
+                        )}
+                        {message.streaming && !message.activity && !message.text && <span className="typing-cursor" aria-hidden="true" />}
+                        {message.interrupted && (
+                          <span className="response-interrupted" role="status">Response interrupted</span>
                         )}
                       </div>
-                    )}
 
-                    <div className="bubble">
-                      {message.role === 'assistant' ? renderAssistantText(message.text, message) : message.text}
-                      {message.action?.to && (
-                        <Link className="message-action-link" to={message.action.to}>
-                          {message.action.label || 'Open'}
-                        </Link>
+                      {!message.streaming && message.text && (
+                        <ResponseActions
+                          text={message.text}
+                          rating={message.rating}
+                          canRate={Boolean(message.requestId || message.id.endsWith(':assistant') || message.id.startsWith('msg_'))}
+                          onRate={async (rating) => {
+                            const savedId = message.requestId ? `${message.requestId}:assistant` : message.id
+                            const result = await rateResponse(activeThreadId, savedId, rating)
+                            updateMessageById(message.id, (previous) => ({ ...previous, rating: result.rating }))
+                          }}
+                          onError={(text) => onToast?.({ type: 'error', message: text })}
+                        />
                       )}
-                      {message.role === 'assistant' && message.streaming && !message.activity && !message.text && <span className="typing-cursor" aria-hidden="true" />}
-                      {message.role === 'assistant' && message.interrupted && (
-                        <span className="response-interrupted" role="status">Response interrupted</span>
-                      )}
+
+                      <span>{`Butterfly • ${message.ts}`}</span>
                     </div>
-
-                    {message.role === 'assistant' && !message.streaming && message.text && (
-                      <ResponseActions
-                        text={message.text}
-                        rating={message.rating}
-                        canRate={Boolean(message.requestId || message.id.endsWith(':assistant') || message.id.startsWith('msg_'))}
-                        onRate={async (rating) => {
-                          const savedId = message.requestId ? `${message.requestId}:assistant` : message.id
-                          const result = await rateResponse(activeThreadId, savedId, rating)
-                          updateMessageById(message.id, (previous) => ({ ...previous, rating: result.rating }))
-                        }}
-                        onError={(text) => onToast?.({ type: 'error', message: text })}
-                      />
-                    )}
-
-                    <span>{message.role === 'user' ? message.ts : `Butterfly • ${message.ts}`}</span>
-                  </div>
-                ))}
+                  )
+                })}
 
                 {error && <p className="notice">{error}</p>}
                 <div ref={bottomRef} />
