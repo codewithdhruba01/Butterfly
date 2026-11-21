@@ -1,0 +1,37 @@
+# Knowledge Base
+
+Manage, organize, and query your unstructured files, websites, and cloud repositories.
+
+## Supported Ingestion Formats
+
+Butterfly handles diverse document types with native parsers:
+
+- **PDF Files**: Extracts raw text, headings, multi-page layouts, and tables.
+- **Word Documents (.docx)**: Preserves document outline, bulleted hierarchies, and bold key terms.
+- **Plain Text (.txt, .md)**: Direct ingest with code fences and Markdown formatting retained.
+- **CSV Spreadsheets**: Row-by-row passage indexing with column headers.
+- **Web Pages**: Scrapes clean static HTML text while filtering navigation bars, scripts, and footers.
+- **Google Drive**: Synchronizes Google Docs, Sheets, and cloud-stored PDFs directly.
+
+## Uploading Documents
+
+From the **Data & Knowledge** page (`/data`):
+
+1. Drag and drop files into the upload dropzone, or click **Browse Files**.
+2. Select your chunking preset (Balanced, Granular, or Coarse).
+3. Click **Process & Index**. Real-time progress indicators track extraction, embedding, and vector storage.
+
+## Adding Website URLs
+
+You can ground Butterfly in public documentation, blogs, or internal portals:
+
+1. Paste any accessible HTTP or HTTPS URL into the **Add Web Source** input.
+2. Butterfly fetches the page, strips boilerplate HTML elements, and indexes the core body text.
+3. Citations will link directly to the origin URL when queries reference that content.
+
+## Managing Indexed Sources
+
+Every indexed document appears in the **Indexed Sources** list with:
+- Document title and source type badge
+- Passage count and indexed page metrics
+- Delete / unindex button to instantly purge data from the vector store

@@ -1,0 +1,48 @@
+# Model Context Protocol (MCP)
+
+Connect external tools, context servers, and secure data sources using the open standard MCP.
+
+## What is MCP?
+
+The Model Context Protocol (MCP) is an open specification that standardizes how AI applications connect with external data sources and developer tools.
+
+## Architecture
+
+Butterfly acts as an **MCP Host**, orchestrating multiple **MCP Clients** that interface with local or remote **MCP Servers**:
+
+```
++-----------------------------------------------------------+
+|                   Butterfly Core Engine                   |
++-----------------------------+-----------------------------+
+                              |
+                    Model Context Protocol
+                              |
+     +------------------------+------------------------+
+     |                        |                        |
++----v-------+          +-----v------+          +------v-----+
+| SQLite MCP |          | GitHub MCP |          | Custom MCP |
+|   Server   |          |   Server   |          |   Server   |
++------------+          +------------+          +------------+
+```
+
+## Configuring MCP Servers
+
+Add your server definitions to `.gemini/antigravity/mcp_config.json` or configure them via the Butterfly UI:
+
+```json
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/documents"]
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "ghp_..."
+      }
+    }
+  }
+}
+```

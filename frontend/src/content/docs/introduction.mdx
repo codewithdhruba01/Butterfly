@@ -1,0 +1,53 @@
+# Introduction
+
+Private, high-performance RAG knowledge engine for React & Python. Built on ChromaDB, Hybrid Retrieval, and Gemini LLM.
+
+Butterfly provides beautifully designed, accessible, and privacy-first document intelligence. Built on ChromaDB, Reciprocal Rank Fusion, and Gemini, designed to connect seamlessly with Google Drive, local files, and web pages.
+
+## Turn scattered knowledge into grounded answers
+
+Connect multiple unstructured data repositories into a single unified conversational knowledge base. Ask complex cross-document questions and receive concise synthesis anchored by verified citations.
+
+## Philosophy
+
+Butterfly follows the inspectable evidence model for RAG: grounded answers you can verify, with zero lock-in, private vector storage, and sensible defaults that work immediately.
+
+AI chatbots are often treated as black boxes — generating ungrounded facts with hallucinated sources and unpredictable claims. Butterfly takes a different approach. It stays close to your original documents, fuses semantic dense vectors with sparse BM25 lexical scoring, and lets you inspect exact citation passages whenever you need confidence.
+
+The goal is simple: make knowledge retrieval feel like the rest of your stack — composable, verifiable, private, and easy to customize.
+
+## Why Butterfly?
+
+Most RAG setups are either overly complex enterprise bloatware or fragile toy prototypes. Butterfly is built for teams that want reliable, grounded document intelligence without giving up control:
+
+- **Own Your Knowledge**: Keep documents, vector embeddings, and retrieval pipelines on your own private infrastructure with zero data leakage.
+- **Start Fast**: Upload a document or connect Google Drive and start asking questions in seconds with production-ready defaults.
+- **Scale Safely**: Hybrid search fuses BM25 keyword matching and dense vector embeddings with Reciprocal Rank Fusion.
+- **Inspectable Citations**: Trace every generated answer back to exact paragraph excerpts with relevance scores.
+
+## Any Document Format
+
+Butterfly works with any knowledge format your team uses. Extracted text is cleaned, chunked, and embedded with precision:
+
+- **PDF Documents** — Full text extraction with page numbers and layout awareness
+- **Google Drive** — Seamless one-click OAuth sync for documents and spreadsheets
+- **Word (DOCX)** — Automatic structure preservation and heading-based chunking
+- **Plain Text & Markdown** — Direct parsing with code fence and table extraction
+- **Web URLs** — Real-time web scraping and content sanitization
+- **CSV & Spreadsheets** — Structured row-by-row indexing for tabular data
+
+## Features
+
+- **Hybrid Search Engine**: Dense vector search + Sparse BM25 + Cross-Encoder reranking
+- **Streaming Gemini Responses**: Low-latency token streaming with typing indicators
+- **Verifiable Sources**: Interactive citation badges with live evidence excerpt popovers
+- **Session Isolation**: User-scoped threads, chat history, and document collections
+- **Extensible Architecture**: Modular plugins and Model Context Protocol (MCP) support
+
+## Contributing
+
+We welcome community contributions, bug reports, and pull requests. Check out our open GitHub issues to get involved with vector indexing, plugin connectors, or UI features.
+
+## Code of Conduct
+
+Our project values open, respectful, and inclusive collaboration. Everyone participating in the Butterfly community is expected to uphold our code of conduct.

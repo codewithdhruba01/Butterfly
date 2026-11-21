@@ -1,0 +1,25 @@
+# Google Drive Sync
+
+Connect your Google Drive cloud storage to automatically ingest documents, spreadsheets, and slides.
+
+## How It Works
+
+Butterfly integrates with Google Workspace via secure OAuth 2.0:
+
+1. **Authentication**: Users sign in through Google's consent screen with read-only Drive permissions.
+2. **File Selection**: An interactive file picker allows users to choose specific documents, folders, or import all supported items.
+3. **Background Sync**: Selected files are converted, chunked, and synchronized into your personal Chroma vector collection.
+
+## Supported Drive File Types
+
+- **Google Docs**: Converted to structured markdown text
+- **PDF Files**: Downloaded and processed with page-level chunking
+- **Text & Markdown Files**: Streamed and indexed directly
+- **Google Sheets**: Tabular data extracted as markdown tables
+
+## Security & Scopes
+
+Butterfly requests minimum necessary permissions:
+- `https://www.googleapis.com/auth/drive.readonly`
+- Tokens are stored securely and never shared with third parties.
+- Unlinking your account immediately deletes associated access tokens and halts background synchronization.

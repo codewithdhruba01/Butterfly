@@ -1,0 +1,65 @@
+# API Reference
+
+FastAPI backend endpoints and communication protocols for developers building on Butterfly.
+
+## Base URL
+
+All requests are made to your backend instance:
+```
+http://localhost:8000
+```
+
+## Endpoints
+
+### 1. Chat Query (Streaming)
+`POST /query/stream`
+
+Streams synthesized LLM tokens and citations via Server-Sent Events (SSE).
+
+**Request Body**:
+```json
+{
+  "query": "What are the Q3 financial results?",
+  "thread_id": "thr_abc123",
+  "top_k": 5
+}
+```
+
+**SSE Event Types**:
+- `activity`: Status update on retrieval / fusion progress
+- `sources`: Array of retrieved passages with relevance scores
+- `token`: Individual streamed text tokens
+- `done`: Final metadata payload
+
+---
+
+### 2. Upload Document
+`POST /upload`
+
+Upload files to be processed and indexed.
+
+**Form Data**:
+- `files`: File multipart payload
+- `chunk_size`: (Optional) integer, default `600`
+- `chunk_overlap`: (Optional) integer, default `100`
+
+---
+
+### 3. Google Drive Sync
+`POST /sync-drive`
+
+Triggers background ingestion for selected Google Drive file IDs.
+
+**Request Body**:
+```json
+{
+  "file_ids": ["1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"]
+}
+```
+
+---
+
+### 4. Health Check
+`GET /health`
+
+Returns operational status, model configuration, and vector store metrics.

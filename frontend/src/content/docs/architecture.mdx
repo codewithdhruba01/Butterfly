@@ -1,0 +1,55 @@
+# Architecture
+
+Understand how Butterfly's high-performance retrieval and synthesis engine operates under the hood.
+
+## System Overview
+
+Butterfly is architected as a decoupled, privacy-first RAG platform with a FastAPI asynchronous backend and a modern React Vite frontend.
+
+```
++-----------------------------------------------------------+
+|                      React Frontend                       |
+|   (Interactive Citations, Markdown, SSE Streaming Chat)   |
++-----------------------------+-----------------------------+
+                              |
+                     REST / SSE Protocol
+                              |
++-----------------------------v-----------------------------+
+|                      FastAPI Engine                       |
+|   (User Authentication, Document Ingestion, Thread Cache) |
++-----------------------------+-----------------------------+
+                              |
+     +------------------------+------------------------+
+     |                                                 |
++----v--------------------+               +------------v------------+
+|   Dense Vector Search   |               |    Sparse Lexical BM25  |
+|  (ChromaDB + Embeddings)|               |    (Rank-BM25 Engine)   |
++----+--------------------+               +------------+------------+
+     |                                                 |
+     +------------------------+------------------------+
+                              |
+                 Reciprocal Rank Fusion (RRF)
+                              |
+              Cross-Encoder Reranking (BGE-Reranker)
+                              |
++-----------------------------v-----------------------------+
+|                     Gemini LLM Engine                     |
+|           (Grounded Generation with Citation Anchors)     |
++-----------------------------------------------------------+
+```
+
+## Ingestion Pipeline
+
+1. **Extraction**: Unstructured documents (PDF, DOCX, TXT, Web URLs) are parsed into standardized text structures with metadata (source path, page numbers, timestamps).
+2. **Chunking**: Text is split using an adaptive recursive character text splitter with boundary awareness to prevent semantic cutting.
+3. **Dual Indexing**:
+   - Dense embeddings are generated using lightweight sentence transformers and stored in a private Chroma collection.
+   - Text chunks are simultaneously indexed in an in-memory BM25 index for exact keyword retrieval.
+
+## Retrieval & Ranking
+
+- **Vector Distance**: Cosine similarity is computed against dense document vectors.
+- **Lexical Score**: BM25 scoring measures exact frequency and inverse document frequency.
+- **RRF Merge**: Reciprocal Rank Fusion combines the ranked candidate sets:
+$$RRF\_Score(d) = \sum_{m \in M} \frac{1}{k + rank_m(d)}$$
+- **Reranking**: A cross-encoder model evaluates the fused top candidates to determine final semantic relevance before injecting into the context window.
