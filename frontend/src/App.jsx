@@ -31,6 +31,8 @@ import {
   PanelLeft,
   PanelLeftClose,
   Paperclip,
+  Pin,
+  PinOff,
   Plus,
   Pencil,
   RefreshCw,
@@ -1175,6 +1177,43 @@ export function ChatPage({ user, onUserChange, onToast }) {
   }
 
   const chatCacheKey = `butterfly_chat_cache_v2:${user?.id || user?.email || 'user'}`
+  const pinnedStorageKey = `butterfly_pinned_threads:${user?.id || user?.email || 'user'}`
+  const [pinnedCollapsed, setPinnedCollapsed] = useState(false)
+  const [pinnedThreadIds, setPinnedThreadIds] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(pinnedStorageKey) || '[]')
+      return new Set(Array.isArray(saved) ? saved : [])
+    } catch {
+      return new Set()
+    }
+  })
+
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(pinnedStorageKey) || '[]')
+      setPinnedThreadIds(new Set(Array.isArray(saved) ? saved : []))
+    } catch {
+      setPinnedThreadIds(new Set())
+    }
+  }, [pinnedStorageKey])
+
+  const togglePinThread = (threadId) => {
+    if (!threadId) return
+    setPinnedThreadIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(threadId)) {
+        next.delete(threadId)
+      } else {
+        next.add(threadId)
+      }
+      try {
+        localStorage.setItem(pinnedStorageKey, JSON.stringify([...next]))
+      } catch (err) {
+        console.error('Failed to save pinned thread:', err)
+      }
+      return next
+    })
+  }
   const [threads, setThreads] = useState(() => {
     try {
       const cached = JSON.parse(localStorage.getItem(chatCacheKey) || '[]')
@@ -1404,6 +1443,16 @@ export function ChatPage({ user, onUserChange, onToast }) {
   const sortedThreads = useMemo(
     () => [...threads].sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0)),
     [threads],
+  )
+
+  const pinnedThreads = useMemo(
+    () => sortedThreads.filter((thread) => pinnedThreadIds.has(thread.id)),
+    [sortedThreads, pinnedThreadIds],
+  )
+
+  const unpinnedThreads = useMemo(
+    () => sortedThreads.filter((thread) => !pinnedThreadIds.has(thread.id)),
+    [sortedThreads, pinnedThreadIds],
   )
 
   const activeThread = useMemo(
@@ -2060,7 +2109,7 @@ export function ChatPage({ user, onUserChange, onToast }) {
       return
     }
     const rect = event.currentTarget.getBoundingClientRect()
-    const menuHeight = 92
+    const menuHeight = 136
     const top = rect.bottom + menuHeight + 8 > window.innerHeight
       ? Math.max(8, rect.top - menuHeight - 4)
       : rect.bottom + 4
@@ -2117,6 +2166,15 @@ export function ChatPage({ user, onUserChange, onToast }) {
       await deleteBackendThread(threadId)
       const remaining = threads.filter((thread) => thread.id !== threadId)
       setThreads(remaining)
+      setPinnedThreadIds((prev) => {
+        if (!prev.has(threadId)) return prev
+        const next = new Set(prev)
+        next.delete(threadId)
+        try {
+          localStorage.setItem(pinnedStorageKey, JSON.stringify([...next]))
+        } catch {}
+        return next
+      })
       if (activeThreadId === threadId) {
         setActiveThreadId(null)
         navigate('/chat', { replace: true })
@@ -2132,6 +2190,10 @@ export function ChatPage({ user, onUserChange, onToast }) {
     try {
       await Promise.all(threads.map((thread) => deleteBackendThread(thread.id)))
       setThreads([])
+      setPinnedThreadIds(new Set())
+      try {
+        localStorage.removeItem(pinnedStorageKey)
+      } catch {}
       setActiveThreadId(null)
       startNewChat()
       onToast?.({ type: 'info', message: t('historyCleared') || 'Chat history cleared.' })
@@ -2319,12 +2381,62 @@ export function ChatPage({ user, onUserChange, onToast }) {
             </button>
           </div>
 
-          <div className="chat-sidebar-section-title">
-            <span>{t('yourChats') || 'Chats'}</span>
-          </div>
-
           <div className="sidebar-threads-scroll">
-            {sortedThreads.map((thread) => (
+            {pinnedThreads.length > 0 && (
+              <div className="sidebar-pinned-section">
+                <button
+                  type="button"
+                  className="chat-sidebar-section-title pinned-section-header"
+                  onClick={() => setPinnedCollapsed((prev) => !prev)}
+                  aria-expanded={!pinnedCollapsed}
+                >
+                  <span>{t('pinnedChats') || 'Pinned'}</span>
+                  <ChevronDown size={14} className={`pinned-header-chevron ${pinnedCollapsed ? 'is-collapsed' : ''}`} />
+                </button>
+                {!pinnedCollapsed && (
+                  <div className="sidebar-pinned-list">
+                    {pinnedThreads.map((thread) => (
+                      <div key={`pinned-${thread.id}`} className={`history-item ${thread.id === activeThread?.id ? 'active' : ''} is-pinned`}>
+                        <button
+                          className={`history-btn ${thread.id === activeThread?.id ? 'active' : ''}`}
+                          onClick={() => openThread(thread.id)}
+                          title={thread.title || 'New Chat'}
+                        >
+                          <span className="history-title-text">{thread.title || 'New Chat'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="history-pin-btn"
+                          title="Unpin"
+                          aria-label={`Unpin ${thread.title || 'chat'}`}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            togglePinThread(thread.id)
+                          }}
+                        >
+                          <Pin size={14} fill="currentColor" />
+                        </button>
+                        <button
+                          className="history-options-btn"
+                          aria-label={`Chat options for ${thread.title || 'New Chat'}`}
+                          aria-haspopup="menu"
+                          aria-expanded={threadMenu?.id === thread.id}
+                          onClick={(event) => openThreadMenu(event, thread)}
+                        >
+                          <MoreHorizontal size={16} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="chat-sidebar-section-title">
+              <span>{t('yourChats') || 'Chats'}</span>
+            </div>
+
+            {unpinnedThreads.map((thread) => (
               <div key={thread.id} className={`history-item ${thread.id === activeThread?.id ? 'active' : ''}`}>
                 <button
                   className={`history-btn ${thread.id === activeThread?.id ? 'active' : ''}`}
@@ -2383,6 +2495,24 @@ export function ChatPage({ user, onUserChange, onToast }) {
           aria-label={`Options for ${threadMenu.title}`}
           style={{ top: threadMenu.top, left: threadMenu.left }}
         >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              togglePinThread(threadMenu.id)
+              setThreadMenu(null)
+            }}
+          >
+            {pinnedThreadIds.has(threadMenu.id) ? (
+              <>
+                <PinOff size={16} /> Unpin
+              </>
+            ) : (
+              <>
+                <Pin size={16} /> Pin
+              </>
+            )}
+          </button>
           <button
             type="button"
             role="menuitem"
