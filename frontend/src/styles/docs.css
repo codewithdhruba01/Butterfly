@@ -10,7 +10,7 @@
   background: #131314 !important;
   color: #ededed !important;
   font-family: 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-  padding-top: 64px;
+  padding-top: 96px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -19,14 +19,14 @@
 /* 3-Column Viewport Container */
 .docs-viewport {
   flex: 1;
-  height: calc(100vh - 64px);
+  height: calc(100vh - 96px);
   max-width: 1440px;
   width: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) 210px;
   gap: 44px;
-  padding: 32px 32px 0;
+  padding: 44px 32px 0;
   box-sizing: border-box;
   overflow: hidden;
 }
