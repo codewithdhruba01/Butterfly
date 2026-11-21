@@ -15,6 +15,9 @@ async function parseError(response, fallback) {
   if (response.status === 500) {
     return 'Butterfly server is unavailable. Start the backend and try again.'
   }
+  if (response.status === 502 || response.status === 503 || response.status === 504) {
+    return 'Butterfly backend is unreachable (port 8000). Start the backend and try again.'
+  }
   return fallback
 }
 

@@ -24,6 +24,7 @@ import {
   Menu,
   MessageSquare,
   MessageSquareHeart,
+  Mic,
   MoreHorizontal,
   PanelLeft,
   PanelLeftClose,
@@ -1190,6 +1191,53 @@ export function ChatPage({ user, onUserChange, onToast }) {
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
   const { t } = useI18n()
+  const [isListening, setIsListening] = useState(false)
+  const recognitionRef = useRef(null)
+
+  const toggleVoiceInput = () => {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
+    if (!SpeechRecognition) {
+      alert('Speech recognition is not supported in this browser.')
+      return
+    }
+    if (isListening) {
+      if (recognitionRef.current) {
+        recognitionRef.current.stop()
+      }
+      setIsListening(false)
+      return
+    }
+    try {
+      const recognition = new SpeechRecognition()
+      recognition.continuous = false
+      recognition.interimResults = true
+      recognition.lang = 'en-US'
+      recognitionRef.current = recognition
+      recognition.onstart = () => setIsListening(true)
+      recognition.onresult = (event) => {
+        let transcript = ''
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript
+        }
+        if (transcript) {
+          setInput((prev) => (prev ? `${prev.trim()} ${transcript}` : transcript))
+        }
+      }
+      recognition.onerror = () => setIsListening(false)
+      recognition.onend = () => setIsListening(false)
+      recognition.start()
+    } catch {
+      setIsListening(false)
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (recognitionRef.current) {
+        try { recognitionRef.current.stop() } catch {}
+      }
+    }
+  }, [])
   const [settingsModalOpen, setSettingsModalOpen] = useState(false)
   const [settingsModalTab, setSettingsModalTab] = useState('general')
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false)
@@ -2468,12 +2516,12 @@ export function ChatPage({ user, onUserChange, onToast }) {
                       title="Sources selector"
                       aria-expanded={sourceMenuOpen}
                     >
-                      <Database size={13} />
-                      <span>{t('sources') || 'Sources'}</span>
-                      <span className={`source-count-badge ${selectedSourceKeys.size > 0 ? 'active' : ''}`}>
-                        {selectedSourceKeys.size > 0 ? selectedSourceKeys.size : indexedSources.length}
+                      <span>
+                        {selectedSourceKeys.size > 0
+                          ? `${selectedSourceKeys.size} Sources`
+                          : (t('sources') || 'Sources')}
                       </span>
-                      <ChevronDown size={13} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
+                      <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
                     </button>
                     {sourceMenuOpen && (
                       <div className="source-dropdown-menu" aria-busy={sourcesBusy}>
@@ -2570,15 +2618,27 @@ export function ChatPage({ user, onUserChange, onToast }) {
                   </div>
 
                   <button
-                    type={loading ? 'button' : 'submit'}
-                    className={`send-btn ${loading ? 'is-stop' : ''}`}
-                    disabled={!loading && !input.trim()}
-                    onClick={loading ? () => abortRef.current?.abort() : undefined}
-                    title={loading ? 'Stop response' : 'Send message'}
-                    aria-label={loading ? 'Stop response' : 'Send message'}
+                    type="button"
+                    className={`chat-mic-btn ${isListening ? 'listening' : ''}`}
+                    onClick={toggleVoiceInput}
+                    title={isListening ? 'Stop listening' : 'Voice input'}
+                    aria-label={isListening ? 'Stop listening' : 'Voice input'}
                   >
-                    {loading ? <span className="stop-square" /> : <ArrowUp size={16} strokeWidth={2.5} />}
+                    <Mic size={20} />
                   </button>
+
+                  {(input.trim() || loading) && (
+                    <button
+                      type={loading ? 'button' : 'submit'}
+                      className={`send-btn ${loading ? 'is-stop' : ''}`}
+                      disabled={!loading && !input.trim()}
+                      onClick={loading ? () => abortRef.current?.abort() : undefined}
+                      title={loading ? 'Stop response' : 'Send message'}
+                      aria-label={loading ? 'Stop response' : 'Send message'}
+                    >
+                      {loading ? <span className="stop-square" /> : <ArrowUp size={18} strokeWidth={2.4} />}
+                    </button>
+                  )}
                 </div>
               </form>
 

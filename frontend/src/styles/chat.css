@@ -2265,17 +2265,17 @@
   text-align: center !important;
 }
 
-/* Compact Pill Input Row */
+/* Compact Pill Input Row - Gemini Style Capsule */
 .chat-input-row {
   width: 100% !important;
-  height: 52px !important;
-  min-height: 52px !important;
-  max-height: 52px !important;
-  border-radius: 26px !important;
-  background: #212121 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  padding: 0 10px 0 12px !important;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  border-radius: 9999px !important;
+  background: #1e1f20 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 0 8px 0 10px !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3) !important;
   display: flex !important;
   flex-wrap: nowrap;
   align-items: center !important;
@@ -2286,31 +2286,32 @@
 }
 
 .chat-input-row:focus-within {
-  border-color: rgba(255, 255, 255, 0.24) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 4px 28px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* Plus button inside input row (matching Image 1) - Positioned at start */
+/* Plus button inside input row (matching Image 1 circular dark button) */
 .prompt-tool-btn,
 .chat-input-row .prompt-tool-btn {
   order: 1 !important;
-  width: 32px !important;
-  height: 32px !important;
-  min-width: 32px !important;
-  min-height: 32px !important;
-  max-width: 32px !important;
-  max-height: 32px !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  max-width: 36px !important;
+  max-height: 36px !important;
   border-radius: 50% !important;
   border: none !important;
-  background: transparent !important;
-  color: #ececec !important;
+  background: #282a2c !important;
+  color: #c4c7c5 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
   flex-shrink: 0 !important;
   padding: 0 !important;
-  margin: 0 4px 0 0 !important;
-  transition: background-color 0.15s ease, color 0.15s ease !important;
+  margin: 0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease !important;
   opacity: 1 !important;
   visibility: visible !important;
 }
@@ -2318,17 +2319,17 @@
 .prompt-tool-btn svg,
 .chat-input-row .prompt-tool-btn svg {
   display: block !important;
-  width: 18px !important;
-  height: 18px !important;
-  stroke: #ececec !important;
-  color: #ececec !important;
+  width: 20px !important;
+  height: 20px !important;
+  stroke: #c4c7c5 !important;
+  color: #c4c7c5 !important;
   stroke-width: 2.2 !important;
   flex-shrink: 0 !important;
 }
 
 .prompt-tool-btn:hover,
 .chat-input-row .prompt-tool-btn:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: #37393b !important;
   color: #ffffff !important;
 }
 
@@ -2344,24 +2345,24 @@
   flex: 1 1 auto !important;
   min-width: 0 !important;
   width: auto !important;
-  height: 52px !important;
+  height: 56px !important;
   align-self: center !important;
   border: none !important;
   outline: none !important;
   background: transparent !important;
   color: #ffffff !important;
-  font-size: 0.96rem !important;
+  font-size: 0.98rem !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
-  padding: 0 4px !important;
+  padding: 0 8px !important;
   margin: 0 !important;
   display: flex !important;
   align-items: center !important;
-  line-height: 52px !important;
+  line-height: 56px !important;
   box-sizing: border-box !important;
 }
 
 .chat-input-row input::placeholder {
-  color: #8e8e8e !important;
+  color: #8e918f !important;
   opacity: 1 !important;
 }
 
@@ -2369,7 +2370,7 @@
   order: 3 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 4px !important;
+  gap: 6px !important;
   flex-shrink: 0 !important;
   margin-left: auto !important;
 }
@@ -2380,22 +2381,22 @@
   display: inline-block !important;
 }
 
-/* Trigger Button (clean transparent text & icon, no pill bg) */
+/* Trigger Button (matching "Hydrogen ⌄" in user screenshot) */
 .source-dropdown-btn {
-  height: 32px !important;
+  height: 36px !important;
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
-  padding: 0 8px !important;
+  padding: 0 10px !important;
   border-radius: 8px !important;
   border: none !important;
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
-  color: #a3a3a3 !important;
+  color: #c4c7c5 !important;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif !important;
-  font-size: 0.82rem !important;
+  font-size: 0.92rem !important;
   font-weight: 500 !important;
   cursor: pointer !important;
   transition: all 0.15s ease !important;
@@ -2404,12 +2405,12 @@
 }
 
 .source-dropdown-btn:hover {
-  background: rgba(255, 255, 255, 0.024) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
   color: #ffffff !important;
 }
 
 .source-dropdown-btn svg {
-  color: #a3a3a3;
+  color: #9aa0a6;
   flex-shrink: 0;
   transition: transform 0.2s ease, color 0.15s ease;
 }
@@ -2426,25 +2427,43 @@
   transform: rotate(180deg) !important;
 }
 
-.source-count-badge {
+/* Mic button (matching microphone icon in screenshot) */
+.chat-mic-btn {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  background: transparent !important;
+  color: #c4c7c5 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  min-width: auto !important;
-  height: auto !important;
-  padding: 0 2px !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: #a3a3a3 !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  line-height: normal !important;
-  box-sizing: border-box !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease !important;
 }
 
-.source-count-badge.active {
-  background: transparent !important;
-  color: #e3edf9 !important;
+.chat-mic-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+}
+
+.chat-mic-btn.listening {
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.2) !important;
+  animation: micPulse 1.2s infinite ease-in-out !important;
+}
+
+@keyframes micPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
 }
 
 /* Dropdown Menu (matching user's provided design: rounded-xl overflow-hidden bg-neutral-900/95 backdrop-blur-xl shadow-lg border border-neutral-700 animate-fade-in) */
@@ -2745,28 +2764,65 @@
   transform: scale(1.05);
 }
 
-.send-btn {
-  width: 32px !important;
-  height: 32px !important;
+/* Circular Blue Send Button matching Image 2 */
+.send-btn,
+.chat-page .send-btn {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  min-height: 38px !important;
   border-radius: 50% !important;
-  background: #ffffff !important;
+  background: #1d62ec !important;
   border: none !important;
-  color: #000000 !important;
-  display: flex !important;
+  color: #ffffff !important;
+  display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   cursor: pointer !important;
-  transition: all 0.15s ease !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 2px 10px rgba(29, 98, 236, 0.35) !important;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease !important;
 }
 
-.send-btn:hover:not(:disabled) {
-  background: #e5e5e5 !important;
+.send-btn:hover:not(:disabled),
+.chat-page .send-btn:hover:not(:disabled) {
+  background: #1958d6 !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 14px rgba(29, 98, 236, 0.5) !important;
 }
 
-.send-btn:disabled {
-  background: #2a2a2a !important;
-  color: #555555 !important;
-  cursor: not-allowed;
+.send-btn:active:not(:disabled),
+.chat-page .send-btn:active:not(:disabled) {
+  transform: scale(0.95) !important;
+}
+
+.send-btn:disabled,
+.chat-page .send-btn:disabled {
+  background: #2a2c30 !important;
+  color: #616569 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
+
+.send-btn.is-stop,
+.chat-page .send-btn.is-stop {
+  background: #dc2626 !important;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.35) !important;
+}
+
+.send-btn.is-stop:hover,
+.chat-page .send-btn.is-stop:hover {
+  background: #b91c1c !important;
+  transform: scale(1.05) !important;
+}
+
+.send-btn.is-stop .stop-square,
+.chat-page .send-btn.is-stop .stop-square {
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border-radius: 2px;
+  display: block;
 }
 
 /* Prompt Suggestions Stack (under input box, matching Image 1) */
@@ -3106,9 +3162,9 @@
 }
 
 .chat-page .chat-input-row {
-  background: #242424 !important;
-  border-color: rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.28) !important;
+  background: #1e1f20 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35) !important;
 }
 
 .chat-page .chat-input-row input,
@@ -3305,23 +3361,24 @@
 .chat-page .send-btn.is-stop,
 .chat-page .send-btn.is-stop:hover,
 .chat-page .send-btn.is-stop:focus-visible {
-  background: #f2f1ed !important;
-  color: #171717 !important;
-  border: 1px solid rgba(255, 255, 255, 0.22) !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4) !important;
   opacity: 1 !important;
 }
 
 .chat-page .send-btn.is-stop:hover {
-  background: #ffffff !important;
+  background: #b91c1c !important;
+  transform: scale(1.05) !important;
 }
 
 .chat-page .send-btn.is-stop .stop-square {
   display: block;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 2px;
-  background: #171717 !important;
+  background: #ffffff !important;
 }
 
 .retrieval-activity {
