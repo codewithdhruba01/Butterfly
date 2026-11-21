@@ -25,19 +25,46 @@ import apiDoc from '../content/docs/api-reference.mdx?raw'
 import changelogDoc from '../content/docs/changelog.mdx?raw'
 
 const DOCS = [
-  { id: 'introduction', title: 'Introduction', content: introDoc, subtitle: 'Private, high-performance RAG knowledge engine for React & Python.' },
+  { id: 'introduction', title: 'Introduction', content: introDoc, subtitle: 'Turn scattered documents, web pages, and Google Drive into cited, streaming answers.' },
   { id: 'installation', title: 'Installation', content: installDoc, subtitle: 'Get started with Butterfly in minutes. Set up backend and frontend locally.' },
   { id: 'quickstart', title: 'Quickstart', content: installDoc, subtitle: 'Step-by-step guide to run your first search query.' },
-  { id: 'components', title: 'Components', content: archDoc, subtitle: 'Understand how Butterfly retrieval and synthesis operates.' },
-  { id: 'charts', title: 'Charts', content: kbDoc, subtitle: 'Manage, organize, and query your unstructured files and cloud repositories.' },
-  { id: 'templates', title: 'Templates', content: hybridDoc, subtitle: 'Combining dense vector semantics with sparse BM25 lexical keyword matching.' },
-  { id: 'theming', title: 'Theming', content: gdriveDoc, subtitle: 'Connect Google Drive storage to automatically ingest documents.' },
+  { id: 'architecture', title: 'Architecture', content: archDoc, subtitle: 'Understand how Butterfly retrieval, vector storage, and synthesis operate.' },
+  { id: 'knowledge-base', title: 'Knowledge Base', content: kbDoc, subtitle: 'Manage, organize, and query your unstructured files and cloud repositories.' },
+  { id: 'hybrid-search', title: 'Hybrid Search', content: hybridDoc, subtitle: 'Combining dense vector semantics with sparse BM25 lexical keyword matching.' },
   { id: 'google-drive', title: 'Google Drive', content: gdriveDoc, subtitle: 'Connect Google Drive storage to automatically ingest documents.' },
   { id: 'mcp', title: 'MCP', content: mcpDoc, subtitle: 'Connect external tools and context servers using the open Model Context Protocol.' },
-  { id: 'registry', title: 'Registry', content: pluginsDoc, subtitle: 'Extend Butterfly with custom tools, external services, and connectors.' },
-  { id: 'llms.txt', title: 'llms.txt', content: apiDoc, subtitle: 'FastAPI backend endpoints and communication protocols.' },
+  { id: 'plugins', title: 'Plugins', content: pluginsDoc, subtitle: 'Extend Butterfly with custom tools, external services, and connectors.' },
+  { id: 'api-reference', title: 'API Reference', content: apiDoc, subtitle: 'FastAPI backend endpoints and communication protocols.' },
   { id: 'changelog', title: 'Changelog', content: changelogDoc, subtitle: 'All notable updates, performance improvements, and releases.', hasDot: true },
 ]
+
+// Support backward-compatible routing aliases
+const DOC_ALIASES = {
+  components: 'architecture',
+  charts: 'knowledge-base',
+  templates: 'hybrid-search',
+  theming: 'google-drive',
+  registry: 'plugins',
+  'llms.txt': 'api-reference',
+}
+
+function getNodeText(node) {
+  if (typeof node === 'string') return node
+  if (typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(getNodeText).join('')
+  if (node && typeof node === 'object' && node.props && node.props.children) {
+    return getNodeText(node.props.children)
+  }
+  return ''
+}
+
+function slugify(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^\w\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+}
 
 function extractHeadings(markdownText) {
   const lines = markdownText.split('\n')
@@ -46,10 +73,7 @@ function extractHeadings(markdownText) {
     const match = line.match(/^##\s+(.+)$/)
     if (match) {
       const text = match[1].trim()
-      const slug = text
-        .toLowerCase()
-        .replace(/[^\w\s-]/g, '')
-        .replace(/\s+/g, '-')
+      const slug = slugify(text)
       headings.push({ text, slug })
     }
   }
@@ -58,9 +82,9 @@ function extractHeadings(markdownText) {
 
 export default function DocsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
-  const currentDocId = searchParams.get('doc') || 'introduction'
+  const rawDocId = searchParams.get('doc') || 'introduction'
+  const currentDocId = DOC_ALIASES[rawDocId] || rawDocId
   const [copied, setCopied] = useState(false)
-  const [activeHeading, setActiveHeading] = useState('philosophy')
 
   const activeDoc = useMemo(() => {
     return DOCS.find((d) => d.id === currentDocId) || DOCS[0]
@@ -70,11 +94,45 @@ export default function DocsPage() {
     return extractHeadings(activeDoc.content)
   }, [activeDoc.content])
 
+  const [activeHeading, setActiveHeading] = useState(() => {
+    const list = extractHeadings(DOCS[0]?.content || '')
+    return list[0]?.slug || ''
+  })
+
   useEffect(() => {
     if (headings.length > 0) {
       setActiveHeading(headings[0].slug)
     }
   }, [activeDoc.id, headings])
+
+  // ScrollSpy listener so that scrolling through content dynamically updates active heading in TOC
+  useEffect(() => {
+    if (typeof window === 'undefined' || !headings.length) return
+
+    const container = document.querySelector('.docs-col-center')
+    if (!container) return
+
+    const handleScroll = () => {
+      const scrollPosition = container.scrollTop + 140
+      let currentSlug = headings[0]?.slug || ''
+
+      for (const heading of headings) {
+        const el = document.getElementById(heading.slug)
+        if (el) {
+          const top = el.offsetTop
+          if (top <= scrollPosition) {
+            currentSlug = heading.slug
+          } else {
+            break
+          }
+        }
+      }
+      setActiveHeading(currentSlug)
+    }
+
+    container.addEventListener('scroll', handleScroll, { passive: true })
+    return () => container.removeEventListener('scroll', handleScroll)
+  }, [headings])
 
   const handleCopyPage = async () => {
     try {
@@ -198,11 +256,8 @@ export default function DocsPage() {
                 components={{
                   h1: () => null,
                   h2: ({ children, ...props }) => {
-                    const text = Array.isArray(children) ? children.join('') : String(children || '')
-                    const id = text
-                      .toLowerCase()
-                      .replace(/[^\w\s-]/g, '')
-                      .replace(/\s+/g, '-')
+                    const text = getNodeText(children)
+                    const id = slugify(text)
                     return (
                       <h2 id={id} {...props}>
                         {children}
@@ -210,11 +265,8 @@ export default function DocsPage() {
                     )
                   },
                   h3: ({ children, ...props }) => {
-                    const text = Array.isArray(children) ? children.join('') : String(children || '')
-                    const id = text
-                      .toLowerCase()
-                      .replace(/[^\w\s-]/g, '')
-                      .replace(/\s+/g, '-')
+                    const text = getNodeText(children)
+                    const id = slugify(text)
                     return (
                       <h3 id={id} {...props}>
                         {children}
@@ -261,7 +313,7 @@ export default function DocsPage() {
 
           <div className="docs-community-links">
             <a
-              href="https://github.com/your-username/butterfly"
+              href="https://github.com/GitHpriyanshu23/Butterfly"
               target="_blank"
               rel="noreferrer"
               className="docs-community-link"
@@ -270,22 +322,22 @@ export default function DocsPage() {
               <span>Edit this page</span>
             </a>
             <a
-              href="https://twitter.com"
+              href="https://github.com/GitHpriyanshu23/Butterfly"
               target="_blank"
               rel="noreferrer"
               className="docs-community-link"
             >
               <ExternalLink size={14} />
-              <span>Follow @butterfly</span>
+              <span>GitHub Repository</span>
             </a>
             <a
-              href="https://discord.com"
+              href="https://github.com/GitHpriyanshu23/Butterfly/issues"
               target="_blank"
               rel="noreferrer"
               className="docs-community-link"
             >
               <MessageSquare size={14} />
-              <span>Join community</span>
+              <span>Report an issue</span>
             </a>
           </div>
         </aside>

@@ -1,77 +1,355 @@
-# Installation
+# Installation & Setup
 
-Get started with Butterfly in minutes. Set up the Python backend and React frontend locally.
+Comprehensive, step-by-step guide to installing, configuring, and running Butterfly locally from source code.
 
-## Prerequisites
+Butterfly is engineered as a decoupled, privacy-first Retrieval-Augmented Generation (RAG) platform. It pairs an asynchronous **FastAPI** backend with local vector and relational persistence, and a modern **React 18 + Vite** frontend. This guide details everything required to set up dependencies, configure runtime environments, initialize storage, launch services, and configure Google OAuth.
 
-Before setting up Butterfly, ensure your development machine has:
+## System Prerequisites
 
-- **Python**: Version 3.10, 3.11, or 3.12 installed
-- **Node.js**: Version 18.0.0 or higher with npm or pnpm
-- **Google AI API Key**: An active Gemini API key from [Google AI Studio](https://aistudio.google.com/)
+Before setting up Butterfly, ensure your local development machine meets the following requirements:
 
-## Backend Setup
+- **Python**: Version **`>=3.13`** is strictly required by `pyproject.toml`. Verify with:
+  ```bash
+  python --version
+  ```
+- **Node.js**: Version **`>=18.0.0`** (Node 22 LTS recommended) and **`npm`**. Verify with:
+  ```bash
+  node -v
+  npm -v
+  ```
+- **Git**: Installed for version control. Verify with `git --version`.
+- **Package Manager**:
+  - **[uv](https://docs.astral.sh/uv/)** (strongly recommended): Ultra-fast Python package resolver and runner used natively by Butterfly's container and development workflows.
+  - Or standard Python `pip` and `venv`.
+- **LLM Credentials**: At least one model provider key in your environment:
+  - **AgentRouter API Key** (Default recommended for high-speed DeepSeek inference): [AgentRouter](https://agentrouter.org/)
+  - **Google Gemini API Key** (Free tier available): [Google AI Studio](https://aistudio.google.com/app/apikey)
 
-1. **Clone the repository and enter the project folder**:
+## 1. Repository Setup
+
+Clone the official Butterfly repository to your machine and enter the project folder:
+
 ```bash
-git clone https://github.com/your-username/butterfly.git
-cd butterfly
+git clone https://github.com/GitHpriyanshu23/Butterfly.git
+cd Butterfly
 ```
 
-2. **Create and activate a virtual environment**:
+### Understanding the Codebase Layout
+
+Understanding the project structure makes development and troubleshooting straightforward:
+
+- **`backend/`**: Contains `main.py` (FastAPI application exposing authentication, streaming SSE endpoints `/query/stream`, ingestion background jobs `/ingest/jobs`, and session cookie management) and `start.sh` (production startup script).
+- **`frontend/`**: Contains the React 18 application, TailwindCSS styles, Lucide/Hugeicons, Motion/GSAP animations, Lenis smooth scrolling, and `vite.config.js` (dev server and API proxy).
+- **`src/`**: The core RAG retrieval and persistence library:
+  - `search.py`: Hybrid dense + BM25Okapi search, RRF fusion, Cross-Encoder reranking, and multi-model LLM generation.
+  - `chroma_store.py`: Tenant-isolated Chroma vector storage with deterministic SHA-256 chunk IDs.
+  - `database.py`: SQLAlchemy database manager with automatic SQLite local fallback or PostgreSQL pooling.
+  - `ingest.py`: Document extractors for PDF, DOCX, TXT/MD, and SSRF-hardened web scrapers.
+  - `drive_loader.py`: Google Drive OAuth 2.0 PKCE flow, file pickers, and document sync.
+  - `ingestion_jobs.py`: Asynchronous background worker queue with stage-by-stage progress tracking.
+- **`pyproject.toml` & `uv.lock`**: Python dependency manifests, pinned versions, PyTorch CPU index, and dev dependency groups.
+
+## 2. Environment Configuration (.env)
+
+Butterfly reads all configuration parameters from a `.env` file located in the repository root. Create your `.env` from the provided example:
+
 ```bash
+# On Linux / macOS:
+cp .env.example .env
+
+# On Windows (PowerShell):
+Copy-Item .env.example .env
+```
+
+Open `.env` in your editor and configure the variables according to your local setup:
+
+```ini
+# ==============================================================================
+# 1. LLM Provider Configuration
+# ==============================================================================
+# Choose your primary LLM provider: "agentrouter" or "google"
+LLM_PROVIDER=agentrouter
+
+# Option A: AgentRouter (DeepSeek v4 Flash - Default)
+AGENTROUTER_API_KEY=your_agentrouter_api_key_here
+AGENTROUTER_BASE_URL=https://agentrouter.org/v1
+AGENTROUTER_MODEL=deepseek-v4-flash
+AGENTROUTER_FALLBACK_MODELS=gpt-5.5
+LLM_CONNECT_TIMEOUT_SECONDS=10
+LLM_REQUEST_TIMEOUT_SECONDS=45
+
+# Option B: Google AI Studio (Gemini)
+GOOGLE_API_KEY=your_gemini_api_key_here
+GOOGLE_LLM_MODEL=gemini-3.5-flash-lite
+GOOGLE_LLM_FALLBACK_MODELS=gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.7-flash,gemini-3.6-flash
+
+# Cross-provider fallback: If Google experiences quota exhaustion (HTTP 429),
+# fall back to AgentRouter automatically:
+LLM_AGENTROUTER_FALLBACK_ENABLED=true
+
+# ==============================================================================
+# 2. Session, Cookies & Security
+# ==============================================================================
+# Random secret (at least 32 characters) used to sign session cookies with HMAC-SHA256
+BUTTERFLY_SESSION_SECRET=super-secret-random-32-character-key-for-local-dev-12345
+FRONTEND_URL=http://localhost:5173
+PORT=8000
+ENV=development
+
+# ==============================================================================
+# 3. Database & Persistent Storage (Zero-Config SQLite Locally)
+# ==============================================================================
+# When DATABASE_URL is commented out or omitted, Butterfly automatically uses
+# local SQLite at data/butterfly.sqlite3. No PostgreSQL required for local dev!
+# Production: DATABASE_URL=postgresql://postgres:password@localhost:5432/butterfly
+
+# ChromaDB persistence directory and runtime data directory:
+BUTTERFLY_DATA_DIR=./data
+CHROMA_PERSIST_DIR=./chroma_store
+
+# Embedding & Reranker Device Configuration:
+RAG_EMBEDDING_DEVICE=cpu
+RAG_RERANKER_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
+RAG_RERANKER_DEVICE=cpu
+RAG_RERANKER_BATCH_SIZE=8
+
+# ==============================================================================
+# 4. Google OAuth (Google Sign-In & Google Drive Sync) - Optional for basic dev
+# ==============================================================================
+GOOGLE_CLIENT_ID=your_client_id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your_client_secret_here
+GOOGLE_APP_REDIRECT_URI=http://localhost:8000/login/google/callback
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/callback
+```
+
+### Explaining Key Environment Options
+
+- **Automatic SQLite Fallback**: `src/database.py` checks whether `DATABASE_URL` is set. If not found, it automatically creates and migrations the SQLite database file at `data/butterfly.sqlite3`. This means you can get started immediately without setting up Docker or PostgreSQL.
+- **`BUTTERFLY_SESSION_SECRET`**: Every authenticated session is signed via HMAC-SHA256 and stored in an `HttpOnly` cookie (`butterfly_session`). In production (`ENV=production`), the backend enforces that this secret must be at least 32 characters.
+- **`LLM_AGENTROUTER_FALLBACK_ENABLED`**: When set to `true`, if your primary provider is Google and rate limits or daily quotas are exceeded, the backend automatically cascades down to AgentRouter.
+
+## 3. Python Backend Installation & Activation
+
+The backend requires Python 3.13, FastAPI, Uvicorn, ChromaDB, SentenceTransformers, and LangChain document parsers.
+
+### Step 3.1: Create & Activate Virtual Environment
+
+Create an isolated virtual environment in the project root:
+
+```bash
+# Windows (PowerShell):
 python -m venv .venv
-# On Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# On macOS / Linux:
+.\.venv\Scripts\Activate.ps1
+
+# macOS / Linux:
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-3. **Install Python dependencies**:
+> **Windows Tip**: If PowerShell shows a script execution error (`running scripts is disabled`), run `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser` once.
+
+### Step 3.2: Install Backend Dependencies
+
+Install the locked package tree from `pyproject.toml`:
+
 ```bash
-pip install -r requirements.txt
+# Using uv (Recommended - takes seconds):
+uv sync --dev
+
+# Or using standard pip:
+pip install -e .
 ```
 
-4. **Configure environment variables**:
-Create a `.env` file in the project root:
-```env
-GOOGLE_API_KEY=your_gemini_api_key_here
-GOOGLE_LLM_MODEL=gemini-3.5-flash-lite
-GOOGLE_LLM_FALLBACK_MODELS=gemini-3.1-flash-lite,gemini-3.5-flash
-EMBEDDING_MODEL=all-MiniLM-L6-v2
-CHROMA_PERSIST_DIRECTORY=./chroma_db
-JWT_SECRET=super_secret_session_key
-PORT=8000
-```
+*Note on PyTorch*: On Linux, Butterfly's `pyproject.toml` automatically points to the official CPU wheel (`https://download.pytorch.org/whl/cpu`) to avoid downloading heavy, unnecessary CUDA libraries for CPU inference.
 
-5. **Start the FastAPI backend server**:
+### Step 3.3: Launch the FastAPI Backend Server
+
+Run the development server with hot reload enabled:
+
 ```bash
-uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
+# Using uv:
+uv run uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+
+# Or directly with uvicorn:
+uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-## Frontend Setup
+Upon launching, the backend will:
+1. Connect to or initialize the SQLite database (`data/butterfly.sqlite3`).
+2. Run schema initialization for tables: `users`, `threads`, `messages`, `sources`, and `ingestion_jobs`.
+3. Initialize the persistent ChromaDB vector store in `./chroma_store`.
+4. Expose the API at `http://localhost:8000`.
 
-1. **Navigate to the frontend directory**:
+You can view the interactive OpenAPI documentation at **`http://localhost:8000/docs`**.
+
+## 4. React Frontend Installation & Development
+
+Open a **separate terminal window** for the frontend (leave the backend terminal running).
+
+### Step 4.1: Enter Frontend Directory & Install Packages
+
 ```bash
 cd frontend
-```
-
-2. **Install frontend dependencies**:
-```bash
 npm install
 ```
 
-3. **Launch the Vite development server**:
+This installs all dependencies including React 18, React Router v7, Lucide Icons, Hugeicons, TailwindCSS, Motion, GSAP, and Lenis smooth scrolling.
+
+### Step 4.2: Start Vite Development Server
+
 ```bash
 npm run dev
 ```
 
-Visit `http://localhost:5173` in your browser. Butterfly will automatically connect to your local backend at `http://localhost:8000`.
+Open your browser at:
+**`http://localhost:5173`**
 
-## Verifying Health
+### How the Frontend Connects to the Backend
 
-Verify your backend is operating with:
-```bash
-curl http://localhost:8000/health
+In development, `frontend/vite.config.js` includes a proxy rule that routes all API endpoints directly to `http://localhost:8000`:
+- `/auth` and `/app-auth` ➔ Authentication and login callbacks
+- `/query` ➔ Chat queries and SSE streaming answers
+- `/ingest` ➔ File uploads, web page scraper, and job status polling
+- `/drive` ➔ Google Drive file listing and OAuth synchronization
+- `/threads` ➔ Conversation thread management
+- `/feedback` ➔ User response ratings and feedback
+
+Because of this built-in proxy, session cookies (`butterfly_session`) and CSRF tokens (`X-CSRF-Token`) work out of the box with zero CORS issues on localhost.
+
+## 5. Google OAuth & Google Drive Sync (Step-by-Step)
+
+If you wish to enable **Google Sign-In** and **Google Drive synchronization**, follow these steps in Google Cloud Console:
+
+### Step 5.1: Create a Google Cloud Project
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
+2. Click the project dropdown in the top bar and select **New Project**.
+3. Name the project `Butterfly-App` and click **Create**.
+
+### Step 5.2: Configure OAuth Consent Screen
+1. In the left navigation bar, open **APIs & Services ➔ OAuth consent screen**.
+2. Select User Type: **External** and click **Create**.
+3. Enter App name (`Butterfly`) and select your email for User support and Developer contact.
+4. On the **Scopes** page, click **Add or Remove Scopes** and select:
+   - `.../auth/userinfo.email`
+   - `.../auth/userinfo.profile`
+   - `openid`
+   - `https://www.googleapis.com/auth/drive.readonly` (required for Google Drive document import)
+5. On the **Test users** page:
+   - Because your app is in "Testing" mode, only explicitly approved emails can sign in.
+   - Click **+ Add Users** and enter your personal Google email address.
+   - Save and complete the wizard.
+
+### Step 5.3: Enable the Google Drive API
+1. In the left sidebar, click **APIs & Services ➔ Enabled APIs & services**.
+2. Click **+ ENABLE APIS AND SERVICES**.
+3. Search for **Google Drive API**, click it, and click **Enable**.
+
+### Step 5.4: Create OAuth 2.0 Web Client Credentials
+1. In the left sidebar, click **APIs & Services ➔ Credentials**.
+2. Click **+ CREATE CREDENTIALS ➔ OAuth client ID**.
+3. Application type: Select **Web application**.
+4. **Authorized JavaScript origins**:
+   - `http://localhost:5173`
+   - `http://localhost:8000`
+5. **Authorized redirect URIs** *(⚠️ Must match exactly, no trailing slash)*:
+   - `http://localhost:8000/login/google/callback` (Used for user sign-in)
+   - `http://localhost:8000/auth/callback` (Used for Google Drive sync)
+6. Click **Create** and copy your **Client ID** and **Client Secret**.
+
+### Step 5.5: Save Credentials in `.env`
+Paste the copied credentials into your root `.env` file:
+
+```env
+GOOGLE_CLIENT_ID=123456789-abcdef.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-your_secret_here
+GOOGLE_APP_REDIRECT_URI=http://localhost:8000/login/google/callback
+GOOGLE_REDIRECT_URI=http://localhost:8000/auth/callback
 ```
-A healthy response returns status `healthy` along with the active Gemini LLM model and vector collection stats.
+
+Restart your backend server so the new OAuth settings take effect.
+
+## 6. Verifying System Health & First Run
+
+Once both the backend and frontend are running, you can test and verify your installation:
+
+### 1. Check Backend Health
+Execute a health request in your terminal:
+```bash
+curl http://localhost:8000/health/live
+# Expected response: {"status":"live"}
+
+curl http://localhost:8000/health/ready
+# Expected response: {"status":"ready","database":"connected"}
+```
+
+### 2. First-Run Model Download Notice
+When you perform your first search query or upload a document:
+- `SentenceTransformer` will automatically download `all-MiniLM-L6-v2` (~90MB).
+- `CrossEncoder` will download `cross-encoder/ms-marco-MiniLM-L-6-v2` (~80MB).
+This initial download takes 15–30 seconds. Models are cached on disk (`~/.cache/huggingface` or `$HF_HOME`), making all subsequent operations fast and offline-capable.
+
+### 3. Run the Automated Test Suites
+Verify that your local environment matches the production quality standards:
+
+```bash
+# Run backend test suite (ingestion, security, search scope):
+uv run pytest -q
+
+# Run frontend test suite (components, routes, navigation):
+npm --prefix frontend test
+```
+
+All tests should pass cleanly.
+
+## 7. Docker Deployment (Optional)
+
+Butterfly includes a production-grade multi-stage `Dockerfile` and startup script `backend/start.sh`:
+
+```bash
+# 1. Build the backend Docker image:
+docker build -t butterfly-backend .
+
+# 2. Run the container with persistent storage mounted at /data:
+docker run -d \
+  --name butterfly \
+  -p 8000:7860 \
+  -v butterfly_data:/data \
+  --env-file .env \
+  butterfly-backend
+```
+
+The container runs as non-root user `butterfly` (UID 1000) with Python 3.13-slim, CPU-only PyTorch, built-in healthchecks on `/health/live`, and persistent storage at `/data`.
+
+## 8. Common Troubleshooting & Diagnostics
+
+### ❌ Python Version Incompatibility
+- **Symptom**: `ERROR: Package requires-python >=3.13 but current version is 3.11/3.12`.
+- **Solution**: Install Python 3.13 using `uv python install 3.13` or download from [python.org](https://www.python.org/).
+
+### ❌ PowerShell Execution Policy Error on Windows
+- **Symptom**: `.\.venv\Scripts\Activate.ps1 cannot be loaded because running scripts is disabled on this system.`
+- **Solution**: Run this command once in an administrative PowerShell terminal:
+  ```powershell
+  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+  ```
+
+### ❌ Google OAuth: `redirect_uri_mismatch`
+- **Symptom**: Google returns a `400 Error: redirect_uri_mismatch`.
+- **Solution**: In Google Cloud Console ➔ Credentials ➔ Your Web Client, check Authorized redirect URIs. Ensure:
+  1. `http://localhost:8000/login/google/callback` is present.
+  2. `http://localhost:8000/auth/callback` is present.
+  3. There is **no trailing slash** (e.g. `/callback/` is incorrect).
+
+### ❌ Google OAuth: `Access blocked: App has not completed verification`
+- **Symptom**: Google displays a warning blocking access when attempting to sign in.
+- **Solution**: Go to **Google Cloud Console ➔ OAuth consent screen ➔ Test users** and add the Gmail address you are testing with.
+
+### ❌ Port Conflict (`8000` or `5173` already in use)
+- **Symptom**: `OSError: [Errno 48] Address already in use` or Vite starts on port `5174`.
+- **Solution**:
+  - Windows: Find the process using `netstat -ano | findstr :8000` and stop it via `taskkill /PID <PID> /F`.
+  - Alternatively, change `PORT=8001` in `.env` and adjust the Vite proxy accordingly.
+
+---
+
+You now have a fully functional, self-hosted Butterfly AI instance ready for document ingestion, Google Drive sync, and cited question answering!

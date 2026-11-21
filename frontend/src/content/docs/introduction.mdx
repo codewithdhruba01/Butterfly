@@ -1,53 +1,90 @@
 # Introduction
 
-Private, high-performance RAG knowledge engine for React & Python. Built on ChromaDB, Hybrid Retrieval, and Gemini LLM.
+Turn scattered documents, web pages, and Google Drive into cited, streaming answers.
 
-Butterfly provides beautifully designed, accessible, and privacy-first document intelligence. Built on ChromaDB, Reciprocal Rank Fusion, and Gemini, designed to connect seamlessly with Google Drive, local files, and web pages.
+Butterfly is an open-source, high-performance Retrieval-Augmented Generation (RAG) platform. It empowers teams and individuals to ask questions naturally across unstructured knowledge repositories and verify every claim with inspectable, passage-level citations.
 
 ## Turn scattered knowledge into grounded answers
 
-Connect multiple unstructured data repositories into a single unified conversational knowledge base. Ask complex cross-document questions and receive concise synthesis anchored by verified citations.
+Traditional AI chatbots operate as opaque black boxes — synthesizing answers from memory with unpredictable accuracy and frequent hallucinations. Butterfly replaces intuition with inspectable evidence.
 
-## Philosophy
+Whenever you query Butterfly, the system coordinates dense vector semantic retrieval, sparse BM25 lexical keyword matching, and cross-encoder neural reranking to pinpoint the exact paragraphs containing relevant facts. It streams synthesized answers token-by-token while anchoring statements directly to interactive citation badges. Clicking any citation opens the exact evidence passage, source document, and relevance score, giving you total confidence in every response.
 
-Butterfly follows the inspectable evidence model for RAG: grounded answers you can verify, with zero lock-in, private vector storage, and sensible defaults that work immediately.
+## What is Butterfly?
 
-AI chatbots are often treated as black boxes — generating ungrounded facts with hallucinated sources and unpredictable claims. Butterfly takes a different approach. It stays close to your original documents, fuses semantic dense vectors with sparse BM25 lexical scoring, and lets you inspect exact citation passages whenever you need confidence.
+Butterfly is a decoupled, privacy-first knowledge platform comprising a fast **React 18** frontend and an asynchronous **FastAPI** backend:
 
-The goal is simple: make knowledge retrieval feel like the rest of your stack — composable, verifiable, private, and easy to customize.
+- **Private & Tenant-Isolated**: All documents, Chroma vector embeddings, chat threads, and Google Drive tokens are strictly partitioned by authenticated user ID.
+- **Inspectable & Grounded**: Answers are grounded exclusively in retrieved source passages. No unverified speculation or data leakage.
+- **Multiple Model Providers**: Native support for **AgentRouter** (e.g. `deepseek-v4-flash`) and **Google Generative AI** (Gemini models), featuring automatic provider fallback and rate-limit cooldown handling.
+- **Production Ready & Composable**: Runs locally on SQLite and CPU embeddings, or scales in production with PostgreSQL, GPU-accelerated SentenceTransformers, persistent volumes, and Docker containers.
 
-## Why Butterfly?
+## Core Capabilities & Knowledge Sources
 
-Most RAG setups are either overly complex enterprise bloatware or fragile toy prototypes. Butterfly is built for teams that want reliable, grounded document intelligence without giving up control:
+Butterfly supports multi-modal ingestion across the formats modern teams rely on daily:
 
-- **Own Your Knowledge**: Keep documents, vector embeddings, and retrieval pipelines on your own private infrastructure with zero data leakage.
-- **Start Fast**: Upload a document or connect Google Drive and start asking questions in seconds with production-ready defaults.
-- **Scale Safely**: Hybrid search fuses BM25 keyword matching and dense vector embeddings with Reciprocal Rank Fusion.
-- **Inspectable Citations**: Trace every generated answer back to exact paragraph excerpts with relevance scores.
+- **PDF Documents (`.pdf`)**: Full-text extraction via `PyPDFLoader` with multi-page parsing, layout awareness, and page-level source attribution.
+- **Word Documents (`.docx`)**: Structural outline and hierarchy extraction via `Docx2txtLoader` with heading-aware chunking.
+- **Plain Text & Markdown (`.txt`, `.md`)**: Direct text ingestion retaining Markdown formatting, code fences, and structural bullet points.
+- **Public Web URLs**: Built-in web scraper with server-side request forgery (SSRF) protection, loopback/private IP blocking, and BeautifulSoup HTML sanitization (up to 5 redirects, 5MB ceiling).
+- **Google Drive Integration**: Direct OAuth 2.0 PKCE synchronization for Google Docs, Sheets, and cloud PDFs with read-only scopes.
+- **Background Ingestion Engine**: Asynchronous job queue (`src/ingestion_jobs.py`) providing live multi-stage progress tracking (`uploading`, `extracting`, `chunking`, `embedding`, `indexing`) resilient to network hiccups and proxy timeouts.
 
-## Any Document Format
+## Hybrid Retrieval & Reranking Architecture
 
-Butterfly works with any knowledge format your team uses. Extracted text is cleaned, chunked, and embedded with precision:
+Pure vector search frequently struggles with exact keywords, part numbers, error codes, and acronyms. Conversely, keyword search misses semantic context and synonyms. Butterfly solves this by unifying dense and sparse retrieval:
 
-- **PDF Documents** — Full text extraction with page numbers and layout awareness
-- **Google Drive** — Seamless one-click OAuth sync for documents and spreadsheets
-- **Word (DOCX)** — Automatic structure preservation and heading-based chunking
-- **Plain Text & Markdown** — Direct parsing with code fence and table extraction
-- **Web URLs** — Real-time web scraping and content sanitization
-- **CSV & Spreadsheets** — Structured row-by-row indexing for tabular data
+1. **Dense Vector Search**: Generates 384-dimensional dense embeddings using `SentenceTransformer` (`all-MiniLM-L6-v2`) and executes cosine similarity searches in persistent ChromaDB collections.
+2. **Sparse Lexical Search (BM25Okapi)**: Simultaneously queries an in-memory BM25 index to capture exact token matches and uncommon terminology.
+3. **Reciprocal Rank Fusion (RRF)**: Merges the top candidates from both search mechanisms using reciprocal rank scoring ($k=60$) to eliminate scoring scale discrepancies:
+   $$RRF\_Score(d) = \sum_{m \in M} \frac{1}{k + rank_m(d)}$$
+4. **Cross-Encoder Neural Reranking**: Evaluates candidate passages through a cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) with full cross-attention over query-document pairs, placing the most semantically relevant evidence at the top of the context window.
+5. **Context Window Expansion**: Expands selected chunks with adjacent parent context so the LLM understands surrounding nuance without truncating critical thoughts.
 
-## Features
+## Supported LLM Providers & Real-Time Streaming
 
-- **Hybrid Search Engine**: Dense vector search + Sparse BM25 + Cross-Encoder reranking
-- **Streaming Gemini Responses**: Low-latency token streaming with typing indicators
-- **Verifiable Sources**: Interactive citation badges with live evidence excerpt popovers
-- **Session Isolation**: User-scoped threads, chat history, and document collections
-- **Extensible Architecture**: Modular plugins and Model Context Protocol (MCP) support
+Butterfly decouples generation from vendor lock-in with a modular LLM pipeline:
+
+- **AgentRouter (Default)**: Ultra-fast streaming inference powered by models such as `deepseek-v4-flash` over an OpenAI-compatible API protocol.
+- **Google Generative AI**: Direct support for Gemini models, including `gemini-2.5-flash`, `gemini-3.5-flash-lite`, and customizable fallbacks (`gemini-3.8-flash`, `gemini-3.7-flash`).
+- **Resilient Fallbacks & Cooldowns**: Built-in detection for HTTP 429 and quota exhaustion automatically triggers graceful model switching and calculates accurate daily reset cooldown windows.
+- **Server-Sent Events (SSE)**: Streams low-latency tokens to the browser alongside real-time activity events (`activity`, `sources`, `token`, `done`), providing users complete visibility into retrieval stages.
+
+## Multi-Tenant Security & Privacy Model
+
+Security and data sovereignty are fundamental design principles in Butterfly:
+
+- **Tenant-Scoped Data Isolation**: Every vector embedding, document record, message, and thread is bound to a validated `user_id`. Queries never cross tenant boundaries.
+- **Zero External Telemetry**: ChromaDB telemetry is disabled (`anonymized_telemetry=False`), and your vector embeddings remain strictly on your local disk or private storage volume.
+- **Hardened Ingestion**: URL ingestion enforces strict SSRF defense by validating DNS resolutions against non-routable, private, loopback, and link-local IP blocks.
+- **Session Security**: First-party session cookies signed with HMAC-SHA256 (`BUTTERFLY_SESSION_SECRET`, 7-day TTL), password hashing via bcrypt, and strict CSRF tokens (`X-CSRF-Token`) on all state-modifying endpoints.
+
+## System Architecture & Technology Stack
+
+Butterfly is designed with modern, composable technologies:
+
+- **Frontend Application**: React 18, Vite, React Router v7, Lucide Icons, Hugeicons, TailwindCSS, Motion, GSAP, and Lenis smooth scrolling.
+- **API Engine**: FastAPI, Uvicorn, Pydantic v2, and Server-Sent Events (SSE).
+- **Retrieval & NLP**: ChromaDB vector store, LangChain document loaders, Rank-BM25, and SentenceTransformers / Hugging Face models.
+- **Relational Persistence**: PostgreSQL for production environments with automatic zero-configuration SQLite fallback (`data/butterfly.sqlite3`) for local development.
+- **Evaluation Suite**: Automated RAGAS assessment tool (`evaluation/ragas_eval.py`) to systematically measure context precision, context recall, faithfulness, and answer relevance.
+
+## Deployment & Production Environments
+
+Butterfly supports multiple production-ready deployment topologies:
+
+- **Frontend Hosting**: Cloudflare Pages with Cloudflare Pages Functions reverse-proxying `/api/*` to maintain first-party session cookies and eliminate CORS complications.
+- **Backend Hosting**: Dockerized FastAPI container running on Hugging Face Spaces (port 7860 with persistent storage mounted at `/data`) or self-hosted on AWS EC2 behind an Nginx reverse proxy with SSL.
+- **Persistent Storage**: Preserves embeddings, model caches, and SQLite/PostgreSQL databases across container restarts.
 
 ## Contributing
 
-We welcome community contributions, bug reports, and pull requests. Check out our open GitHub issues to get involved with vector indexing, plugin connectors, or UI features.
+Butterfly is an open-source project and welcomes community contributions, bug reports, and suggestions. Whether you want to add new ingestion loaders, optimize vector retrieval, integrate additional LLM providers, or improve the user interface:
+
+- Explore issues and discussions on our [GitHub repository](https://github.com/GitHpriyanshu23/Butterfly).
+- Submit pull requests with unit tests and clear commit messages.
+- Run frontend and backend test suites (`pytest`, `npm test`) before submitting changes.
 
 ## Code of Conduct
 
-Our project values open, respectful, and inclusive collaboration. Everyone participating in the Butterfly community is expected to uphold our code of conduct.
+Our project values open, respectful, and inclusive collaboration. All members of the Butterfly community — contributors, maintainers, and users — are expected to uphold a welcoming and respectful environment free from harassment or discrimination.
