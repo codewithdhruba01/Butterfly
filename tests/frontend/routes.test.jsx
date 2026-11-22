@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import headingsCss from '../../frontend/src/styles/headings.css?raw'
-import LegalPage from '../../frontend/src/components/LegalPage.jsx'
+import PrivacyPolicy from '../../frontend/src/pages/PrivacyPolicy.jsx'
 import ChatErrorBoundary from '../../frontend/src/components/ChatErrorBoundary.jsx'
 
 describe('route recovery and legal surfaces', () => {
@@ -17,7 +17,7 @@ describe('route recovery and legal surfaces', () => {
   })
 
   it('renders linked privacy, terms, and cookie policies', () => {
-    render(<MemoryRouter><LegalPage kind="privacy" /></MemoryRouter>)
+    render(<MemoryRouter><PrivacyPolicy /></MemoryRouter>)
     expect(screen.getByRole('heading', { name: 'Privacy Policy' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Terms' }).getAttribute('href')).toBe('/terms')
     expect(screen.getByRole('link', { name: 'Cookies' }).getAttribute('href')).toBe('/cookies')

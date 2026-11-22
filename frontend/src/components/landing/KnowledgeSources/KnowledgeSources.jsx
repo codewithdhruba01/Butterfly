@@ -1,4 +1,5 @@
 import React from 'react'
+import './knowledge-sources.css'
 
 const SOURCES = [
   { name: 'Google Drive', icon: '/icons/Gdrive.png' },
@@ -11,7 +12,6 @@ const SOURCES = [
 ]
 
 export default function KnowledgeSources() {
-  // Duplicate array 3 times for completely seamless, gap-free infinite scrolling
   const duplicatedSources = [...SOURCES, ...SOURCES, ...SOURCES]
 
   return (

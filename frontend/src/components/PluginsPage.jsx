@@ -18,6 +18,7 @@ import {
   Sliders,
   FolderSync,
 } from 'lucide-react'
+import '../styles/plugins.css'
 
 const AVAILABLE_PLUGINS = [
   {

@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Knowledge Sources Strip Marquee (Below Built for your docs)
+   ========================================================================== */
+
+.marquee-strip-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 6px 0 0;
+  z-index: 2;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.marquee-blur-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.marquee-blur-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 140px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.marquee-strip-track {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  width: max-content;
+  animation: marquee-strip-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.marquee-strip-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-strip-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% / 3));
+  }
+}
+
+.marquee-source-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+  opacity: 0.85;
+}
+
+.marquee-source-pill:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.source-pill-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.source-pill-icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.source-pill-name {
+  font-family: 'Space Grotesk', Inter, -apple-system, sans-serif;
+  font-size: 0.94rem;
+  font-weight: 400;
+  color: #e4e4e7;
+  letter-spacing: -0.02em;
+}

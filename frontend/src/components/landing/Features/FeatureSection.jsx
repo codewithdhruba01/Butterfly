@@ -1,4 +1,4 @@
-import '../../styles/feature-section.css'
+import './feature-section.css'
 
 export default function FeatureSection() {
   return (

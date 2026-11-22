@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import '../../styles/workplace.css'
+import './workplace.css'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   ArrowUp,
+  Blocks,
   Check,
   ChevronDown,
   ChevronsUpDown,
@@ -259,8 +260,8 @@ export default function Workplace() {
                   <span>Data Center</span>
                 </button>
                 <button type="button" className="demo-nav-btn">
-                  <Cloud size={14} />
-                  <span>Connect Apps</span>
+                  <Blocks size={14} />
+                  <span>Plugins</span>
                 </button>
               </div>
 
