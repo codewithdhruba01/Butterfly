@@ -68,6 +68,7 @@ import UserAvatar from '../components/UserAvatar.jsx'
 import PluginsPage from '../components/PluginsPage.jsx'
 import ResponseActions from '../components/ResponseActions.jsx'
 import KnowledgeBase from './KnowledgeBase.jsx'
+import Sidebar from '../components/ui/Sidebar.jsx'
 
 function isSimpleGreeting(value) {
   const normalized = String(value || '')
@@ -1395,339 +1396,42 @@ export default function Chat({ user, onUserChange, onToast }) {
         <HugeiconsIcon icon={LayoutAlignRightIcon} size={20} />
       </button>
 
-      {compactSidebarOpen && (
-        <button
-          className="compact-sidebar-backdrop"
-          type="button"
-          onClick={() => setCompactSidebarOpen(false)}
-          aria-label="Close sidebar"
-          tabIndex={-1}
-        />
-      )}
-
-      {sidebarCollapsed && (
-        <aside
-          className="chat-collapsed-rail"
-          onClick={(e) => {
-            if (e.target === e.currentTarget || e.target.classList.contains('rail-spacer')) {
-              setSidebarCollapsed(false)
-            }
-          }}
-        >
-          <button
-            className="rail-logo"
-            type="button"
-            onClick={() => setSidebarCollapsed(false)}
-            aria-label="Open sidebar"
-            title="Open sidebar"
-          >
-            <img src="/butterflylogo.png" alt="Butterfly logo" className="rail-logo-img" />
-            <HugeiconsIcon icon={LayoutAlignRightIcon} size={18} className="rail-open-icon" />
-          </button>
-
-          <button
-            className={`rail-icon-btn ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
-            type="button"
-            onClick={startNewChat}
-            aria-label={t('newChat') || 'New chat'}
-            title={t('newChat') || 'New chat'}
-          >
-            <SquarePen size={17} />
-          </button>
-
-          <button
-            className="rail-icon-btn"
-            type="button"
-            onClick={() => onToast('Search chats')}
-            aria-label="Search chats"
-            title="Search chats"
-          >
-            <Search size={17} />
-          </button>
-
-          <button
-            className={`rail-icon-btn ${appView === 'data' ? 'active' : ''}`}
-            type="button"
-            onClick={() => navigate('/chat/data')}
-            aria-label="Data Center"
-            title="Data Center"
-          >
-            <Database size={17} />
-          </button>
-
-          <button
-            className={`rail-icon-btn ${appView === 'plugins' ? 'active' : ''}`}
-            type="button"
-            onClick={() => navigate('/chat/plugins')}
-            aria-label={t('plugins') || 'Plugins'}
-            title={t('plugins') || 'Plugins'}
-          >
-            <Blocks size={17} />
-          </button>
-
-          <div
-            className="rail-spacer"
-            onClick={() => setSidebarCollapsed(false)}
-            title="Click to open sidebar"
-          />
-
-          <div className="rail-profile-wrap">
-            {profileMenuOpen && (
-              <div className="profile-dropup rail-profile-dropup">
-                <p>{user?.email || 'Signed in'}</p>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); openSettingsModal('general'); }}><Settings size={15} /> {t('settings')} <span>⇧⌘,</span></button>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); openSettingsModal('help'); }}><CircleHelp size={15} /> {t('helpFaq')}</button>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); openSettingsModal('about'); }}><Info size={15} /> {t('learnMore')} <ChevronRight size={14} /></button>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); setSettingsModalOpen(false); setFeedbackModalOpen(true); }}><MessageSquareHeart size={15} /> {t('giveFeedback')}</button>
-                <hr />
-                <button type="button" onClick={handleLogout}><LogOut size={15} /> {t('logOut')}</button>
-                <div className="profile-product-version" aria-label="Butterfly version 1.0">
-                  <span>Butterfly</span>
-                  <strong>v1.0</strong>
-                </div>
-              </div>
-            )}
-            <button
-              className="rail-profile-btn"
-              type="button"
-              onClick={() => setProfileMenuOpen((open) => !open)}
-              aria-label="Account menu"
-              title={displayName}
-              aria-expanded={profileMenuOpen}
-            >
-              <UserAvatar user={user} displayName={displayName} />
-            </button>
-          </div>
-        </aside>
-      )}
-
-      {!sidebarCollapsed && (
-        <aside id="chat-navigation-sidebar" className={`chat-sidebar ${compactSidebarOpen ? 'compact-open' : ''}`}>
-          <div className="chat-sidebar-header">
-            <Link to="/chat" className="chat-sidebar-brand" onClick={() => setCompactSidebarOpen(false)}>
-              <img src="/butterflylogo.png" alt="Butterfly logo" className="chat-sidebar-brand-logo" />
-              <span>Butterfly</span>
-            </Link>
-            <div className="chat-sidebar-header-actions">
-              <button
-                className="sidebar-action-icon-btn"
-                type="button"
-                onClick={() => onToast('Search chats')}
-                aria-label="Search chats"
-                title="Search chats"
-              >
-                <Search size={18} />
-              </button>
-              <button
-                className="sidebar-toggle-btn"
-                type="button"
-                onClick={collapseOrCloseSidebar}
-                aria-label="Collapse sidebar"
-                title="Collapse sidebar"
-              >
-                <HugeiconsIcon icon={LayoutAlignLeftIcon} size={18} />
-              </button>
-            </div>
-          </div>
-
-          <button
-            className={`new-chat-pill ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
-            onClick={startNewChat}
-          >
-            <SquarePen size={18} />
-            <span>{t('newChat') || 'New chat'}</span>
-          </button>
-
-          <div className="sidebar-nav-group">
-            <button className={`history-btn ${appView === 'data' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/data')}>
-              <Database size={18} /> <span>Data Center</span>
-            </button>
-            <button className={`history-btn ${appView === 'plugins' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/plugins')}>
-              <Blocks size={18} /> <span>{t('plugins') || 'Plugins'}</span>
-            </button>
-          </div>
-
-          <div className="sidebar-threads-scroll">
-            {pinnedThreads.length > 0 && (
-              <div className="sidebar-pinned-section">
-                <button
-                  type="button"
-                  className="chat-sidebar-section-title pinned-section-header"
-                  onClick={() => setPinnedCollapsed((prev) => !prev)}
-                  aria-expanded={!pinnedCollapsed}
-                >
-                  <span>{t('pinnedChats') || 'Pinned'}</span>
-                  <ChevronDown size={14} className={`pinned-header-chevron ${pinnedCollapsed ? 'is-collapsed' : ''}`} />
-                </button>
-                {!pinnedCollapsed && (
-                  <div className="sidebar-pinned-list">
-                    {pinnedThreads.map((thread) => (
-                      <div key={`pinned-${thread.id}`} className={`history-item ${thread.id === activeThread?.id ? 'active' : ''} is-pinned`}>
-                        <button
-                          className={`history-btn ${thread.id === activeThread?.id ? 'active' : ''}`}
-                          onClick={() => openThread(thread.id)}
-                          title={thread.title || 'New Chat'}
-                        >
-                          <span className="history-title-text">{thread.title || 'New Chat'}</span>
-                        </button>
-                        <button
-                          type="button"
-                          className="history-pin-btn"
-                          title="Unpin"
-                          aria-label={`Unpin ${thread.title || 'chat'}`}
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            togglePinThread(thread.id)
-                          }}
-                        >
-                          <Pin size={14} fill="currentColor" />
-                        </button>
-                        <button
-                          className="history-options-btn"
-                          aria-label={`Chat options for ${thread.title || 'New Chat'}`}
-                          aria-haspopup="menu"
-                          aria-expanded={threadMenu?.id === thread.id}
-                          onClick={(event) => openThreadMenu(event, thread)}
-                        >
-                          <MoreHorizontal size={16} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            <div className="chat-sidebar-section-title all-chats-section-title">
-              <span>{t('yourChats') || 'All'}</span>
-              <button
-                type="button"
-                className="sidebar-filter-btn"
-                title="Filter chats"
-                aria-label="Filter chats"
-                onClick={() => onToast?.('Filter chats')}
-              >
-                <Filter size={14} />
-              </button>
-            </div>
-
-            {unpinnedThreads.map((thread) => (
-              <div key={thread.id} className={`history-item ${thread.id === activeThread?.id ? 'active' : ''}`}>
-                <button
-                  className={`history-btn ${thread.id === activeThread?.id ? 'active' : ''}`}
-                  onClick={() => openThread(thread.id)}
-                  title={thread.title || 'New Chat'}
-                >
-                  <span className="history-title-text">{thread.title || 'New Chat'}</span>
-                </button>
-                <button
-                  className="history-options-btn"
-                  aria-label={`Chat options for ${thread.title || 'New Chat'}`}
-                  aria-haspopup="menu"
-                  aria-expanded={threadMenu?.id === thread.id}
-                  onClick={(event) => openThreadMenu(event, thread)}
-                >
-                  <MoreHorizontal size={16} />
-                </button>
-              </div>
-            ))}
-          </div>
-
-          <div className="chat-sidebar-footer">
-            {profileMenuOpen && (
-              <div className="profile-dropup">
-                <p>{user?.email || 'Signed in'}</p>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); openSettingsModal('general'); }}><Settings size={15} /> {t('settings')} <span>⇧⌘,</span></button>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); openSettingsModal('help'); }}><CircleHelp size={15} /> {t('helpFaq')}</button>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); openSettingsModal('about'); }}><Info size={15} /> {t('learnMore')} <ChevronRight size={14} /></button>
-                <button type="button" onClick={() => { setProfileMenuOpen(false); setSettingsModalOpen(false); setFeedbackModalOpen(true); }}><MessageSquareHeart size={15} /> {t('giveFeedback')}</button>
-                <hr />
-                <button type="button" onClick={handleLogout}><LogOut size={15} /> {t('logOut')}</button>
-                <div className="profile-product-version" aria-label="Butterfly version 1.0">
-                  <span>Butterfly</span>
-                  <strong>v1.0</strong>
-                </div>
-              </div>
-            )}
-            <div className="sidebar-user-row">
-              <button
-                className="user-pill-btn"
-                type="button"
-                onClick={() => setProfileMenuOpen((open) => !open)}
-                aria-expanded={profileMenuOpen}
-                title="Account menu"
-              >
-                <div className="user-avatar-badge">
-                  <UserAvatar user={user} displayName={displayName} />
-                </div>
-                <div className="user-info-text">
-                  <span className="user-display-name">{user?.name || displayName}</span>
-                  <span className="user-plan-badge">Free</span>
-                </div>
-              </button>
-              <button
-                className="sidebar-settings-gear-btn"
-                type="button"
-                onClick={() => openSettingsModal('general')}
-                aria-label={t('settings') || 'Settings'}
-                title={t('settings') || 'Settings'}
-              >
-                <Settings size={18} />
-              </button>
-            </div>
-          </div>
-        </aside>
-      )}
-
-      {threadMenu && (
-        <div
-          ref={threadMenuRef}
-          className="thread-options-menu"
-          role="menu"
-          aria-label={`Options for ${threadMenu.title}`}
-          style={{ top: threadMenu.top, left: threadMenu.left }}
-        >
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              togglePinThread(threadMenu.id)
-              setThreadMenu(null)
-            }}
-          >
-            {pinnedThreadIds.has(threadMenu.id) ? (
-              <>
-                <PinOff size={16} /> Unpin
-              </>
-            ) : (
-              <>
-                <Pin size={16} /> Pin
-              </>
-            )}
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            onClick={() => {
-              setRenameDialog({ id: threadMenu.id, title: threadMenu.title })
-              setThreadMenu(null)
-            }}
-          >
-            <Pencil size={16} /> Rename
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            className="danger"
-            onClick={() => {
-              setDeleteDialog({ id: threadMenu.id, title: threadMenu.title })
-              setThreadMenu(null)
-            }}
-          >
-            <Trash2 size={16} /> Delete
-          </button>
-        </div>
-      )}
+      <Sidebar
+        sidebarCollapsed={sidebarCollapsed}
+        setSidebarCollapsed={setSidebarCollapsed}
+        compactSidebarOpen={compactSidebarOpen}
+        setCompactSidebarOpen={setCompactSidebarOpen}
+        appView={appView}
+        activeThreadId={activeThreadId}
+        activeThread={activeThread}
+        pinnedThreads={pinnedThreads}
+        unpinnedThreads={unpinnedThreads}
+        pinnedThreadIds={pinnedThreadIds}
+        pinnedCollapsed={pinnedCollapsed}
+        setPinnedCollapsed={setPinnedCollapsed}
+        startNewChat={startNewChat}
+        openThread={openThread}
+        togglePinThread={togglePinThread}
+        threadMenu={threadMenu}
+        setThreadMenu={setThreadMenu}
+        openThreadMenu={openThreadMenu}
+        threadMenuRef={threadMenuRef}
+        setRenameDialog={setRenameDialog}
+        setDeleteDialog={setDeleteDialog}
+        user={user}
+        displayName={displayName}
+        profileMenuOpen={profileMenuOpen}
+        setProfileMenuOpen={setProfileMenuOpen}
+        openSettingsModal={openSettingsModal}
+        setSettingsModalOpen={setSettingsModalOpen}
+        setFeedbackModalOpen={setFeedbackModalOpen}
+        handleLogout={handleLogout}
+        collapseOrCloseSidebar={collapseOrCloseSidebar}
+        navigateFromSidebar={navigateFromSidebar}
+        navigate={navigate}
+        onToast={onToast}
+        t={t}
+      />
 
       {renameDialog && (
         <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => !threadActionPending && setRenameDialog(null)}>
