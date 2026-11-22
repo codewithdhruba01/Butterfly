@@ -1,55 +1,229 @@
-# Architecture
+# Architecture & System Design
 
-Understand how Butterfly's high-performance retrieval and synthesis engine operates under the hood.
+Deep dive into Butterfly's decoupled, privacy-first Retrieval-Augmented Generation (RAG) architecture.
 
-## System Overview
+Butterfly is engineered to deliver fast, inspectable, and verifiable answers over unstructured documents, public web URLs, and Google Drive repositories. This document details the architectural layers, data ingestion flow, hybrid retrieval and neural reranking pipeline, multi-tenant isolation model, and deployment topology.
 
-Butterfly is architected as a decoupled, privacy-first RAG platform with a FastAPI asynchronous backend and a modern React Vite frontend.
+## High-Level System Architecture
+
+Butterfly decouples presentation, orchestration, retrieval, and persistence into clear architectural tiers:
 
 ```
-+-----------------------------------------------------------+
-|                      React Frontend                       |
-|   (Interactive Citations, Markdown, SSE Streaming Chat)   |
-+-----------------------------+-----------------------------+
-                              |
-                     REST / SSE Protocol
-                              |
-+-----------------------------v-----------------------------+
-|                      FastAPI Engine                       |
-|   (User Authentication, Document Ingestion, Thread Cache) |
-+-----------------------------+-----------------------------+
-                              |
-     +------------------------+------------------------+
-     |                                                 |
-+----v--------------------+               +------------v------------+
-|   Dense Vector Search   |               |    Sparse Lexical BM25  |
-|  (ChromaDB + Embeddings)|               |    (Rank-BM25 Engine)   |
-+----+--------------------+               +------------+------------+
-     |                                                 |
-     +------------------------+------------------------+
-                              |
-                 Reciprocal Rank Fusion (RRF)
-                              |
-              Cross-Encoder Reranking (BGE-Reranker)
-                              |
-+-----------------------------v-----------------------------+
-|                     Gemini LLM Engine                     |
-|           (Grounded Generation with Citation Anchors)     |
-+-----------------------------------------------------------+
++-------------------------------------------------------------------------+
+|                             React 18 Client                             |
+|       (TailwindCSS, Motion, GSAP, SSE Streaming, Citation Popovers)      |
++------------------------------------+------------------------------------+
+                                     |
+                HTTPS / First-Party Reverse Proxy (/api/*)
+                                     |
++------------------------------------v------------------------------------+
+|                         FastAPI Application Core                        |
+|   (HMAC Sessions, CSRF Guard, Ingestion Jobs, Multi-Model Coordinator)  |
++------------------+-----------------------------------+------------------+
+                   |                                   |
+         Asynchronous Ingestion                Hybrid Query Pipeline
+                   |                                   |
+         +---------v---------+               +---------v---------+
+         | Extract & Chunk   |               | Dual Retrieval:   |
+         | (PDF, DOCX, URLs) |               | Dense + BM25Okapi |
+         +---------+---------+               +---------+---------+
+                   |                                   |
+         +---------v---------+               +---------v---------+
+         | SentenceTransform |               | Reciprocal Rank   |
+         | (all-MiniLM-L6-v2)|               | Fusion (RRF k=60) |
+         +---------+---------+               +---------+---------+
+                   |                                   |
+         +---------v---------+               +---------v---------+
+         | Write to ChromaDB |               | Cross-Encoder     |
+         | & SQLite/Postgres |               | Neural Reranking  |
+         +-------------------+               +---------+---------+
+                                                       |
+                                             +---------v---------+
+                                             | Context Expansion |
+                                             | & LLM Synthesis   |
+                                             | (AgentRouter/Gem) |
+                                             +-------------------+
 ```
 
-## Ingestion Pipeline
+The system operates around two primary execution loops:
+1. **The Ingestion Loop (Write Path)**: Transforms unstructured files, web pages, and Google Drive items into clean text chunks, generates dense vector representations alongside an in-memory sparse keyword index, and commits them to persistent storage.
+2. **The Retrieval & Generation Loop (Read Path)**: Dispatches user queries in parallel across dense vector and sparse lexical indices, merges candidates via Reciprocal Rank Fusion, evaluates query-passage pairs using a cross-encoder reranker, and streams synthesized answers with verifiable citations over Server-Sent Events (SSE).
 
-1. **Extraction**: Unstructured documents (PDF, DOCX, TXT, Web URLs) are parsed into standardized text structures with metadata (source path, page numbers, timestamps).
-2. **Chunking**: Text is split using an adaptive recursive character text splitter with boundary awareness to prevent semantic cutting.
-3. **Dual Indexing**:
-   - Dense embeddings are generated using lightweight sentence transformers and stored in a private Chroma collection.
-   - Text chunks are simultaneously indexed in an in-memory BM25 index for exact keyword retrieval.
+## Component Architecture Breakdown
 
-## Retrieval & Ranking
+### 1. Presentation Tier (React 18 + Vite)
+- **Framework**: React 18, React Router v7, and Vite dev proxy.
+- **Motion & Visuals**: Motion and GSAP for responsive UI animations, accompanied by Lenis for smooth inertial scrolling.
+- **Real-Time Stream Consumer**: Implements a chunk buffer and reveal queue (`revealQueue`) to smooth incoming Server-Sent Events into a natural typing cadence.
+- **Citation Inspection Engine**: Renders interactive inline badges (`[1]`, `[2]`) that open modal popovers displaying exact document excerpts, source attribution, and relevance scores.
+- **Progress Tracking**: Consumes multi-stage ingestion progress updates (`UploadProgress`) across file extraction, chunking, embedding, and indexing phases.
 
-- **Vector Distance**: Cosine similarity is computed against dense document vectors.
-- **Lexical Score**: BM25 scoring measures exact frequency and inverse document frequency.
-- **RRF Merge**: Reciprocal Rank Fusion combines the ranked candidate sets:
+### 2. API & Gateway Tier (FastAPI + Uvicorn)
+- **Framework**: Asynchronous FastAPI running under Uvicorn with Pydantic v2 data validation.
+- **Reverse Proxy Integration**: In production, Cloudflare Pages Functions forwards `/api/*` requests to the backend, ensuring cookies remain strictly first-party.
+- **Session Security**: Issues tamper-proof, HMAC-SHA256 signed `butterfly_session` cookies with a 7-day TTL (`SESSION_TTL_SECONDS = 604800`).
+- **CSRF Defense**: Generates a cryptographic token on login and enforces matching `X-CSRF-Token` headers on all state-modifying POST, PUT, and DELETE routes.
+- **Rate Limiting**: Protects authentication endpoints with sliding-window brute-force defense (maximum 8 attempts per 15-minute window).
+
+### 3. Asynchronous Job & Ingestion Tier
+- **Worker Registry**: Ingestion tasks execute in background threads (`src/ingestion_jobs.py`) tracked by unique job IDs.
+- **Network Resilience**: Status polling (`/ingest/jobs/{job_id}`) prevents Cloudflare and proxy 504 gateway timeouts on large uploads.
+- **Document Extractors**:
+  - `PyPDFLoader`: Extracts page-aware text from PDF documents.
+  - `Docx2txtLoader`: Extracts Word documents while preserving section headers.
+  - `TextLoader`: Streams plain text and Markdown files.
+  - `BeautifulSoup4`: Sanitizes HTML from web pages, stripping script tags, navigation bars, and footers.
+- **SSRF Hardened Scraper**: `validate_url` resolves DNS entries and rejects non-global, loopback, private, and link-local IP addresses before fetching external URLs.
+
+### 4. Storage & Vector Tier
+- **ChromaDB**: Dedicated persistent vector database (`src/chroma_store.py`) stored in `./chroma_store` (or mounted at `/data/chroma_store`).
+  - HNSW index utilizing **Cosine Distance** (`{"hnsw:space": "cosine"}`).
+  - Strict tenant partitioning on all queries via metadata filters (`{"user_id": uid}`).
+  - Zero external telemetry (`anonymized_telemetry=False`).
+- **Relational Storage (SQLAlchemy)**:
+  - **Production**: PostgreSQL (e.g. Supabase, AWS RDS) with automated connection pooling (`pool_size=10`, `max_overflow=20`, `pool_pre_ping=True`).
+  - **Local Development**: Automatic fallback to embedded SQLite (`data/butterfly.sqlite3`).
+  - Manages schemas for `users`, `threads`, `messages`, `sources`, `oauth_tokens`, and `feedbacks`.
+
+## Ingestion & Document Processing Pipeline
+
+The ingestion pipeline transforms raw multi-modal data into structured, searchable evidence chunks:
+
+```
+[Raw Document / URL] 
+       │
+       ▼
+[Extraction & Text Normalization]
+       │
+       ▼
+[Recursive Boundary Chunking] ──▶ (1000 chars, 200 overlap)
+       │
+       ├─────────────────────────────────┐
+       ▼                                 ▼
+[SentenceTransformers Embedding]   [BM25 Tokenization]
+ (384-dimensional dense vector)    (In-memory inverted index)
+       │                                 │
+       ▼                                 ▼
+[ChromaDB HNSW Persistence]        [BM25Okapi Lexical Index]
+```
+
+1. **Format Validation**: Files are checked against strict MIME type rules and size limits (50MB per file; 5MB per web URL).
+2. **Deterministic Source Identification**: Each source receives a canonical SHA-256 identifier based on the user ID, source type, and sanitized path (`src_<digest>`).
+3. **Adaptive Recursive Chunking**: Text is partitioned using recursive character boundary detection (`chunk_size=1000`, `chunk_overlap=200`). This ensures sentences and semantic blocks are not severed mid-thought.
+4. **Dense Vector Generation**: Chunks are embedded using `SentenceTransformer("all-MiniLM-L6-v2")`, producing 384-dimensional dense vectors.
+5. **Dual Indexing**:
+   - Dense vectors are stored in the user's Chroma collection alongside metadata (chunk index, source path, page numbers, timestamps).
+   - In parallel, chunk tokens are added to an in-memory `BM25Okapi` index for sparse term matching.
+
+## Hybrid Retrieval & Neural Reranking Engine
+
+Pure vector search struggles with exact keywords, part numbers, and error codes. Pure keyword search misses semantic synonyms. Butterfly solves this through a four-stage hybrid retrieval pipeline:
+
+```
+Query: "What is the timeout threshold in section 4.2?"
+   │
+   ├─────────────────────────────────────────┐
+   ▼                                         ▼
+[Dense Vector Retrieval]             [Sparse BM25 Search]
+ Top 20 Semantic Candidates           Top 20 Lexical Matches
+   │                                         │
+   └────────────────────┬────────────────────┘
+                        │
+                        ▼
+       [Reciprocal Rank Fusion (RRF k=60)]
+          Merged Candidate Pool (Top 15)
+                        │
+                        ▼
+      [Cross-Encoder Neural Reranking]
+       (ms-marco-MiniLM-L-6-v2 Model)
+        Re-scored by Joint Attention
+                        │
+                        ▼
+          [Parent-Context Expansion]
+     Enrich Top 5 Chunks with Adjacent Context
+                        │
+                        ▼
+        [Injected into LLM Prompt Window]
+```
+
+### 1. Dual Retrieval (Dense + Sparse)
+When a query arrives, Butterfly executes dense cosine similarity matching in ChromaDB and sparse BM25 scoring across the tokenized index simultaneously.
+
+### 2. Reciprocal Rank Fusion (RRF)
+To reconcile distance metrics across dense vector space and lexical frequency distributions, Butterfly merges candidate rankings using Reciprocal Rank Fusion:
+
 $$RRF\_Score(d) = \sum_{m \in M} \frac{1}{k + rank_m(d)}$$
-- **Reranking**: A cross-encoder model evaluates the fused top candidates to determine final semantic relevance before injecting into the context window.
+
+Where $M$ represents the retrieval methods (dense vector search and BM25), $rank_m(d)$ is the 1-based ordinal rank of document $d$, and $k$ is the smoothing constant set to $60$.
+
+### 3. Cross-Encoder Neural Reranking
+While bi-encoders (like `all-MiniLM-L6-v2`) generate document embeddings independently, the cross-encoder (`cross-encoder/ms-marco-MiniLM-L-6-v2`) processes query and passage jointly:
+- Computes full multi-head self-attention between query tokens and document tokens.
+- Eliminates bi-encoder semantic distortion and surfaces the most precise factual evidence.
+- Ranks candidate passages by joint relevance score.
+
+### 4. Parent-Context Expansion
+Isolated chunks can lack the wider context of a section. Before prompt injection, Butterfly inspects preceding and succeeding chunk IDs from the original document, merging them into a continuous reading passage for the LLM.
+
+## LLM Generation & Model Orchestration
+
+Butterfly isolates the LLM generation layer behind a provider-agnostic interface supporting both AgentRouter and Google Generative AI:
+
+### Dual Provider Strategy
+- **AgentRouter (Default)**: Leverages high-throughput, low-latency models such as `deepseek-v4-flash` over an OpenAI-compatible streaming API protocol (`https://agentrouter.org/v1`).
+- **Google Generative AI**: Direct native integration with Gemini models (`gemini-2.5-flash`, `gemini-3.5-flash-lite`, `gemini-3.8-flash`).
+- **Cross-Provider Fallbacks**: If primary Google Gemini requests encounter rate limiting (HTTP 429) or quota exhaustion, `LLM_AGENTROUTER_FALLBACK_ENABLED=true` triggers automatic failover to AgentRouter.
+
+### Rate-Limit & Cooldown Management
+In `src/search.py`, `_cool_down_rate_limited_model` detects error markers (`resource_exhausted`, `quota`, `429`). It automatically parses retry delay headers or calculates daily quota reset timestamps (e.g. midnight in America/Los_Angeles for Google AI Studio quotas), placing exhausted models in cooldown and switching to designated fallback models without interrupting the user.
+
+### Server-Sent Events (SSE) Streaming Protocol
+Answers stream to the browser via `POST /query/stream` using standard Server-Sent Events:
+- `event: activity`: Emitted during retrieval (`searching`, `reranking`, `synthesizing`).
+- `event: meta`: Contains retrieved passage texts, document titles, and cross-encoder relevance scores.
+- `event: token`: Streams generated text tokens in real time.
+- `event: done`: Emits final payload containing thread metadata and token statistics.
+- `event: error`: Signals streaming failures or mid-stream interruptions.
+
+## Multi-Tenant Security & Data Isolation
+
+Butterfly was architected from inception around privacy and tenant separation:
+
+```
+[User A: alice@example.com]           [User B: bob@example.com]
+         │                                       │
+         ▼                                       ▼
+ [Tenant Scope: usr_123]                 [Tenant Scope: usr_456]
+         │                                       │
+ ┌───────┴───────────────────────┐       ┌───────┴───────────────────────┐
+ │ ChromaDB: where user_id=usr_123│       │ ChromaDB: where user_id=usr_456│
+ │ PostgreSQL: threads for usr_123│       │ PostgreSQL: threads for usr_456│
+ │ Drive Tokens for usr_123      │       │ Drive Tokens for usr_456      │
+ └───────────────────────────────┘       └───────────────────────────────┘
+```
+
+- **Metadata-Level Partitioning**: Every vector inserted into ChromaDB contains a `user_id` attribute. Every retrieval query mandates a `where={"user_id": uid}` filter clause. Cross-tenant leakage is mathematically impossible at the vector store query level.
+- **Relational Foreign Key Scoping**: Threads, messages, source records, and Google Drive OAuth tokens are joined on user ID.
+- **Tamper-Proof Session Tokens**: Session payloads are Base64URL-encoded, signed using HMAC-SHA256 with `BUTTERFLY_SESSION_SECRET`, and validated on every HTTP request.
+- **SSRF Prevention**: URL ingestion performs recursive DNS resolution, ensuring external fetches cannot reach internal cloud metadata services (`169.254.169.254`), container interfaces, or local network devices.
+
+## Deployment & Production Topologies
+
+Butterfly supports multiple scalable deployment environments:
+
+### 1. Cloudflare Pages + Hugging Face Docker Space
+- **Frontend**: Built with Vite and hosted on Cloudflare's global edge network.
+- **Edge Reverse Proxy**: Cloudflare Pages Functions proxy `/api/*` to the backend Space, ensuring cookies remain first-party.
+- **Backend Space**: Containerized FastAPI service running on Hugging Face Docker Space (port `7860`).
+- **Durable Storage**: Persistent volume mounted at `/data` preserves Chroma vector stores and model caches across restarts.
+
+### 2. Self-Hosted AWS EC2 / Linux Server
+- **Reverse Proxy**: Nginx handles SSL termination (Let's Encrypt), static asset serving, and HTTP/2 proxying.
+- **Process Supervision**: Systemd manages Uvicorn workers with automatic restart on failure.
+- **Managed Database**: Connects to Amazon RDS (PostgreSQL) or Supabase.
+
+### 3. Automated Quality & RAGAS Evaluation
+Butterfly includes an automated evaluation harness (`evaluation/ragas_eval.py`) utilizing the RAGAS framework. It quantitatively benchmarks:
+- **Faithfulness**: Verifies that generated answers are grounded exclusively in retrieved evidence.
+- **Answer Relevance**: Measures whether synthesized answers directly address the user query.
+- **Context Precision & Recall**: Evaluates whether the hybrid retrieval and reranking engine surfaced all necessary facts without extraneous noise.

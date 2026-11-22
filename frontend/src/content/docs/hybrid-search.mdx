@@ -1,33 +1,94 @@
-# Hybrid Search
+# Hybrid Search & Reranking Engine
 
-Why dense vectors alone are not enough, and how Butterfly combines vector semantics with BM25 keyword matching.
+Why dense vectors alone are not enough, and how Butterfly combines semantic embeddings with BM25 lexical matching and neural cross-encoders.
 
-## The Vector Search Limitation
+Standard RAG implementations rely exclusively on dense vector similarity. While powerful at grasping high-level concepts and synonyms, pure vector search frequently fails on exact keywords, part numbers, and code identifiers. Butterfly implements a robust four-stage hybrid retrieval engine.
 
-Dense vector search is powerful at understanding conceptual themes, synonyms, and paraphrased questions. However, pure vector search frequently fails on:
+## The Dual Retrieval Dilemma
 
-- Exact part numbers, codes, or error strings (e.g. `ERR_404_AUTH_TIMEOUT`)
-- Acronyms and rare proper nouns
-- Short queries where semantic embeddings lack contextual nuance
+### 1. Where Dense Vector Search Fails
+Dense embeddings map text into continuous mathematical spaces. They excel at recognizing that *"laptop battery duration"* is related to *"notebook power runtime"*. However, they struggle with:
+- **Exact Codes & Identifiers**: Variable names like `AUTH_TIMEOUT_ERR`, error codes, or invoice numbers.
+- **Acronyms & Proper Nouns**: Domain-specific abbreviations (e.g. `RRF`, `SSE`, `PKCE`) that may not be well-represented in generic embedding models.
+- **Short Queries**: One- or two-word queries where semantic vectors lack context.
 
-## Sparse Lexical Search (BM25)
+### 2. Where Sparse Lexical Search Fails
+Lexical algorithms like BM25 calculate Term Frequency and Inverse Document Frequency (TF-IDF). They excel at finding exact character matches, but:
+- They fail when the user asks a question using synonyms not present in the document (e.g. querying *"automobile pricing"* when the document only mentions *"car rates"*).
+- They lack conceptual comprehension of sentence intent.
 
-BM25 (Best Matching 25) calculates term frequency and inverse document frequency. It excels at finding exact textual matches regardless of whether the words are conceptually common.
+## Butterfly's Hybrid Solution
 
-## Reciprocal Rank Fusion (RRF)
+Butterfly runs dense semantic search and sparse lexical search in parallel, combining the strengths of both:
 
-Butterfly executes vector search and BM25 search in parallel, retrieving the top candidates from each technique. It fuses them using Reciprocal Rank Fusion:
-
-```python
-def reciprocal_rank_fusion(dense_ranks, sparse_ranks, k=60):
-    scores = {}
-    for rank, doc_id in enumerate(dense_ranks):
-        scores[doc_id] = scores.get(doc_id, 0) + 1.0 / (k + rank + 1)
-    for rank, doc_id in enumerate(sparse_ranks):
-        scores[doc_id] = scores.get(doc_id, 0) + 1.0 / (k + rank + 1)
-    return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+```
+                          User Query
+                              │
+               ┌──────────────┴──────────────┐
+               ▼                             ▼
+     [Dense Vector Search]         [Sparse BM25 Search]
+     (ChromaDB Cosine HNSW)        (Rank-BM25 Lexical)
+               │                             │
+               └──────────────┬──────────────┘
+                              ▼
+             [Reciprocal Rank Fusion (RRF k=60)]
+                              │
+                              ▼
+             [Cross-Encoder Neural Reranking]
+             (ms-marco-MiniLM-L-6-v2 Model)
+                              │
+                              ▼
+             [Parent-Context Chunk Expansion]
+                              │
+                              ▼
+               Ranked Context into LLM Prompt
 ```
 
-## Cross-Encoder Reranking
+## Stage 1: Dense Vector Retrieval (ChromaDB)
 
-After candidate fusion, the top 15 passages are passed through a cross-encoder model. The cross-encoder jointly analyzes query-passage pairs with full self-attention, reordering them so the most relevant evidence sits at the very top of the context window.
+- **Embedding Model**: `SentenceTransformer("all-MiniLM-L6-v2")` running on CPU or GPU.
+- **Vector Space**: Maps text chunks into 384-dimensional dense vectors.
+- **Vector Store**: ChromaDB persistent client storing vectors with cosine distance (`hnsw:space: cosine`).
+- **Tenant Filtering**: Queries are strictly restricted to the caller's user account using metadata filtering (`{"user_id": uid}`).
+- **Output**: Top 20 candidate passages based on cosine proximity.
+
+## Stage 2: Sparse Lexical Retrieval (BM25Okapi)
+
+- **Algorithm**: `BM25Okapi` from the `rank-bm25` library.
+- **Tokenization**: Documents in the user's collection are tokenized into normalized word stems.
+- **Scoring**: Computes term frequency balanced by inverse document frequency, penalizing overly common words while heavily weighting rare technical terms.
+- **Caching**: BM25 indices are cached in memory per tenant collection (`self._bm25_cache`) for instant retrieval.
+- **Output**: Top 20 candidate passages based on exact keyword occurrence.
+
+## Stage 3: Reciprocal Rank Fusion (RRF)
+
+Dense vector cosine similarities and BM25 lexical scores operate on completely different numerical scales. Merging raw scores directly is ineffective. Butterfly applies **Reciprocal Rank Fusion (RRF)**:
+
+$$RRF\_Score(d) = \sum_{m \in M} \frac{1}{k + rank_m(d)}$$
+
+Where:
+- $M$ represents the set of retrieval systems (dense vector and sparse BM25).
+- $rank_m(d)$ is the 1-based rank position of passage $d$ within method $m$.
+- $k$ is the smoothing constant (set to $60$), preventing top-ranked items from drowning out solid matches across both lists.
+
+Passages that appear near the top of both lists receive the highest cumulative RRF score, while unique items from either system are preserved in the fused pool.
+
+## Stage 4: Cross-Encoder Neural Reranking
+
+Bi-encoders generate embeddings for query and document separately. In contrast, a **Cross-Encoder** (`cross-encoder/ms-marco-MiniLM-L-6-v2`) accepts the query and passage together as a single input pair:
+
+```
+[Query] + [SEP] + [Passage] ──▶ [Cross-Encoder Self-Attention] ──▶ Relevance Score
+```
+
+- **Full Cross-Attention**: The transformer's attention heads analyze every query token against every document token simultaneously.
+- **High-Precision Scoring**: Eliminates bi-encoder semantic compression losses.
+- **Batch Processing**: Configured with batch size 8 (`RAG_RERANKER_BATCH_SIZE=8`) on CPU or GPU.
+- **Output**: The top 5 to 10 most contextually accurate passages are ordered at the very front of the LLM prompt window.
+
+## Stage 5: Parent-Context Chunk Expansion
+
+When a chunk matches a query, critical surrounding information might lie just before or after the chunk boundaries. Butterfly inspects the matched passage's `chunk_index` and metadata:
+- Retrieves preceding and succeeding chunks from the original source document.
+- Expands the text window to form a cohesive, continuous narrative.
+- Injects the enriched passage into the final LLM synthesis prompt.

@@ -1,19 +1,50 @@
-# Plugins & Integrations
+# Plugins & Knowledge Connectors
 
-Extend Butterfly with custom tools, external services, and knowledge connectors.
+Extend Butterfly with custom tools, cloud knowledge connectors, and external API integrations.
 
-## Plugin Architecture
+Butterfly includes an extensible plugin architecture that bridges conversational RAG with external knowledge repositories, third-party APIs, and automation tools.
 
-Butterfly features an open plugin ecosystem allowing developers to add new capabilities:
+## Plugin Architecture Overview
 
-- **Knowledge Connectors**: Sync with Notion, GitHub repositories, Slack workspaces, and Jira tickets.
-- **Agent Tools**: Give the Gemini model access to calculator, web browsing, code execution, and database lookups.
-- **Export Hooks**: Send chat transcripts or synthesized answers to Notion, Google Docs, or email.
+Butterfly's plugin engine operates between the user interface and the backend LLM orchestrator:
 
-## Enabling Plugins
+```
++-----------------------------------------------------------+
+|                      React Frontend                       |
+|               (Plugin Catalog at /plugins)                |
++-----------------------------+-----------------------------+
+                              |
+                        REST / API
+                              |
++-----------------------------v-----------------------------+
+|                  FastAPI Plugin Manager                   |
+|     (Credential Vault, Capability Registry, Hooks)        |
++-----------------------------+-----------------------------+
+                              |
+      +-----------------------+-----------------------+
+      |                                               |
++-----v-------------------+               +-----------v-----------+
+|   Knowledge Connectors  |               |    Agent Action Tools |
+| (Notion, GitHub, Slack) |               | (Code Exec, Web Fetch)|
++-------------------------+               +-----------------------+
+```
 
-Navigate to the **Plugins** page (`/plugins`) to browse available integrations:
+## Supported Plugin Types
 
-1. Toggle any plugin on or off with one click.
-2. Configure environment credentials or API tokens in **Settings**.
-3. Enabled plugins become active in both conversational chat and autonomous agent modes.
+1. **Knowledge Connectors**:
+   - Ingest data from third-party workspaces into your private Chroma vector collection.
+   - Built-in connector: **Google Drive Sync** (OAuth 2.0 PKCE synchronization for Google Docs, Sheets, and PDFs).
+   - Roadmap connectors: GitHub repository codebases, Notion documentation workspaces, and Slack conversation channels.
+2. **Autonomous Tool Executions**:
+   - Gives the LLM tools for real-time computations, code execution, and web lookups.
+   - Grounded generation models can invoke tools dynamically before synthesizing answers.
+3. **Export & Webhook Hooks**:
+   - Export conversation summaries, citations, and evaluation logs to external webhooks or storage buckets.
+
+## Managing Plugins in the UI
+
+Navigate to the **Plugins** page (`/plugins`) from the top navigation bar:
+
+1. **Browse Integrations**: Explore available connectors and system extensions.
+2. **One-Click Enable**: Toggle integrations on or off instantly.
+3. **Credential Storage**: Enter required OAuth keys, personal access tokens, or webhook URLs in **Settings**. All tokens are encrypted and scoped to your user account.

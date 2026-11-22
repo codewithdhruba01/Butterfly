@@ -15,6 +15,7 @@ import {
 // Import MDX documentation files as raw text
 import introDoc from '../content/docs/introduction.mdx?raw'
 import installDoc from '../content/docs/installation.mdx?raw'
+import quickDoc from '../content/docs/quickstart.mdx?raw'
 import archDoc from '../content/docs/architecture.mdx?raw'
 import kbDoc from '../content/docs/knowledge-base.mdx?raw'
 import hybridDoc from '../content/docs/hybrid-search.mdx?raw'
@@ -27,7 +28,7 @@ import changelogDoc from '../content/docs/changelog.mdx?raw'
 const DOCS = [
   { id: 'introduction', title: 'Introduction', content: introDoc, subtitle: 'Turn scattered documents, web pages, and Google Drive into cited, streaming answers.' },
   { id: 'installation', title: 'Installation', content: installDoc, subtitle: 'Get started with Butterfly in minutes. Set up backend and frontend locally.' },
-  { id: 'quickstart', title: 'Quickstart', content: installDoc, subtitle: 'Step-by-step guide to run your first search query.' },
+  { id: 'quickstart', title: 'Quickstart', content: quickDoc, subtitle: 'Step-by-step guide: Launching, ingesting knowledge, and streaming cited answers.' },
   { id: 'architecture', title: 'Architecture', content: archDoc, subtitle: 'Understand how Butterfly retrieval, vector storage, and synthesis operate.' },
   { id: 'knowledge-base', title: 'Knowledge Base', content: kbDoc, subtitle: 'Manage, organize, and query your unstructured files and cloud repositories.' },
   { id: 'hybrid-search', title: 'Hybrid Search', content: hybridDoc, subtitle: 'Combining dense vector semantics with sparse BM25 lexical keyword matching.' },

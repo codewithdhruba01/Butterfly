@@ -1,37 +1,80 @@
-# Knowledge Base
+# Knowledge Base & Data Center
 
-Manage, organize, and query your unstructured files, websites, and cloud repositories.
+Manage, inspect, organize, and unindex documents, web URLs, and cloud repositories.
+
+Butterfly functions as your private knowledge center. Before asking domain-specific questions, you ingest unstructured documents into your tenant-isolated collection. This guide details supported file formats, ingestion controls, real-time job monitoring, and source lifecycle management.
 
 ## Supported Ingestion Formats
 
-Butterfly handles diverse document types with native parsers:
+Butterfly includes specialized document extractors engineered to preserve semantic boundaries, layout structures, and citation metadata:
 
-- **PDF Files**: Extracts raw text, headings, multi-page layouts, and tables.
-- **Word Documents (.docx)**: Preserves document outline, bulleted hierarchies, and bold key terms.
-- **Plain Text (.txt, .md)**: Direct ingest with code fences and Markdown formatting retained.
-- **CSV Spreadsheets**: Row-by-row passage indexing with column headers.
-- **Web Pages**: Scrapes clean static HTML text while filtering navigation bars, scripts, and footers.
-- **Google Drive**: Synchronizes Google Docs, Sheets, and cloud-stored PDFs directly.
+- **PDF Documents (`.pdf`)**:
+  - Parsed via `PyPDFLoader`.
+  - Preserves page coordinates, multi-page numbering, and section headings.
+  - Generates page-level citation anchors so responses cite the exact page.
+  - File size limit: **50MB** per file.
+- **Microsoft Word Documents (`.docx`)**:
+  - Parsed via `Docx2txtLoader`.
+  - Retains structural outlines, heading hierarchies, bullet points, and bold emphasis.
+  - Splits sections coherently at natural document divisions.
+- **Plain Text & Markdown (`.txt`, `.md`)**:
+  - Parsed via `TextLoader`.
+  - Retains code fences, ASCII tables, and structured lists.
+- **Public Web URLs**:
+  - Parsed via `BeautifulSoup4` with automatic redirect handling (up to 5 hops).
+  - Hardened with SSRF protection: validates hostnames and rejects private, loopback (`127.0.0.1`), or link-local IP addresses.
+  - Strips boilerplate navigation menus, footers, and scripts, indexing only clean article text.
+  - Download limit: **5MB** per URL.
+- **Google Drive Documents**:
+  - Synchronizes Google Docs (converted to structured text), Google Sheets (extracted as markdown tables), and cloud-stored PDFs.
+  - Authorized via read-only Google OAuth 2.0.
 
-## Uploading Documents
+## Ingestion Methods: Data Center vs Quick Composer
 
-From the **Data & Knowledge** page (`/data`):
+Butterfly offers two streamlined ways to add knowledge:
 
-1. Drag and drop files into the upload dropzone, or click **Browse Files**.
-2. Select your chunking preset (Balanced, Granular, or Coarse).
-3. Click **Process & Index**. Real-time progress indicators track extraction, embedding, and vector storage.
+### 1. Data Center Interface (`/chat/data`)
+The dedicated Data Center gives you complete control over your knowledge repository:
+- **Dropzone**: Drag and drop multiple files simultaneously (up to 20 files per batch).
+- **Web Source Input**: Add web URLs with instant validation.
+- **Google Drive Tab**: Connect Google Drive, browse folders, select specific files, and sync.
+- **Indexed Sources Table**: Inspect all currently indexed sources, passage counts, file formats, and unindexing controls.
 
-## Adding Website URLs
+### 2. Quick Upload Drawer in Chat
+While chatting, you can add new knowledge without leaving the conversation:
+- Click the **`+` (Paperclip)** button in the chat input area.
+- Select **Upload files** for immediate local file ingestion.
+- Select **Google Drive** to open the cloud file selector.
+- Select **More uploads** to paste a web documentation URL.
 
-You can ground Butterfly in public documentation, blogs, or internal portals:
+## Background Ingestion Jobs & Live Progress
 
-1. Paste any accessible HTTP or HTTPS URL into the **Add Web Source** input.
-2. Butterfly fetches the page, strips boilerplate HTML elements, and indexes the core body text.
-3. Citations will link directly to the origin URL when queries reference that content.
+File parsing, chunking, and vector embedding are computationally intensive tasks. Butterfly offloads ingestion to an asynchronous worker queue (`src/ingestion_jobs.py`):
 
-## Managing Indexed Sources
+1. **Upload Acceptance (`POST /ingest/jobs/files`)**: The backend accepts the files, assigns a unique `job_id`, and immediately returns HTTP 202 Accepted.
+2. **Multi-Stage Processing**:
+   - `uploading`: Streaming file bytes to disk.
+   - `extracting`: Extracting clean text using PyPDF or Docx2txt.
+   - `chunking`: Splitting into 1000-character chunks with 200-character overlap.
+   - `embedding`: Computing 384-dimensional dense vectors with `all-MiniLM-L6-v2`.
+   - `indexing`: Committing embeddings to ChromaDB and building the BM25Okapi lexical index.
+3. **Resilient Status Polling**: The frontend `UploadProgress` component monitors `/ingest/jobs/{job_id}`, surviving temporary network interruptions and preventing proxy 504 gateway timeouts on large uploads.
 
-Every indexed document appears in the **Indexed Sources** list with:
-- Document title and source type badge
-- Passage count and indexed page metrics
-- Delete / unindex button to instantly purge data from the vector store
+## Managing & Unindexing Sources
+
+Every indexed source appears in the **Indexed Sources** table in the Data Center:
+
+- **Source Metadata**: Displays canonical document title, source type badge (`upload`, `url`, `drive`), and creation timestamp.
+- **Passage Counts**: Displays the total number of extracted chunks and page ranges available for retrieval.
+- **Instant Unindexing (`POST /ingest/unindex`)**:
+  - Clicking the **Trash / Unindex** button permanently purges the source's chunks from ChromaDB and removes its metadata from the database.
+  - Unindexed documents are immediately excluded from future search queries.
+  - *Note*: Unindexing a document does not delete past conversation message turns where that document was previously cited.
+
+## Tenant Data Isolation
+
+Your knowledge base is private to you:
+- Every document, chunk, and embedding is tagged with your authenticated `user_id`.
+- ChromaDB executes vector search strictly scoped to your tenant: `where={"user_id": uid}`.
+- Relational database queries for source metadata and Drive tokens filter strictly by your user account.
+- Other users sharing the same server instance can never view, query, or unindex your documents.

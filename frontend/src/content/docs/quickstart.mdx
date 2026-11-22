@@ -1,0 +1,195 @@
+# Quickstart Guide
+
+Complete, step-by-step walkthrough: From launching Butterfly to setting up your knowledge base, uploading documents, asking grounded questions, and managing conversation threads.
+
+Butterfly turns your unstructured documents, web pages, and Google Drive files into an inspectable, cited conversational knowledge base. This guide takes you through the full operational lifecycle of the platform.
+
+## 1. Get Started
+
+Follow these steps to launch the application and initialize your authenticated workspace:
+
+### 1.1 Start the Development Servers
+Butterfly requires both the backend and frontend services running concurrently:
+
+```bash
+# Terminal 1: Launch FastAPI Backend
+uv run uvicorn backend.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+The backend server starts on **`http://localhost:8000`**. Upon boot, it automatically initializes database tables in SQLite (`data/butterfly.sqlite3`) and connects to your local ChromaDB vector store (`chroma_store`).
+
+```bash
+# Terminal 2: Launch React Frontend
+cd frontend
+npm run dev
+```
+
+The frontend development server starts on **`http://localhost:5173`**. Open this URL in your web browser.
+
+### 1.2 Sign In & Workspace Initialization
+Butterfly enforces strict multi-tenant isolation. All threads, messages, uploaded documents, vector embeddings, and Google Drive credentials are partitioned by user ID.
+
+1. In the top navigation bar, click **Sign In** (or navigate to `/login`).
+2. Choose your authentication method:
+   - **Email & Password**: Click "Create account", enter your name, email, and a secure password (hashed with bcrypt with brute-force rate-limiting).
+   - **Sign in with Google**: One-click sign-in via Google OAuth 2.0.
+3. Behind the scenes:
+   - Butterfly signs and issues an `HttpOnly` session cookie (`butterfly_session`) using HMAC-SHA256 (7-day TTL).
+   - A cryptographic CSRF token (`X-CSRF-Token`) is generated and attached to all future state-modifying requests.
+   - Your private tenant workspace is initialized in SQLite/PostgreSQL.
+
+## 2. Knowledge Base Setup
+
+Before querying Butterfly, configure your knowledge base so the model can ground its answers in your verified data.
+
+### 2.1 Navigating to the Data Center
+Access the **Data Center** by:
+- Visiting the direct URL: **`/chat/data`**
+- Clicking the **Database icon** (`Data Center`) in the chat navigation bar
+- Clicking the **`+` (Paperclip)** button in the chat input and selecting **Data Center**
+
+### 2.2 Understanding Tenant-Scoped Knowledge Isolation
+In Butterfly, every piece of knowledge is strictly isolated:
+- Documents and chunks are tagged with your unique `user_id`.
+- Chroma vector queries enforce `where={"user_id": "<your_user_id>"}`.
+- Relational database records for uploaded sources and Drive tokens are scoped to your user account.
+- Other users on the same instance can never search, inspect, or retrieve your documents.
+
+### 2.3 The Data Center Interface
+The Data Center provides two primary management panels:
+- **Document Uploads**: Drag-and-drop dropzone for local files and URL input for public web pages.
+- **Google Drive Sync**: Cloud OAuth connection and file picker for Google Docs, Sheets, and PDFs.
+- **Indexed Sources List**: Real-time table displaying all active sources, passage counts, file format badges, and delete/unindex buttons.
+
+## 3. Upload Data
+
+Butterfly supports multi-source ingestion so you can ground questions across diverse formats:
+
+### 3.1 : Local Document Uploads
+Upload local documents directly into your workspace:
+1. Navigate to the **Document Uploads** tab in the Data Center, or use the **`+` (Paperclip)** button in the chat box.
+2. Drag and drop your files into the dropzone or click **Choose files**.
+3. Supported formats (up to 50MB per file):
+   - **PDF (`.pdf`)**: Full text and layout extraction with page numbers.
+   - **Word (`.docx`)**: Preserves outlines, headings, and bullet hierarchies.
+   - **Plain Text (`.txt`)** and **Markdown (`.md`)**: Direct text ingestion with code blocks and formatting preserved.
+
+### 3.2 : Web URL Ingestion
+Ground Butterfly in public websites, documentation sites, or research articles:
+1. In the chat source menu, click **More uploads** (or use the web source input in Data Center).
+2. Paste any public HTTP or HTTPS URL (e.g. `https://example.com/docs`).
+3. **Hardened Ingestion**: Butterfly validates the URL against SSRF (Server-Side Request Forgery), blocks loopback (`127.0.0.1`), private, and link-local IPs, safely follows up to 5 redirects (within a 5MB response limit), and uses BeautifulSoup to strip navigation menus, scripts, and ads, keeping only clean body content.
+
+### 3.3 : Google Drive Synchronization
+Connect your Google Workspace documents with read-only OAuth:
+1. In the Data Center, click the **Google Drive Sync** tab.
+2. Click **Connect Google Drive** to authorize read-only access (`https://www.googleapis.com/auth/drive.readonly`).
+3. An interactive file picker will list your Google Drive files.
+4. Select individual Google Docs (automatically converted to structured markdown), Google Sheets (extracted as markdown tables), or PDFs.
+5. Click **Sync Selected** to trigger background synchronization.
+
+## 4. How Ingestion Works Under the Hood
+
+When you submit documents or URLs, Butterfly executes an asynchronous background ingestion job (`src/ingestion_jobs.py`):
+
+```
++-----------------------------------------------------------+
+|               File / URL / Drive Ingestion                |
++-----------------------------+-----------------------------+
+                              |
+                     1. Upload & Validate
+                              |
+                      2. Text Extraction
+             (PyPDF / Docx2txt / BeautifulSoup)
+                              |
+               3. Adaptive Chunking & Overlap
+                   (Recursive Text Splitter)
+                              |
+            +-----------------+-----------------+
+            |                                   |
+    4. Dense Vectors                     5. Sparse Index
+ (SentenceTransformers)                    (BM25Okapi)
+            |                                   |
++-----------v-----------+               +-------v-----------+
+|  ChromaDB Persistence |               |  In-Memory BM25   |
+| (Tenant user_id Scope)|               |  Lexical Storage  |
++-----------------------+               +-------------------+
+```
+
+1. **Upload & Format Validation**: Bytes are validated against supported MIME types and size constraints.
+2. **Text Extraction**: Specialized loaders extract text without losing document outline structure.
+3. **Recursive Chunking**: Text is split into coherent segments with 200-character overlap to avoid fragmenting thoughts across chunk boundaries.
+4. **Dense Embeddings**: `SentenceTransformer` (`all-MiniLM-L6-v2`) computes 384-dimensional dense vectors on CPU/GPU.
+5. **ChromaDB Indexing**: Vector embeddings and metadata (`user_id`, `source_id`, `chunk_id`) are written to disk using cosine distance (`hnsw:space: cosine`).
+6. **BM25 Lexical Index**: An in-memory `BM25Okapi` index is generated in parallel for exact keyword matching.
+
+The frontend displays an `UploadProgress` widget showing real-time percentages across every stage (*Uploading ➔ Extracting ➔ Chunking ➔ Embedding ➔ Indexing*).
+
+## 5. Questions & Answer Synthesis
+
+Once your documents are indexed, you are ready to query your knowledge base in natural language.
+
+### 5.1 Asking a Question
+1. Navigate to the chat view at **`/chat`**.
+2. Type your question into the chat composer (e.g. *"Summarize the deployment procedures and environment configurations described in our documentation."*).
+3. Press `Enter` or click the **Send** button.
+
+### 5.2 The Real-Time RAG Retrieval Lifecycle
+In milliseconds, Butterfly coordinates a multi-stage hybrid retrieval pipeline:
+
+1. **Dual Retrieval**:
+   - **Dense Vector Search**: Queries ChromaDB for passages that semantically match the conceptual intent of your question.
+   - **Sparse Lexical Search**: Queries the BM25 index for exact keywords, error codes, and technical identifiers.
+2. **Reciprocal Rank Fusion (RRF)**:
+   Combines candidate passages using reciprocal rank scoring ($k=60$) to eliminate scale disparities between vector cosine distances and BM25 scores:
+   $$RRF\_Score(d) = \sum_{m \in M} \frac{1}{k + rank_m(d)}$$
+3. **Cross-Encoder Neural Reranking**:
+   The fused top candidate passages pass through `cross-encoder/ms-marco-MiniLM-L-6-v2`. The model computes full cross-attention over query-passage pairs and ranks the highest-confidence evidence at the top of the context window.
+4. **Parent-Context Expansion**:
+   Selected passages are expanded with adjacent surrounding text so the LLM receives complete narrative context.
+5. **Real-Time Token Streaming**:
+   The backend streams the synthesized answer token-by-token over Server-Sent Events (SSE) (`POST /query/stream`) using **AgentRouter** (`deepseek-v4-flash`) or **Google Gemini**.
+   A live activity indicator displays retrieval stages in real time: *Searching vector store*, *Reranking candidate passages*, and *Synthesizing answer*.
+
+## 6. Inspectable Citations & Evidence Verification
+
+Butterfly is designed around the **inspectable evidence model** — eliminating black-box hallucinations:
+
+- **Interactive Citation Badges**: As answers stream, numerical badges like `[1]`, `[2]` appear inline next to generated claims.
+- **Evidence Popovers**: Hovering over or clicking any citation badge opens an interactive popover:
+  - **Exact Passage Excerpt**: The exact text segment from the source document that supports the claim.
+  - **Source Metadata**: Document title, file type badge, and page number.
+  - **Relevance Score**: The cross-encoder similarity score indicating match confidence.
+- **Zero Hallucination Safeguard**: If your documents do not contain sufficient evidence to answer the prompt, Butterfly explicitly informs you rather than fabricating an unverified claim.
+
+## 7. Manage Conversations
+
+Butterfly provides full conversation lifecycle management in the left sidebar:
+
+### 7.1 Thread Controls
+- **New Chat**: Click **New Chat** (or the pen icon) to start a clean session.
+- **Automatic Titles**: Threads are automatically titled based on the intent of your first prompt.
+- **Search Conversations**: Use the sidebar search bar to quickly find past threads by keyword.
+- **Rename Conversations**: Click the **Pencil icon** next to any thread to customize its title.
+- **Pin Important Chats**: Click the **Pin icon** to keep high-priority conversations anchored to the top of the sidebar.
+- **Delete Conversations**: Click the **Trash icon** to delete threads and message turns from SQLite/PostgreSQL.
+
+### 7.2 Message Response Actions
+Each assistant response card includes action utilities:
+- **Copy Response**: Copy the formatted markdown answer to your clipboard with one click.
+- **Thumbs Up / Thumbs Down Rating**: Rate the response quality. Ratings are stored in the database for accuracy benchmarking.
+- **Feedback Modal**: Submit detailed notes and comments on answer quality.
+- **Regenerate Answer**: Re-run retrieval and synthesis to produce a fresh answer.
+- **Reset Chat Memory**: Reset conversational memory turns without deleting your indexed documents.
+
+## 8. Advanced Controls & Model Customization
+
+Tailor the RAG retrieval and generation engine directly from the chat interface:
+
+- **Model Selector**: Switch between configured models (e.g. `deepseek-v4-flash`, `gemini-2.5-flash`, `gemini-3.5-flash-lite`) based on your reasoning and latency preferences.
+- **Neural Reranker Toggle**: Enable or disable the Cross-Encoder reranker. Keeping it enabled maximizes precision; disabling it decreases latency for fast lookups.
+- **Source Filtering Dropdown**: Target your search to specific indexed documents or search across all knowledge bases simultaneously.
+- **Top K Passage Slider**: Control how many evidence passages (1 to 20, default is 5) are injected into the LLM context window.
+- **Multi-Language Selection**: Set your preferred response language (Auto-detect, English, Hindi, Spanish, French, German, Japanese, and more).
+
+You now know how to set up your knowledge base, upload documents, query Butterfly.ai, verify citations, and manage conversations. You are ready to start exploring your private data!

@@ -1,54 +1,131 @@
 # API Reference
 
-FastAPI backend endpoints and communication protocols for developers building on Butterfly.
+Complete reference for Butterfly's FastAPI backend REST endpoints, authentication protocols, and Server-Sent Events (SSE) streaming specifications.
 
-## Base URL
+## Base URL & Authentication
 
-All requests are made to your backend instance:
-```
+All API requests are routed to your backend server instance:
+
+```text
 http://localhost:8000
 ```
 
-## Endpoints
+*(In production, Cloudflare Pages Functions or Nginx reverse proxies this under `/api/*`)*.
 
-### 1. Chat Query (Streaming)
-`POST /query/stream`
+### Session Cookies & CSRF Protection
+- **Session Cookie**: Authentication is stored in an `HttpOnly` cookie named `butterfly_session`, signed with HMAC-SHA256 (`BUTTERFLY_SESSION_SECRET`).
+- **CSRF Token**: All state-modifying endpoints (`POST`, `PUT`, `PATCH`, `DELETE`) require an `X-CSRF-Token` header matching the user's session CSRF secret.
 
-Streams synthesized LLM tokens and citations via Server-Sent Events (SSE).
+---
+
+## 1. Authentication Endpoints
+
+### Register Account
+`POST /auth/register`
+
+Creates a new user account with a bcrypt-hashed password and issues a signed session cookie.
 
 **Request Body**:
 ```json
 {
-  "query": "What are the Q3 financial results?",
-  "thread_id": "thr_abc123",
-  "top_k": 5
+  "name": "Jane Doe",
+  "email": "jane@example.com",
+  "password": "SecurePassword123!",
+  "terms_accepted": true
 }
 ```
 
-**SSE Event Types**:
-- `activity`: Status update on retrieval / fusion progress
-- `sources`: Array of retrieved passages with relevance scores
-- `token`: Individual streamed text tokens
-- `done`: Final metadata payload
+### Password Login
+`POST /auth/login`
+
+Authenticates an existing user and sets the `butterfly_session` cookie.
+
+**Request Body**:
+```json
+{
+  "email": "jane@example.com",
+  "password": "SecurePassword123!"
+}
+```
+
+### Current User
+`GET /auth/me`
+
+Returns the currently authenticated user's profile and CSRF token.
+
+**Response**:
+```json
+{
+  "authenticated": true,
+  "user": {
+    "id": "usr_94a7e...",
+    "email": "jane@example.com",
+    "name": "Jane Doe",
+    "provider": "password"
+  },
+  "csrf_token": "a8f3b2c1..."
+}
+```
+
+### Logout
+`POST /auth/logout`
+
+Clears the `butterfly_session` cookie and invalidates client session state.
 
 ---
 
-### 2. Upload Document
-`POST /upload`
+## 2. Ingestion & Source Endpoints
 
-Upload files to be processed and indexed.
+### Upload Files for Ingestion
+`POST /ingest/jobs/files`
 
-**Form Data**:
-- `files`: File multipart payload
-- `chunk_size`: (Optional) integer, default `600`
-- `chunk_overlap`: (Optional) integer, default `100`
+Queues between 1 and 20 local files (`.pdf`, `.docx`, `.txt`, `.md`) for asynchronous chunking and vector indexing.
 
----
+- **Content-Type**: `multipart/form-data`
+- **Payload**: `files: UploadFile[]` (up to 50MB per file)
 
-### 3. Google Drive Sync
-`POST /sync-drive`
+**Response (HTTP 202 Accepted)**:
+```json
+{
+  "job_id": "job_01h8x...",
+  "status": "queued",
+  "phase": "Waiting to index",
+  "percent": 0
+}
+```
 
-Triggers background ingestion for selected Google Drive file IDs.
+### Ingestion Job Status
+`GET /ingest/jobs/{job_id}`
+
+Polls the live progress of an asynchronous ingestion job.
+
+**Response**:
+```json
+{
+  "job_id": "job_01h8x...",
+  "status": "in_progress",
+  "phase": "Generating embeddings",
+  "percent": 75,
+  "result": null
+}
+```
+
+### Ingest Web URL
+`POST /ingest/url`
+
+Fetches, sanitizes, and indexes a public website or documentation page.
+
+**Request Body**:
+```json
+{
+  "url": "https://example.com/documentation"
+}
+```
+
+### Ingest Google Drive Files
+`POST /ingest/jobs/drive`
+
+Queues selected Google Drive file IDs for background synchronization.
 
 **Request Body**:
 ```json
@@ -57,9 +134,127 @@ Triggers background ingestion for selected Google Drive file IDs.
 }
 ```
 
+### List Indexed Sources
+`GET /ingest/sources`
+
+Returns all sources indexed in the authenticated user's private collection.
+
+**Response**:
+```json
+{
+  "sources": [
+    {
+      "source_id": "src_4f1b...",
+      "display_name": "annual_report.pdf",
+      "source_type": "upload",
+      "chunk_count": 42,
+      "created_at": "2026-11-22T08:00:00Z"
+    }
+  ]
+}
+```
+
+### Unindex Source
+`POST /ingest/unindex`
+
+Purges a source and all its vector chunks from ChromaDB and the relational database.
+
+**Request Body**:
+```json
+{
+  "source_id": "src_4f1b..."
+}
+```
+
 ---
 
-### 4. Health Check
-`GET /health`
+## 3. Query & Streaming Endpoints
 
-Returns operational status, model configuration, and vector store metrics.
+### Streaming Chat Query
+`POST /query/stream`
+
+Streams synthesized LLM tokens and citation metadata using Server-Sent Events (SSE).
+
+**Request Body**:
+```json
+{
+  "query": "What are the primary performance goals in the report?",
+  "thread_id": "thr_01h8...",
+  "request_id": "req_84f9...",
+  "top_k": 5,
+  "model": "deepseek-v4-flash",
+  "use_reranker": true,
+  "language": "auto",
+  "source_ids": ["src_4f1b..."]
+}
+```
+
+**SSE Event Specification**:
+- `event: activity`: Real-time status update (`searching`, `reranking`, `synthesizing`).
+- `event: meta`: Retrieved evidence passages with document titles and cross-encoder relevance scores.
+- `event: token`: Streamed text token (`{"token": "..."}`).
+- `event: done`: Emitted when generation completes with full message ID and citation payload.
+- `event: error`: Signals streaming failures or interruptions.
+
+### Synchronous Chat Query
+`POST /query`
+
+Non-streaming equivalent returning the full synthesized answer and sources in a single JSON payload.
+
+---
+
+## 4. Conversation & Thread Endpoints
+
+### List User Threads
+`GET /threads`
+
+Returns all conversation threads belonging to the authenticated user.
+
+### Create Thread
+`POST /threads`
+
+Creates a new conversation thread.
+
+**Request Body**:
+```json
+{
+  "title": "Quarterly Planning",
+  "id": "thr_optional_custom_id"
+}
+```
+
+### Get Thread Messages
+`GET /threads/{id}/messages`
+
+Retrieves all message turns, citations, and ratings for a conversation thread.
+
+### Rename Thread
+`PATCH /threads/{id}`
+
+Updates the title of an existing conversation thread.
+
+**Request Body**:
+```json
+{
+  "title": "Revised Strategy Discussion"
+}
+```
+
+### Delete Thread
+`DELETE /threads/{id}`
+
+Permanently deletes a thread and all associated messages.
+
+---
+
+## 5. System Health Endpoints
+
+### Liveness Probe
+`GET /health/live`
+
+Lightweight probe returning `{"status": "live"}` when the process is responsive.
+
+### Readiness Probe
+`GET /health/ready`
+
+Readiness probe validating database connectivity and Chroma vector store availability.

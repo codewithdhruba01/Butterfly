@@ -1,22 +1,19 @@
 # Changelog
 
-All notable updates, performance improvements, and releases for Butterfly.
+All notable updates, architecture enhancements, and release milestones for Butterfly.
 
-## Version 2.4.0 (Latest)
+## Version 1.0.0 (Current Release)
 
-- **Gemini 3.5 Flash Lite Engine**: Migrated default LLM to Google Gemini 3.5 Flash Lite with automatic fallback to Gemini 3.1 and 3.5 Flash.
-- **Redesigned User Query UI**: Modern capsule bubble with circular user avatar and right-aligned timestamp.
-- **Brand New Documentation Engine**: Full MDX-powered documentation system with interactive table of contents, copy toolbar, and dark theme.
-- **Integration CTA**: Overlapping badge chain featuring Vercel, OpenAI, Supabase, GitHub, Notion, Gmail, Google Maps, and Services.
-
-## Version 2.3.0
-
-- **Hybrid Search Fusion**: Integrated BM25 lexical ranking with dense Chroma vectors via Reciprocal Rank Fusion (RRF).
-- **Cross-Encoder Reranking**: Added optional BGE-reranker cross-encoder for high-precision passage selection.
-- **Streaming Citation Highlighting**: Real-time passage preview popovers with clickable source anchors.
-
-## Version 2.2.0
-
-- **Google Drive Cloud Sync**: OAuth 2.0 integration for importing Google Docs, Sheets, and cloud PDFs.
-- **Multi-language Support**: Full UI translation across English, Hindi, Spanish, French, and German.
-- **Dark Canvas Unification**: Unified chat, data, and plugin surfaces to dark `#131314` design system.
+- **Decoupled Architecture**: Decoupled FastAPI backend and React 18 Vite frontend with first-party reverse proxy support.
+- **Multi-Model Orchestration**: Native support for **AgentRouter** (`deepseek-v4-flash`) and **Google Generative AI** (Gemini 2.5 Flash / 3.5 Flash Lite) with dynamic fallback and quota cooldown handling.
+- **Hybrid Retrieval Engine**: Simultaneous dense vector search (ChromaDB + SentenceTransformers `all-MiniLM-L6-v2`) and sparse lexical search (`BM25Okapi`).
+- **Reciprocal Rank Fusion (RRF)**: Merges dense and sparse candidate sets ($k=60$) to eliminate scale disparities.
+- **Cross-Encoder Neural Reranker**: Integration of `cross-encoder/ms-marco-MiniLM-L-6-v2` with full query-passage cross-attention.
+- **Parent-Context Expansion**: Enriches matching passages with preceding and succeeding chunks from the original source.
+- **Server-Sent Events (SSE) Streaming**: Low-latency token streaming (`/query/stream`) with activity events (`activity`, `meta`, `token`, `done`).
+- **Interactive Citation Popovers**: Inline citation badges (`[1]`, `[2]`) with interactive preview popovers displaying exact excerpts and relevance scores.
+- **Multi-Modal Ingestion**: Support for PDF (`PyPDFLoader`), Word (`Docx2txtLoader`), Plain Text (`TextLoader`), Web URLs with SSRF mitigation, and Google Drive OAuth 2.0 PKCE synchronization.
+- **Asynchronous Ingestion Worker**: Background job queue (`src/ingestion_jobs.py`) with real-time status polling and `UploadProgress` component.
+- **Multi-Tenant Isolation**: Strict user-level partitioning (`where={"user_id": uid}`) across Chroma collections, database threads, and documents.
+- **Session Security**: First-party HMAC-SHA256 session cookies, bcrypt password hashing, and CSRF token defense (`X-CSRF-Token`).
+- **Automated Evaluation**: Integrated RAGAS benchmarking harness (`evaluation/ragas_eval.py`) for measuring faithfulness and context precision.

@@ -1,25 +1,91 @@
-# Google Drive Sync
+# Google Drive Cloud Sync
 
-Connect your Google Drive cloud storage to automatically ingest documents, spreadsheets, and slides.
+Connect Google Workspace repositories to ingest Google Docs, Sheets, and cloud-stored PDFs directly into Butterfly.
 
-## How It Works
+Butterfly integrates natively with Google Drive using secure, read-only OAuth 2.0 with PKCE (Proof Key for Code Exchange). Users can selectively synchronize cloud documents, convert Google Docs and Sheets into searchable Markdown, and keep their private knowledge base updated.
 
-Butterfly integrates with Google Workspace via secure OAuth 2.0:
+## How the Drive Integration Works
 
-1. **Authentication**: Users sign in through Google's consent screen with read-only Drive permissions.
-2. **File Selection**: An interactive file picker allows users to choose specific documents, folders, or import all supported items.
-3. **Background Sync**: Selected files are converted, chunked, and synchronized into your personal Chroma vector collection.
+The integration follows a secure, authorization-code PKCE flow:
 
-## Supported Drive File Types
+```
+[User Clicks "Connect Google Drive"]
+                 │
+                 ▼
+[Backend Generates Auth URL & State]
+(PKCE Code Verifier saved to oauth_verifiers.json)
+                 │
+                 ▼
+[Google Consent Screen (drive.readonly Scope)]
+                 │
+                 ▼
+[Callback to /auth/callback with Code & State]
+                 │
+                 ▼
+[Code Verifier Popped & Token Exchanged]
+                 │
+                 ▼
+[OAuth Tokens Stored Encrypted in Database]
+                 │
+                 ▼
+[Interactive File Picker Lists Drive Documents]
+                 │
+                 ▼
+[Selected Files Queued for Ingestion Job]
+```
 
-- **Google Docs**: Converted to structured markdown text
-- **PDF Files**: Downloaded and processed with page-level chunking
-- **Text & Markdown Files**: Streamed and indexed directly
-- **Google Sheets**: Tabular data extracted as markdown tables
+## Security & Required Scopes
 
-## Security & Scopes
+Butterfly follows the principle of least privilege, requesting only read-only access:
 
-Butterfly requests minimum necessary permissions:
-- `https://www.googleapis.com/auth/drive.readonly`
-- Tokens are stored securely and never shared with third parties.
-- Unlinking your account immediately deletes associated access tokens and halts background synchronization.
+- `openid`: Standard OpenID identity verification.
+- `https://www.googleapis.com/auth/userinfo.email`: Verifies your Google account email.
+- `https://www.googleapis.com/auth/userinfo.profile`: Displays your user name and profile picture.
+- `https://www.googleapis.com/auth/drive.readonly`: Read-only access to files in Google Drive. Butterfly **never** requests write, edit, or delete permissions on your Google Drive account.
+
+### PKCE Verifier & State Management
+In `src/drive_loader.py`, when an authorization flow begins:
+- A cryptographic PKCE code verifier and random state parameter are generated.
+- Stored temporarily in `oauth_verifiers.json` with a 30-minute expiration TTL (`_OAUTH_VERIFIER_TTL_SECONDS = 1800`).
+- Upon callback, the verifier is popped and validated, protecting against authorization code injection and replay attacks.
+
+## Supported Google Drive File Types
+
+When documents are imported from Google Drive, Butterfly converts them into clean text structures:
+
+- **Google Docs (`application/vnd.google-apps.document`)**:
+  - Exported as plain text / Markdown using Google Drive API v3 export endpoints.
+  - Heading tags and bullet structures are preserved for semantic chunking.
+- **Google Sheets (`application/vnd.google-apps.spreadsheet`)**:
+  - Tabular rows and columns are exported and parsed into Markdown tables.
+  - Column headers are retained across passage chunks.
+- **PDF Documents (`application/pdf`)**:
+  - Streamed directly using `MediaIoBaseDownload`.
+  - Parsed with `PyPDFLoader` preserving page numbering.
+- **Plain Text & Markdown (`text/plain`, `text/markdown`)**:
+  - Directly imported and ingested into the vector collection.
+
+## Ingesting Drive Files (Step-by-Step)
+
+1. **Connect Account**:
+   - In the Data Center (`/chat/data`), click the **Google Drive Sync** tab.
+   - Click **Connect Google Drive**.
+   - Authenticate on Google's consent screen and grant read-only permissions.
+2. **Select Documents**:
+   - The interactive Drive file picker displays all supported documents in your Drive account.
+   - Use checkboxes to select the specific files or folders you want to index.
+3. **Trigger Background Sync (`POST /ingest/jobs/drive`)**:
+   - Click **Sync Selected**.
+   - Butterfly launches an asynchronous background job (`src/ingestion_jobs.py`).
+   - The `UploadProgress` component tracks extraction, embedding, and Chroma indexing in real time.
+
+## Disconnecting & Revoking Access
+
+You maintain complete control over your cloud credentials:
+
+- **Disconnect Drive (`DELETE /drive/disconnect`)**:
+  - In the Data Center, click **Disconnect Drive**.
+  - The backend immediately purges your stored OAuth refresh and access tokens from the relational database.
+  - Background synchronization is halted.
+- **Unindexing Synced Documents**:
+  - Disconnecting does not automatically delete already indexed vectors. To remove indexed documents from search, click **Unindex** in the Indexed Sources list.
