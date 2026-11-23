@@ -1,10 +1,8 @@
 import React, { useRef } from 'react'
 import useHomepageReveal from '../lib/useHomepageReveal.js'
 import HeroSection from '../components/landing/Hero/HeroSection.jsx'
-import PromptBand from '../components/landing/PromptBand/PromptBand.jsx'
 import ServicesSection from '../components/landing/Services/ServicesSection.jsx'
 import FeatureSection from '../components/landing/Features/FeatureSection.jsx'
-import Workplace from '../components/landing/Workplace/Workplace.jsx'
 import FrequentlyAskedQuestions from '../components/landing/FAQ/FrequentlyAskedQuestions.jsx'
 import IntegrationCTA from '../components/landing/CTA/IntegrationCTA.jsx'
 import Footer from '../layout/Footer.jsx'
@@ -15,28 +13,22 @@ export default function HomePage() {
 
   return (
     <div className="home-page" ref={homeRef}>
-      {/* 1. Hero Section */}
+      {/* 1. Hero Section (Includes Workplace Card under Get Started button) */}
       <HeroSection />
 
-      {/* 2. Prompt Band & Knowledge Sources */}
-      <PromptBand />
-
-      {/* 3. Services Section */}
+      {/* 2. Services Section */}
       <ServicesSection />
 
-      {/* 4. Feature Section */}
+      {/* 3. Feature Section */}
       <FeatureSection />
 
-      {/* 5. Workplace Section */}
-      <Workplace />
-
-      {/* 6. Frequently Asked Questions */}
+      {/* 4. Frequently Asked Questions */}
       <FrequentlyAskedQuestions />
 
-      {/* 7. Final CTA - Integration */}
+      {/* 5. Final CTA - Integration */}
       <IntegrationCTA />
 
-      {/* 8. Footer */}
+      {/* 6. Footer */}
       <Footer />
     </div>
   )

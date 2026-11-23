@@ -720,7 +720,7 @@ const recentThreads = [
 
 const allThreads = [pinnedThread, ...recentThreads]
 
-export default function Workplace() {
+export default function Workplace({ isHeroEmbed = false }) {
   const [activeId, setActiveId] = useState('who-is-dhrubaraj')
   const [openSourcesMap, setOpenSourcesMap] = useState({})
   const [draft, setDraft] = useState('')
@@ -828,21 +828,14 @@ export default function Workplace() {
     }
   }
 
-  return (
-    <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-labelledby="chat-demo-title">
-      <div className="chat-demo-inner">
-        <div className="section-head-light">
-          <h2 id="chat-demo-title">Workplace</h2>
-          <p>Butterfly retrieves relevant passages from your indexed documents and keeps the supporting text one click away.</p>
-        </div>
-
-        <motion.div
-          className="premium-chat-demo"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
-        >
+  const demoCard = (
+    <motion.div
+      className="premium-chat-demo"
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.5 }}
+    >
           {sidebarOpen && (
             <div
               className="demo-sidebar-backdrop"
@@ -1192,6 +1185,16 @@ export default function Workplace() {
             )}
           </div>
         </motion.div>
+  )
+
+  if (isHeroEmbed) {
+    return demoCard
+  }
+
+  return (
+    <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-label="Workplace demo">
+      <div className="chat-demo-inner">
+        {demoCard}
       </div>
     </section>
   )

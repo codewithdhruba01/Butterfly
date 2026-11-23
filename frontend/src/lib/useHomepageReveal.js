@@ -1,12 +1,8 @@
 import { useLayoutEffect } from 'react'
 
 export const HOMEPAGE_REVEAL_SELECTOR = [
-  '.prompt-card',
-  '.built-label',
-  '.marquee-strip-wrapper',
   '.bento-section .section-head-dark',
   '.bx-card',
-  '.chat-demo-section .section-head-light',
   '.faq-left-col',
   '.faq-right-col',
   '.cta-section > h2',
