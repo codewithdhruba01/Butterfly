@@ -51,9 +51,39 @@
 }
 
 html {
+  background-color: #131314;
+  color-scheme: dark;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: var(--scrollbar-thumb, #3f414a) var(--scrollbar-track, #131314);
+  scrollbar-width: thin;
+}
+
+/* Fallback for WebKit/Blink browsers without scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  html {
+    scrollbar-width: auto;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track, #131314);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb, #3f414a);
+  border-radius: 999px;
+  border: 2px solid var(--scrollbar-track, #131314);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover, #52525b);
 }
 
 html,
@@ -65,6 +95,9 @@ body,
 }
 
 :root {
+  --scrollbar-track: #131314;
+  --scrollbar-thumb: #3f414a;
+  --scrollbar-thumb-hover: #52525b;
   --bg: #f7f5f1;
   --bg-soft: #f2f1ef;
   --surface: #ffffff;
