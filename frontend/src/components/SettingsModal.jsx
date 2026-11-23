@@ -54,8 +54,22 @@ export default function SettingsModal({
   conversationData = [],
 }) {
   const { language: currentLang, setLanguage: setI18nLanguage, t } = useI18n()
-  const [activeTab, setActiveTab] = useState(initialTab)
+  const [activeTab, setActiveTab] = useState(() => {
+    try {
+      return localStorage.getItem('butterfly_settings_tab') || sessionStorage.getItem('butterfly_settings_tab') || initialTab || 'general'
+    } catch {
+      return initialTab || 'general'
+    }
+  })
   const [searchQuery, setSearchQuery] = useState('')
+
+  const handleSelectTab = (tabId) => {
+    setActiveTab(tabId)
+    try {
+      localStorage.setItem('butterfly_settings_tab', tabId)
+      sessionStorage.setItem('butterfly_settings_tab', tabId)
+    } catch {}
+  }
 
   // Settings State persisted in localStorage
   const [streaming, setStreaming] = useState(() => localStorage.getItem('butterfly_streaming') !== 'false')
@@ -75,7 +89,12 @@ export default function SettingsModal({
   // Sync active tab when initialTab or isOpen changes
   useEffect(() => {
     if (isOpen) {
-      setActiveTab(initialTab || 'general')
+      try {
+        localStorage.setItem('butterfly_settings_open', 'true')
+        sessionStorage.setItem('butterfly_settings_open', 'true')
+      } catch {}
+      const persistedTab = localStorage.getItem('butterfly_settings_tab') || sessionStorage.getItem('butterfly_settings_tab') || initialTab || 'general'
+      setActiveTab(persistedTab)
       setSearchQuery('')
     }
   }, [isOpen, initialTab])
@@ -337,7 +356,7 @@ export default function SettingsModal({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id)}
+                  onClick={() => handleSelectTab(tab.id)}
                   className={`settings-nav-item ${isActive ? 'active' : ''}`}
                 >
                   <Icon size={16} />
@@ -471,7 +490,7 @@ export default function SettingsModal({
                   <button
                     type="button"
                     className="settings-btn-secondary"
-                    onClick={() => setActiveTab('help')}
+                    onClick={() => handleSelectTab('help')}
                   >
                     Shortcuts
                   </button>

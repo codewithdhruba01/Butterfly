@@ -534,8 +534,27 @@ export default function Chat({ user, onUserChange, onToast }) {
       }
     }
   }, [])
-  const [settingsModalOpen, setSettingsModalOpen] = useState(false)
-  const [settingsModalTab, setSettingsModalTab] = useState('general')
+  const [settingsModalOpen, setSettingsModalOpenState] = useState(() => {
+    try {
+      return (
+        localStorage.getItem('butterfly_settings_open') === 'true' ||
+        sessionStorage.getItem('butterfly_settings_open') === 'true'
+      )
+    } catch {
+      return false
+    }
+  })
+  const [settingsModalTab, setSettingsModalTabState] = useState(() => {
+    try {
+      return (
+        localStorage.getItem('butterfly_settings_tab') ||
+        sessionStorage.getItem('butterfly_settings_tab') ||
+        'general'
+      )
+    } catch {
+      return 'general'
+    }
+  })
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false)
   const recordSuccessfulAnswer = useFeedbackInvitation(user?.id || user?.email, {
     open: feedbackModalOpen,
@@ -544,6 +563,31 @@ export default function Chat({ user, onUserChange, onToast }) {
   })
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [compactSidebarOpen, setCompactSidebarOpen] = useState(false)
+
+  const setSettingsModalOpen = (open) => {
+    const nextVal = typeof open === 'function' ? open(settingsModalOpen) : open
+    setSettingsModalOpenState(nextVal)
+    try {
+      if (nextVal) {
+        localStorage.setItem('butterfly_settings_open', 'true')
+        sessionStorage.setItem('butterfly_settings_open', 'true')
+      } else {
+        localStorage.removeItem('butterfly_settings_open')
+        sessionStorage.removeItem('butterfly_settings_open')
+      }
+    } catch {}
+  }
+
+  const setSettingsModalTab = (tab) => {
+    const nextTab = typeof tab === 'function' ? tab(settingsModalTab) : tab
+    setSettingsModalTabState(nextTab)
+    try {
+      if (nextTab) {
+        localStorage.setItem('butterfly_settings_tab', nextTab)
+        sessionStorage.setItem('butterfly_settings_tab', nextTab)
+      }
+    } catch {}
+  }
 
   const openSettingsModal = (tab = 'general') => {
     setFeedbackModalOpen(false)
