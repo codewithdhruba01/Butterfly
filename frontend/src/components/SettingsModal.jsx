@@ -59,6 +59,8 @@ export default function SettingsModal({
 
   // Settings State persisted in localStorage
   const [streaming, setStreaming] = useState(() => localStorage.getItem('butterfly_streaming') !== 'false')
+  const [enterSends, setEnterSends] = useState(() => localStorage.getItem('butterfly_enter_sends') !== 'false')
+  const [citationPreviews, setCitationPreviews] = useState(() => localStorage.getItem('butterfly_citation_previews') !== 'false')
   const [useReranker, setUseReranker] = useState(() => localStorage.getItem('butterfly_reranker') !== 'false')
   const [topK, setTopK] = useState(() => Number(localStorage.getItem('butterfly_top_k') || 5))
   const [model, setModel] = useState(() => localStorage.getItem('butterfly_model') || '')
@@ -95,6 +97,20 @@ export default function SettingsModal({
     setStreaming(nextVal)
     localStorage.setItem('butterfly_streaming', String(nextVal))
     onToast?.({ type: 'info', message: `Response streaming ${nextVal ? 'enabled' : 'disabled'}` })
+  }
+
+  const handleToggleEnterSends = () => {
+    const nextVal = !enterSends
+    setEnterSends(nextVal)
+    localStorage.setItem('butterfly_enter_sends', String(nextVal))
+    onToast?.({ type: 'info', message: `Enter to send ${nextVal ? 'enabled' : 'disabled (use Ctrl+Enter)'}` })
+  }
+
+  const handleToggleCitationPreviews = () => {
+    const nextVal = !citationPreviews
+    setCitationPreviews(nextVal)
+    localStorage.setItem('butterfly_citation_previews', String(nextVal))
+    onToast?.({ type: 'info', message: `Citation hover previews ${nextVal ? 'enabled' : 'disabled'}` })
   }
 
   const handleToggleReranker = () => {
@@ -263,7 +279,7 @@ export default function SettingsModal({
     const q = searchQuery.toLowerCase()
     return (
       tab.label.toLowerCase().includes(q) ||
-      (tab.id === 'general' && (q.includes('health') || q.includes('diagnostic') || q.includes('latency') || q.includes('lang') || q.includes('theme') || q.includes('appearance'))) ||
+      (tab.id === 'general' && (q.includes('health') || q.includes('diagnostic') || q.includes('latency') || q.includes('lang') || q.includes('theme') || q.includes('appearance') || q.includes('enter') || q.includes('citation') || q.includes('shortcut'))) ||
       (tab.id === 'account' && (q.includes('user') || q.includes('profile') || q.includes('email') || q.includes('account') || q.includes('google') || q.includes('logout') || q.includes('session') || q.includes('avatar'))) ||
       (tab.id === 'ai' && (q.includes('model') || q.includes('stream') || q.includes('rag') || q.includes('gemini') || q.includes('rerank'))) ||
       (tab.id === 'data' && (q.includes('cache') || q.includes('drive') || q.includes('clear') || q.includes('history') || q.includes('export') || q.includes('sync'))) ||
@@ -389,6 +405,25 @@ export default function SettingsModal({
                   </div>
                 </div>
 
+                {/* Enter Key Behavior */}
+                <div className="settings-row-item">
+                  <div className="settings-row-info">
+                    <span className="settings-row-title">Enter to Send</span>
+                    <span className="settings-row-desc">
+                      Press Enter to send message, Shift + Enter for new line. When off, press Ctrl + Enter to send.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={enterSends}
+                    onClick={handleToggleEnterSends}
+                    className={`settings-switch ${enterSends ? 'checked' : ''}`}
+                  >
+                    <span className="settings-switch-knob" />
+                  </button>
+                </div>
+
                 {/* Response Streaming */}
                 <div className="settings-row-item">
                   <div className="settings-row-info">
@@ -403,6 +438,42 @@ export default function SettingsModal({
                     className={`settings-switch ${streaming ? 'checked' : ''}`}
                   >
                     <span className="settings-switch-knob" />
+                  </button>
+                </div>
+
+                {/* Inline Citation Previews */}
+                <div className="settings-row-item">
+                  <div className="settings-row-info">
+                    <span className="settings-row-title">Inline Citation Previews</span>
+                    <span className="settings-row-desc">
+                      Display floating source preview cards when hovering reference citations [1], [2]
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={citationPreviews}
+                    onClick={handleToggleCitationPreviews}
+                    className={`settings-switch ${citationPreviews ? 'checked' : ''}`}
+                  >
+                    <span className="settings-switch-knob" />
+                  </button>
+                </div>
+
+                {/* Keyboard Shortcuts Reference */}
+                <div className="settings-row-item">
+                  <div className="settings-row-info">
+                    <span className="settings-row-title">Keyboard Shortcuts</span>
+                    <span className="settings-row-desc">
+                      Quick navigation hotkeys for chat composer, search, and system actions
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="settings-btn-secondary"
+                    onClick={() => setActiveTab('help')}
+                  >
+                    Shortcuts
                   </button>
                 </div>
 

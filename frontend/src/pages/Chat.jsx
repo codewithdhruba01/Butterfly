@@ -221,7 +221,11 @@ export default function Chat({ user, onUserChange, onToast }) {
           <button
             key={`${keyPrefix}-c-${counter}`}
             className="citation-ref"
-            onMouseEnter={() => setHoveredCitation({ messageId: message.id, sourceIndex: citationIndex })}
+            onMouseEnter={() => {
+              if (localStorage.getItem('butterfly_citation_previews') !== 'false') {
+                setHoveredCitation({ messageId: message.id, sourceIndex: citationIndex })
+              }
+            }}
             onMouseLeave={() => setHoveredCitation(null)}
             onFocus={() => setHoveredCitation({ messageId: message.id, sourceIndex: citationIndex })}
             onBlur={() => setHoveredCitation(null)}
@@ -468,10 +472,20 @@ export default function Chat({ user, onUserChange, onToast }) {
   }, [isExpanded])
 
   const handleComposerKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault()
-      if (!loading && input.trim()) {
-        sendMessage(e)
+    const enterSends = localStorage.getItem('butterfly_enter_sends') !== 'false'
+    if (enterSends) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault()
+        if (!loading && input.trim()) {
+          sendMessage(e)
+        }
+      }
+    } else {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault()
+        if (!loading && input.trim()) {
+          sendMessage(e)
+        }
       }
     }
   }
