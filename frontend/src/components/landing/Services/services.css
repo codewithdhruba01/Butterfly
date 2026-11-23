@@ -51,21 +51,31 @@
   gap: 18px;
 }
 
-/* Service Card Container — Static & Compact (No Hover Effect) */
+/* Service Card Container — Double Border Design matching Connect Google Drive */
 .service-card {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-radius: 20px;
-  border: 1.5px solid rgba(255, 255, 255, 0.1);
-  background: linear-gradient(180deg, #131317 0%, #0d0d10 60%, #08080a 100%);
+  border: 1px solid #2c2d33;
+  background-color: #0E0E0E;
+  background-image: none;
   box-shadow:
     0 18px 45px -12px rgba(0, 0, 0, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    inset 0 0 0 6px #171717,
+    inset 0 0 0 7px #28282c;
   padding: 22px 22px 18px;
   overflow: hidden;
-  /* Strictly NO hover transform, transition, or border change */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  border-color: #2c2d33;
+  box-shadow:
+    0 22px 50px -10px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 6px #171717,
+    inset 0 0 0 7px #28282c;
 }
 
 .service-card-meta {

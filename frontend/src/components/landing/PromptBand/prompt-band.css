@@ -21,14 +21,19 @@
   z-index: 10;
   width: min(700px, calc(100% - 40px));
   margin-top: -96px;
-  padding: 28px 32px;
+  padding: 30px 32px;
   border-radius: 20px;
-  background: #0f0f12;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background-color: #0E0E0E;
+  border: 1px solid #2c2d33;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.85), inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c;
   isolation: isolate;
   overflow: hidden;
-  backdrop-filter: blur(16px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.prompt-card:hover {
+  border-color: #2c2d33;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9), inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c;
 }
 
 .prompt-card::before,
@@ -176,8 +181,9 @@
   .prompt-card {
     width: calc(100% - 16px);
     margin-top: -64px;
-    padding: 20px 18px;
-    border-radius: 16px;
+    padding: 22px 18px;
+    border-radius: 18px;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), inset 0 0 0 5px #171717, inset 0 0 0 6px #28282c;
   }
 
   .prompt-card p {
