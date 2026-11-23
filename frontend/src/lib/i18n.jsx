@@ -43,17 +43,17 @@ export const TRANSLATIONS = {
 
     // Settings Modal Rows
     searchSettings: 'search settings',
-    appearance: 'appearance',
-    appearanceDesc: 'choose your color scheme',
-    themeSystem: 'system',
-    themeDark: 'dark',
-    themeLight: 'light',
+    appearance: 'Appearance',
+    appearanceDesc: 'Choose your color scheme',
+    themeSystem: 'System',
+    themeDark: 'Dark',
+    themeLight: 'Light',
 
-    language: 'language',
-    languageDesc: 'set interface language',
+    language: 'Language',
+    languageDesc: 'Set app language',
 
-    streaming: 'response streaming',
-    streamingDesc: 'show tokens as they generate',
+    streaming: 'Response Streaming',
+    streamingDesc: 'Show tokens as they generate',
 
     reranker: 'semantic reranking',
     rerankerDesc: 'reorder results with neural reranker',

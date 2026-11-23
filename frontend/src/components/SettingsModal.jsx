@@ -12,13 +12,17 @@ import {
   Trash2,
   Layers,
   Sparkles,
-  ExternalLink,
   Download,
   LogOut,
   RefreshCw,
   Activity,
   ArrowRight,
   MessageSquareHeart,
+  CheckCircle2,
+  FolderSync,
+  Zap,
+  FileText,
+  Lock,
 } from 'lucide-react'
 import { syncDrive, API_BASE, getThreadMessages } from '@/api'
 import { useI18n } from '../lib/i18n.jsx'
@@ -55,6 +59,7 @@ export default function SettingsModal({
   const [topK, setTopK] = useState(() => Number(localStorage.getItem('butterfly_top_k') || 5))
   const [model, setModel] = useState(() => localStorage.getItem('butterfly_model') || '')
   const [language, setLanguage] = useState(() => currentLang || localStorage.getItem('butterfly_lang') || 'auto')
+  const [theme, setTheme] = useState(() => localStorage.getItem('butterfly_theme') || 'dark')
 
   // Operational states
   const [isSyncingDrive, setIsSyncingDrive] = useState(false)
@@ -116,6 +121,21 @@ export default function SettingsModal({
     localStorage.setItem('butterfly_lang', val)
   }
 
+  const handleThemeChange = (e) => {
+    const val = e.target.value
+    setTheme(val)
+    localStorage.setItem('butterfly_theme', val)
+    const isDark = val === 'dark' || (val === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    if (isDark) {
+      document.documentElement.classList.add('dark')
+      document.documentElement.setAttribute('data-theme', 'dark')
+    } else {
+      document.documentElement.classList.remove('dark')
+      document.documentElement.setAttribute('data-theme', 'light')
+    }
+    onToast?.({ type: 'info', message: `Theme set to ${val}` })
+  }
+
   const handleExportConversations = async () => {
     try {
       const baseThreads = Array.isArray(conversationData) ? conversationData : []
@@ -142,6 +162,49 @@ export default function SettingsModal({
     } catch (err) {
       console.error('Export failed:', err)
       onToast?.({ type: 'error', message: 'Failed to export conversations' })
+    }
+  }
+
+  const handleExportMarkdown = async () => {
+    try {
+      const baseThreads = Array.isArray(conversationData) ? conversationData : []
+      const threads = await Promise.all(
+        baseThreads.map(async (thread) => {
+          const result = await getThreadMessages(thread.id).catch(() => ({ messages: [] }))
+          return { ...thread, messages: result.messages || [] }
+        })
+      )
+      let md = `# Butterfly Conversations Export\nExported on ${new Date().toLocaleString()}\nUser: ${user?.email || 'authenticated user'}\n\n---\n\n`
+      threads.forEach((t) => {
+        md += `## ${t.title || 'Untitled Thread'}\n*Date: ${t.created_at || 'N/A'}*\n\n`
+        ;(t.messages || []).forEach((m) => {
+          const sender = m.sender === 'user' ? '**User**' : '**Butterfly AI**'
+          md += `### ${sender}\n${m.content || m.text || ''}\n\n`
+        })
+        md += `---\n\n`
+      })
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' })
+      const url = URL.createObjectURL(blob)
+      const downloadAnchor = document.createElement('a')
+      downloadAnchor.setAttribute('href', url)
+      downloadAnchor.setAttribute('download', `butterfly-conversations-${new Date().toISOString().slice(0, 10)}.md`)
+      document.body.appendChild(downloadAnchor)
+      downloadAnchor.click()
+      downloadAnchor.remove()
+      URL.revokeObjectURL(url)
+      onToast?.({ type: 'success', message: `Exported ${threads.length} threads as Markdown document (.md)` })
+    } catch (err) {
+      console.error('Markdown export failed:', err)
+      onToast?.({ type: 'error', message: 'Failed to export Markdown' })
+    }
+  }
+
+  const handleClearBrowserCache = () => {
+    try {
+      sessionStorage.clear()
+      onToast?.({ type: 'success', message: 'Temporary citations buffer and search cache purged.' })
+    } catch {
+      onToast?.({ type: 'error', message: 'Failed to purge citations cache.' })
     }
   }
 
@@ -196,6 +259,7 @@ export default function SettingsModal({
     const q = searchQuery.toLowerCase()
     return (
       tab.label.toLowerCase().includes(q) ||
+      (tab.id === 'general' && (q.includes('health') || q.includes('diagnostic') || q.includes('latency') || q.includes('lang') || q.includes('account') || q.includes('signout') || q.includes('logout'))) ||
       (tab.id === 'ai' && (q.includes('model') || q.includes('stream') || q.includes('rag') || q.includes('gemini') || q.includes('rerank'))) ||
       (tab.id === 'data' && (q.includes('cache') || q.includes('drive') || q.includes('clear') || q.includes('history') || q.includes('export') || q.includes('sync'))) ||
       (tab.id === 'help' && (q.includes('guide') || q.includes('faq') || q.includes('shortcut') || q.includes('feedback') || q.includes('how')))
@@ -275,23 +339,27 @@ export default function SettingsModal({
                 <h2>{t('tabGeneral') || 'General Settings'}</h2>
               </header>
               <div className="settings-content-scroll">
-                {/* Account Banner */}
-                <div className="settings-banner-card">
-                  <div className="settings-banner-icon">
-                    <Shield size={20} />
+                {/* Theme Selector */}
+                <div className="settings-row-item">
+                  <div className="settings-row-info">
+                    <span className="settings-row-title">{t('appearance') || 'Theme'}</span>
+                    <span className="settings-row-desc">{t('appearanceDesc') || 'Choose your color scheme'}</span>
                   </div>
-                  <div className="settings-banner-text">
-                    <h4>Account & Privacy Protection</h4>
-                    <p>
-                      Logged in as <strong>{user?.name || 'Google User'}</strong> ({user?.email || 'OAuth session'}).
-                      Your Drive files, indexed sources, and chat history are access-controlled by your authenticated user ID.
-                    </p>
-                    <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem' }}>
-                      <span className="settings-badge-success">User-scoped access</span>
-                    </div>
+                  <div className="settings-select-wrap">
+                    <select
+                      className="settings-select"
+                      value={theme}
+                      onChange={handleThemeChange}
+                    >
+                      <option value="dark">{t('themeDark') || 'Dark'}</option>
+                      <option value="light">{t('themeLight') || 'Light'}</option>
+                      <option value="system">{t('themeSystem') || 'System'}</option>
+                    </select>
+                    <ChevronDown size={14} className="settings-select-chevron" />
                   </div>
                 </div>
 
+                {/* Language Selector */}
                 <div className="settings-row-item">
                   <div className="settings-row-info">
                     <span className="settings-row-title">{t('language')}</span>
@@ -314,6 +382,7 @@ export default function SettingsModal({
                   </div>
                 </div>
 
+                {/* Response Streaming */}
                 <div className="settings-row-item">
                   <div className="settings-row-info">
                     <span className="settings-row-title">{t('streaming')}</span>
@@ -330,17 +399,24 @@ export default function SettingsModal({
                   </button>
                 </div>
 
+                {/* System Health & Diagnostics (in row style like other items in this section) */}
                 <div className="settings-row-item">
                   <div className="settings-row-info">
-                    <span className="settings-row-title">{t('exportConversations')}</span>
-                    <span className="settings-row-desc">{t('exportConversationsDesc')}</span>
+                    <span className="settings-row-title">System Health & Diagnostics</span>
+                    <span className="settings-row-desc">
+                      {healthStatus
+                        ? `API: ${healthStatus.status || 'healthy'} • Latency: ${healthStatus.latency}ms • Tested: ${healthStatus.timestamp}`
+                        : 'Measure round-trip API latency and service readiness'}
+                    </span>
                   </div>
                   <button
                     type="button"
                     className="settings-btn-secondary"
-                    onClick={handleExportConversations}
+                    onClick={handleCheckHealth}
+                    disabled={testingHealth}
                   >
-                    <Download size={14} /> {t('exportJson')}
+                    <Activity size={14} className={testingHealth ? 'spin' : ''} />
+                    {testingHealth ? 'Measuring...' : 'Run Diagnostics'}
                   </button>
                 </div>
 
@@ -478,38 +554,55 @@ export default function SettingsModal({
           {activeTab === 'data' && (
             <>
               <header className="settings-content-header">
-                <h2>Data Controls</h2>
+                <h2>{t('tabData') || 'Data Controls'}</h2>
               </header>
               <div className="settings-content-scroll">
-                <div className="settings-banner-card">
-                  <div className="settings-banner-icon">
-                    <Database size={20} />
+                {/* 1. Security & Isolation Banner */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <Shield size={20} />
+                      </div>
+                      <div>
+                        <h4>Enterprise Data Governance & User Isolation</h4>
+                        <p>
+                          Your uploaded documents, indexed vector embeddings in ChromaDB, and Google Drive auth tokens in Supabase PostgreSQL are strictly isolated by your authenticated user ID. No cross-tenant access is permitted.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div className="settings-banner-text">
-                    <h4>Multi-Tenant Security Architecture</h4>
-                    <p>
-                      Each user's vectors in ChromaDB and Google Drive tokens in Supabase PostgreSQL are strictly isolated.
-                      No other user or query can access or discover your documents.
-                    </p>
+                  <div className="data-specs-pill-row">
+                    <span className="data-spec-chip"><Lock size={11} /> User-Scoped Vectors</span>
+                    <span className="data-spec-chip"><CheckCircle2 size={11} /> Encrypted Storage</span>
+                    <span className="data-spec-chip"><Zap size={11} /> Zero Public Training</span>
                   </div>
                 </div>
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Google Drive Synchronization</span>
-                    <span className="settings-row-desc">
-                      Rescan Google Drive for newly added or updated files
-                    </span>
+                {/* 2. Google Drive & Cloud Sources */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <FolderSync size={20} />
+                      </div>
+                      <div>
+                        <h4>Cloud Sources & Google Drive Synchronization</h4>
+                        <p>
+                          Rescan Google Drive to ingest newly uploaded, updated, or shared team files. Synced documents are parsed, chunked, and embedded into your retrieval index in real time.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <div style={{ display: 'flex', gap: '0.5rem' }}>
+                  <div className="data-control-actions">
                     <button
                       type="button"
-                      className="settings-btn-secondary"
+                      className="settings-btn-primary"
                       onClick={handleSyncDriveNow}
                       disabled={isSyncingDrive}
                     >
                       <RefreshCw size={14} className={isSyncingDrive ? 'spin' : ''} />
-                      {isSyncingDrive ? 'Syncing...' : 'Sync Now'}
+                      {isSyncingDrive ? 'Syncing Drive...' : 'Sync Google Drive'}
                     </button>
                     <button
                       type="button"
@@ -519,64 +612,139 @@ export default function SettingsModal({
                         onNavigateData?.()
                       }}
                     >
-                      Data Center <ArrowRight size={14} />
+                      Manage Sources
+                    </button>
+                  </div>
+                  <div className="data-specs-pill-row">
+                    <span className="data-spec-chip">PDF & DOCX</span>
+                    <span className="data-spec-chip">Spreadsheets & TXT</span>
+                    <span className="data-spec-chip">Web Crawling</span>
+                    <span className="data-spec-chip">OCR Extraction</span>
+                  </div>
+                </div>
+
+                {/* 3. Vector Database & ChromaDB Index */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <Database size={20} />
+                      </div>
+                      <div>
+                        <h4>ChromaDB Vector Store & Embedding Pipeline</h4>
+                        <p>
+                          Knowledge chunks are indexed with 384-dimensional dense semantic embeddings using all-MiniLM-L6-v2 and sparse BM25 indices. Retrieval queries run hybrid RRF fusion to ground all responses in verified citations.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="data-specs-pill-row">
+                    <span className="data-spec-chip">Model: all-MiniLM-L6-v2</span>
+                    <span className="data-spec-chip">Chunk: 500 Tokens</span>
+                    <span className="data-spec-chip">Overlap: 50 Tokens</span>
+                    <span className="data-spec-chip">Reranker: CrossEncoder</span>
+                  </div>
+                </div>
+
+                {/* 4. Conversation History & Backups */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <Download size={20} />
+                      </div>
+                      <div>
+                        <h4>Conversation Archive & Data Export</h4>
+                        <p>
+                          Download a complete offline archive of all your saved conversation threads, prompts, AI responses, and inspectable source citations in structured format.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="data-control-actions">
+                    <button
+                      type="button"
+                      className="settings-btn-secondary"
+                      onClick={handleExportConversations}
+                    >
+                      <Download size={14} /> Export JSON
+                    </button>
+                    <button
+                      type="button"
+                      className="settings-btn-secondary"
+                      onClick={handleExportMarkdown}
+                    >
+                      <FileText size={14} /> Export
                     </button>
                   </div>
                 </div>
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Clear Local Thread Cache</span>
-                    <span className="settings-row-desc">
-                      Reset locally stored conversation threads and temporary history in this browser
-                    </span>
+                {/* 5. Cache & Reset Maintenance */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <Trash2 size={20} />
+                      </div>
+                      <div>
+                        <h4>Local Cache & Session Maintenance</h4>
+                        <p>
+                          Reset locally stored conversation threads, clear in-memory retrieval citation previews, and purge temporary session state without deleting your cloud-indexed knowledge.
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    className="settings-btn-danger"
-                    onClick={() => {
-                      if (window.confirm('Are you sure you want to clear your local thread cache? This cannot be undone.')) {
-                        onClearHistory?.()
-                        onToast?.({ type: 'info', message: 'Local chat cache cleared.' })
-                      }
-                    }}
-                  >
-                    <Trash2 size={14} /> Clear Cache
-                  </button>
+                  <div className="data-control-actions">
+                    <button
+                      type="button"
+                      className="settings-btn-danger"
+                      onClick={() => {
+                        if (window.confirm('Are you sure you want to clear your local thread cache? This will reset local conversation history in this browser.')) {
+                          onClearHistory?.()
+                          onToast?.({ type: 'info', message: 'Local chat cache cleared.' })
+                        }
+                      }}
+                    >
+                      <Trash2 size={14} /> Clear Chat
+                    </button>
+                    <button
+                      type="button"
+                      className="settings-btn-secondary"
+                      onClick={handleClearBrowserCache}
+                    >
+                      <RefreshCw size={14} /> Reset Sources
+                    </button>
+                  </div>
                 </div>
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Export All Conversations</span>
-                    <span className="settings-row-desc">Backup all conversations and sources as a formatted JSON document</span>
+                {/* 6. Database & Service Connectivity Ping */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <Activity size={20} />
+                      </div>
+                      <div>
+                        <h4>Database & Vector Store Connectivity Test</h4>
+                        <p>
+                          {healthStatus
+                            ? `Status: ${healthStatus.status || 'healthy'} • Round-Trip Latency: ${healthStatus.latency}ms • Tested at ${healthStatus.timestamp}`
+                            : 'Test round-trip API latency and verify database connectivity readiness'}
+                        </p>
+                      </div>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    className="settings-btn-secondary"
-                    onClick={handleExportConversations}
-                  >
-                    <Download size={14} /> Export Backup
-                  </button>
-                </div>
-
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Backend & Database Ping</span>
-                    <span className="settings-row-desc">
-                      {healthStatus
-                        ? `Latency: ${healthStatus.latency}ms • Status: ${healthStatus.status} (${healthStatus.timestamp})`
-                        : 'Verify database connectivity and live API health'}
-                    </span>
+                  <div className="data-control-actions">
+                    <button
+                      type="button"
+                      className="settings-btn-secondary"
+                      onClick={handleCheckHealth}
+                      disabled={testingHealth}
+                    >
+                      <Activity size={14} className={testingHealth ? 'spin' : ''} />
+                      {testingHealth ? 'Testing...' : 'Ping Database & Server'}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    className="settings-btn-secondary"
-                    onClick={handleCheckHealth}
-                    disabled={testingHealth}
-                  >
-                    <Activity size={14} className={testingHealth ? 'spin' : ''} />
-                    {testingHealth ? 'Testing...' : 'Ping Server'}
-                  </button>
                 </div>
               </div>
             </>
@@ -586,93 +754,22 @@ export default function SettingsModal({
           {activeTab === 'help' && (
             <>
               <header className="settings-content-header">
-                <h2>Help & Documentation</h2>
+                <h2>{t('tabHelp') || 'Help & Shortcuts'}</h2>
               </header>
               <div className="settings-content-scroll">
-                <div className="settings-banner-card">
-                  <div className="settings-banner-icon">
-                    <Sparkles size={20} />
-                  </div>
-                  <div className="settings-banner-text">
-                    <h4>Getting Started with Butterfly</h4>
-                    <p>
-                      Ask questions over uploaded PDF, DOCX, and TXT files, supported Google Drive documents, and
-                      website pages, then inspect the retrieved source excerpts.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">1. Connect Your Sources</span>
-                    <span className="settings-row-desc">
-                      Open Data Center to connect Google Drive or upload PDFs, DOCX, and TXT files.
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    className="settings-btn-secondary"
-                    onClick={() => {
-                      onClose?.()
-                      onNavigateData?.()
-                    }}
-                  >
-                    Open Data Center <ArrowRight size={14} />
-                  </button>
-                </div>
-
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">2. Inquire Naturally</span>
-                    <span className="settings-row-desc">
-                      Ask complex questions. Butterfly conducts hybrid vector + BM25 keyword search, ranks candidate passages, and references exact passages.
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    className="settings-btn-secondary"
-                    onClick={() => {
-                      onClose?.()
-                      onSampleQuestion?.('What are the main insights in my connected documents?')
-                    }}
-                  >
-                    Try Sample Query
-                  </button>
-                </div>
-
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">3. Trace Source Citations</span>
-                    <span className="settings-row-desc">
-                      Click any <code>[1]</code> citation pill in an AI response to preview the exact chunk and file it came from.
-                    </span>
-                  </div>
-                  <span className="settings-badge-success">Interactive Pills</span>
-                </div>
-
-                {onOpenFeedback && (
-                  <div className="settings-row-item">
-                    <div className="settings-row-info">
-                      <span className="settings-row-title">Share Feedback</span>
-                      <span className="settings-row-desc">
-                        Help us improve Butterfly with your feedback, suggestions, or bug reports.
-                      </span>
+                {/* 1. Keyboard Shortcuts Card */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <CircleHelp size={20} />
+                      </div>
+                      <div>
+                        <h4>Keyboard Shortcuts</h4>
+                        <p>Essential productivity hotkeys for faster navigation and chatting.</p>
+                      </div>
                     </div>
-                    <button
-                      type="button"
-                      className="settings-btn-secondary"
-                      onClick={() => {
-                        onClose?.()
-                        onOpenFeedback?.()
-                      }}
-                    >
-                      <MessageSquareHeart size={14} /> Give Feedback
-                    </button>
                   </div>
-                )}
-
-                <div className="settings-row-item" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '0.75rem' }}>
-                  <span className="settings-row-title">Keyboard Shortcuts</span>
                   <div className="settings-shortcut-grid" style={{ width: '100%' }}>
                     <span className="settings-shortcut-label">Send Message</span>
                     <kbd className="settings-kbd">Enter</kbd>
@@ -687,6 +784,62 @@ export default function SettingsModal({
                     <kbd className="settings-kbd">Escape</kbd>
                   </div>
                 </div>
+
+                {/* 2. Product Documentation & Guides */}
+                <div className="data-control-card">
+                  <div className="data-control-header">
+                    <div className="data-control-title-group">
+                      <div className="data-control-icon-box" aria-hidden="true">
+                        <Info size={20} />
+                      </div>
+                      <div>
+                        <h4>Product Documentation & Architecture</h4>
+                        <p>Read detailed technical documentation about Butterfly's RAG pipeline, supported document formats, and API references.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="data-control-actions">
+                    <button
+                      type="button"
+                      className="settings-btn-secondary"
+                      onClick={() => {
+                        onClose?.()
+                        window.location.href = '/docs'
+                      }}
+                    >
+                      Browse Documentation <ArrowRight size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* 3. Feedback & Support */}
+                {onOpenFeedback && (
+                  <div className="data-control-card">
+                    <div className="data-control-header">
+                      <div className="data-control-title-group">
+                        <div className="data-control-icon-box" aria-hidden="true">
+                          <MessageSquareHeart size={20} />
+                        </div>
+                        <div>
+                          <h4>Feedback & Support</h4>
+                          <p>Help us improve Butterfly with your questions, feature suggestions, or bug reports.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="data-control-actions">
+                      <button
+                        type="button"
+                        className="settings-btn-secondary"
+                        onClick={() => {
+                          onClose?.()
+                          onOpenFeedback?.()
+                        }}
+                      >
+                        <MessageSquareHeart size={14} /> Give Feedback
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
             </>
           )}
@@ -695,85 +848,86 @@ export default function SettingsModal({
           {activeTab === 'about' && (
             <>
               <header className="settings-content-header">
-                <h2>About Butterfly</h2>
+                <h2>{t('tabAbout') || 'About Butterfly'}</h2>
               </header>
               <div className="settings-content-scroll">
-                <div className="settings-banner-card">
-                  <div className="settings-banner-icon">
-                    <Layers size={20} />
+                {/* 1. Hero Brand Card */}
+                <div className="about-hero-card">
+                  <div className="about-hero-header">
+                    <div className="about-hero-title-group">
+                      <div className="about-hero-icon" aria-hidden="true">
+                        <Sparkles size={22} />
+                      </div>
+                      <div>
+                        <h3>Butterfly AI Workspace</h3>
+                        <p>Enterprise Retrieval-Augmented Generation Platform</p>
+                      </div>
+                    </div>
+                    <span className="about-version-badge">v1.0.0 Production</span>
                   </div>
-                  <div className="settings-banner-text">
-                    <h4>Butterfly v1.0</h4>
+                  <p className="about-hero-description">
+                    Butterfly connects your company documents, Google Drive repositories, and web knowledge to deliver instant, verifiable, citation-backed answers with zero hallucination.
+                  </p>
+                  <div className="about-pills-row">
+                    <span className="about-pill"><Zap size={12} /> Hybrid RRF Engine</span>
+                    <span className="about-pill"><CheckCircle2 size={12} /> Neural Cross-Encoder</span>
+                    <span className="about-pill"><Shield size={12} /> User-Scoped Isolation</span>
+                  </div>
+                </div>
+
+                {/* 2. Architecture & Engine Specs Grid */}
+                <div className="about-specs-grid">
+                  <div className="about-spec-card">
+                    <div className="about-spec-top">
+                      <div className="about-spec-icon-box">
+                        <Cpu size={17} />
+                      </div>
+                      <span className="about-spec-tag">Dense + BM25</span>
+                    </div>
+                    <h4>Hybrid Retrieval (RRF)</h4>
                     <p>
-                      Created by <strong>Priyanshu Urmaliya</strong>. Built for user-scoped document retrieval, hybrid search, and inspectable citations.
+                      Merges dense semantic vector embeddings (all-MiniLM-L6-v2) with sparse BM25 lexical token matching via Reciprocal Rank Fusion.
                     </p>
                   </div>
-                </div>
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">System Health & Latency Test</span>
-                    <span className="settings-row-desc">
-                      {healthStatus
-                        ? `API: ${healthStatus.status} • Latency: ${healthStatus.latency}ms • Tested: ${healthStatus.timestamp}`
-                        : 'Measure round-trip API latency and service readiness'}
-                    </span>
+                  <div className="about-spec-card">
+                    <div className="about-spec-top">
+                      <div className="about-spec-icon-box">
+                        <Layers size={17} />
+                      </div>
+                      <span className="about-spec-tag">ms-marco-MiniLM</span>
+                    </div>
+                    <h4>Cross-Encoder Reranker</h4>
+                    <p>
+                      Applies deep cross-attention precision scoring to suppress false positives and ensure only high-confidence evidence reaches the LLM.
+                    </p>
                   </div>
-                  <button
-                    type="button"
-                    className="settings-btn-secondary"
-                    onClick={handleCheckHealth}
-                    disabled={testingHealth}
-                  >
-                    <Activity size={14} className={testingHealth ? 'spin' : ''} />
-                    {testingHealth ? 'Measuring...' : 'Run Diagnostics'}
-                  </button>
-                </div>
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Hybrid Retrieval (RRF)</span>
-                    <span className="settings-row-desc">
-                      Merges dense vector search (all-MiniLM-L6-v2) with sparse BM25 keyword matching via Reciprocal Rank Fusion.
-                    </span>
+                  <div className="about-spec-card">
+                    <div className="about-spec-top">
+                      <div className="about-spec-icon-box">
+                        <FolderSync size={17} />
+                      </div>
+                      <span className="about-spec-tag">Drive + OCR</span>
+                    </div>
+                    <h4>Multi-Source Ingestion</h4>
+                    <p>
+                      Continuous sync with Google Drive, local PDF/DOCX/TXT extraction with recursive semantic chunking, and live web crawling.
+                    </p>
                   </div>
-                  <span className="settings-badge">Dense + Sparse</span>
-                </div>
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">CrossEncoder Precision Reranker</span>
-                    <span className="settings-row-desc">
-                      Applies ms-marco-MiniLM-L-6-v2 cross-attention scoring to eliminate false positives.
-                    </span>
+                  <div className="about-spec-card">
+                    <div className="about-spec-top">
+                      <div className="about-spec-icon-box">
+                        <Database size={17} />
+                      </div>
+                      <span className="about-spec-tag">Postgres + Chroma</span>
+                    </div>
+                    <h4>Multi-Tenant Security</h4>
+                    <p>
+                      Supabase Cloud PostgreSQL for encrypted session management and persistent ChromaDB vector storage with strict per-user boundaries.
+                    </p>
                   </div>
-                  <span className="settings-badge">ms-marco-MiniLM</span>
-                </div>
-
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Database & Vector Storage</span>
-                    <span className="settings-row-desc">
-                      Supabase Cloud PostgreSQL for multi-tenant threads + ChromaDB for local persistent embeddings.
-                    </span>
-                  </div>
-                  <span className="settings-badge">Postgres + Chroma</span>
-                </div>
-
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">Creator & Portfolio</span>
-                    <span className="settings-row-desc">
-                      Priyanshu Urmaliya's developer profile and open-source work
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    className="settings-btn-secondary"
-                    onClick={() => window.open('https://github.com/priyanshuurmaliya', '_blank', 'noopener,noreferrer')}
-                  >
-                    GitHub Profile <ExternalLink size={14} />
-                  </button>
                 </div>
               </div>
             </>

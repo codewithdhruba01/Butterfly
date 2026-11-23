@@ -1,10 +1,13 @@
-/* Settings Modal Styling - Sleek ChatGPT Dark Aesthetic */
+/* ==========================================================================
+   Settings Modal Styling - Connect Google Drive Card Aesthetic
+   Matched directly with .connect-drive hardware double-inset bezel design
+   ========================================================================== */
 
 .settings-modal-backdrop,
 .chatgpt-settings-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -20,21 +23,25 @@
   to { opacity: 1; }
 }
 
+/* Modal Dialog Card Container matching .connect-drive */
 .settings-modal-dialog,
 .chatgpt-settings-dialog {
-  background: #171717;
+  background-color: #0E0E0E !important;
+  background-image: none !important;
   color: #ececec;
   width: 100%;
   max-width: 860px;
   height: 620px;
   max-height: 90vh;
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  border: 1px solid #2c2d33 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.95), inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c !important;
   display: flex;
   overflow: hidden;
-  font-family: inherit;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   animation: smScaleUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  padding: 7px;
+  box-sizing: border-box;
 }
 
 @keyframes smScaleUp {
@@ -53,12 +60,14 @@
 .chatgpt-settings-sidebar {
   width: 240px;
   min-width: 240px;
-  background: #171717;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0E0E0E;
+  border-right: 1px solid #28282c;
   display: flex;
   flex-direction: column;
   padding: 1.1rem 0.85rem;
   gap: 0.75rem;
+  border-radius: 13px 0 0 13px;
+  box-sizing: border-box;
 }
 
 .settings-sidebar-top,
@@ -71,8 +80,8 @@
 
 .settings-close-btn,
 .chatgpt-close-btn {
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #171717;
+  border: 1px solid #28282c;
   color: #b4b4b4;
   width: 32px;
   height: 32px;
@@ -86,7 +95,8 @@
 
 .settings-close-btn:hover,
 .chatgpt-close-btn:hover {
-  background: #333333;
+  background: #222226;
+  border-color: #38383e;
   color: #ffffff;
 }
 
@@ -110,8 +120,8 @@
 .settings-search-input,
 .chatgpt-search-input {
   width: 100%;
-  background: #212121;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #171717;
+  border: 1px solid #28282c;
   border-radius: 12px;
   padding: 0.5rem 0.75rem 0.5rem 2.25rem;
   color: #ececec;
@@ -119,11 +129,12 @@
   outline: none;
   transition: border-color 0.15s ease;
   box-sizing: border-box;
+  font-family: inherit;
 }
 
 .settings-search-input:focus,
 .chatgpt-search-input:focus {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: #3e3f46;
 }
 
 .settings-search-input::placeholder,
@@ -136,7 +147,7 @@
 .chatgpt-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   overflow-y: auto;
   flex: 1;
 }
@@ -148,26 +159,29 @@
   gap: 0.75rem;
   padding: 0.55rem 0.75rem;
   border-radius: 10px;
-  color: #a3a3a3;
+  color: #8c8c94;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   text-align: left;
   width: 100%;
-  transition: background 0.12s ease, color 0.12s ease;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  font-family: inherit;
 }
 
 .settings-nav-item:hover,
 .chatgpt-nav-item:hover {
-  background: #262626;
+  background: #171717;
   color: #e5e5e5;
+  border-color: #242428;
 }
 
 .settings-nav-item.active,
 .chatgpt-nav-item.active {
-  background: #2f2f2f;
+  background: #171717;
+  border-color: #28282c;
   color: #ffffff;
   font-weight: 600;
 }
@@ -185,16 +199,16 @@
   gap: 12px;
   margin-top: auto;
   padding: .85rem .55rem .1rem;
-  border-top: 1px solid rgba(255, 255, 255, .08);
-  color: #a3a3a3;
+  border-top: 1px solid #28282c;
+  color: #8c8c94;
   font-size: 13px;
 }
 
 .settings-product-version strong {
   padding: 3px 8px;
-  border: 1px solid rgba(255, 255, 255, .08);
+  border: 1px solid #28282c;
   border-radius: 999px;
-  background: #262626;
+  background: #171717;
   color: #d4d4d4;
   font-size: 12px;
   font-weight: 650;
@@ -204,10 +218,12 @@
 .settings-modal-content,
 .chatgpt-settings-content {
   flex: 1;
-  background: #171717;
+  background: #0E0E0E;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  border-radius: 0 13px 13px 0;
+  box-sizing: border-box;
 }
 
 .settings-content-header,
@@ -216,14 +232,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid #28282c;
 }
 
 .settings-content-header h2,
 .chatgpt-content-header h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 1.18rem !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.02em !important;
   margin: 0;
 }
 
@@ -237,25 +255,29 @@
   gap: 1.25rem;
 }
 
-/* Highlight Banner Card */
+/* Highlight Banner Card - Matching .connect-drive card design */
 .settings-banner-card,
 .chatgpt-banner-card {
-  background: #212121;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.25rem;
+  background-color: #0E0E0E !important;
+  background-image: none !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 4px #171717, inset 0 0 0 5px #28282c !important;
+  padding: 1.25rem 1.35rem;
   display: flex;
   gap: 1rem;
   align-items: flex-start;
   position: relative;
+  box-sizing: border-box;
 }
 
 .settings-banner-icon,
 .chatgpt-banner-icon {
-  background: #2f2f2f;
-  border-radius: 10px;
-  width: 38px;
-  height: 38px;
+  background: #171717;
+  border: 1px solid #28282c;
+  border-radius: 12px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -270,36 +292,41 @@
 
 .settings-banner-text h4,
 .chatgpt-banner-text h4 {
-  margin: 0 0 0.25rem 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #ffffff;
+  margin: 0 0 0.35rem 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em !important;
 }
 
 .settings-banner-text p,
 .chatgpt-banner-text p {
   margin: 0 0 0.75rem 0;
-  font-size: 13px;
-  color: #a3a3a3;
-  line-height: 1.5;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13px !important;
+  color: #8c8c94 !important;
+  line-height: 1.48 !important;
 }
 
 .settings-banner-action-btn,
 .chatgpt-banner-action-btn {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #34d399;
-  border-radius: 20px;
-  padding: 0.4rem 1rem;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 9999px;
+  padding: 0.45rem 1.15rem;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
   transition: opacity 0.15s ease;
+  font-family: inherit;
 }
 
 .settings-banner-action-btn:hover,
 .chatgpt-banner-action-btn:hover {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 /* Setting Rows */
@@ -309,7 +336,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   gap: 1.5rem;
 }
 
@@ -322,20 +349,20 @@
 .chatgpt-row-info {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 
 .settings-row-title,
 .chatgpt-row-title {
   font-size: 14px;
   font-weight: 500;
-  color: #ececec;
+  color: #ffffff;
 }
 
 .settings-row-desc,
 .chatgpt-row-desc {
   font-size: 12.5px;
-  color: #737373;
+  color: #8c8c94;
   line-height: 1.4;
 }
 
@@ -351,27 +378,28 @@
 .chatgpt-select {
   appearance: none;
   -webkit-appearance: none;
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #171717;
+  border: 1px solid #28282c;
   border-radius: 10px;
   padding: 0.45rem 2rem 0.45rem 0.85rem;
-  color: #ececec;
+  color: #ffffff;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   outline: none;
   transition: all 0.15s ease;
+  font-family: inherit;
 }
 
 .settings-select:hover,
 .chatgpt-select:hover {
-  background: #2f2f2f;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: #222226;
+  border-color: #38383e;
 }
 
 .settings-select:focus,
 .chatgpt-select:focus {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: #4a4a52;
 }
 
 .settings-select-chevron,
@@ -379,7 +407,7 @@
   position: absolute;
   right: 10px;
   pointer-events: none;
-  color: #a3a3a3;
+  color: #8c8c94;
 }
 
 /* Pill Toggle Switch */
@@ -388,11 +416,11 @@
   position: relative;
   width: 44px;
   height: 24px;
-  background: #333333;
+  background: #242428;
+  border: 1px solid #28282c;
   border-radius: 9999px;
   cursor: pointer;
-  transition: background 0.25s ease;
-  border: none;
+  transition: background 0.25s ease, border-color 0.25s ease;
   padding: 2px;
   display: inline-flex;
   align-items: center;
@@ -402,51 +430,78 @@
 
 .settings-switch.checked,
 .chatgpt-switch.checked {
-  background: #10a37f;
+  background: #ffffff;
+  border-color: #ffffff;
 }
 
 .settings-switch-knob,
 .chatgpt-switch-knob {
-  width: 20px;
-  height: 20px;
-  background: #ffffff;
+  width: 18px;
+  height: 18px;
+  background: #8c8c94;
   border-radius: 50%;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .settings-switch.checked .settings-switch-knob,
 .chatgpt-switch.checked .chatgpt-switch-knob {
   transform: translateX(20px);
+  background: #000000;
 }
 
-/* Pill Action Buttons */
+/* Pill Action Buttons - Styled after .connect-drive-btn */
 .settings-btn-secondary,
 .chatgpt-btn-secondary {
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #ececec;
+  background: transparent;
+  border: 1px solid #38383e;
+  color: #efede8;
   border-radius: 9999px;
-  padding: 0.45rem 1rem;
+  padding: 0.45rem 1.1rem;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  font-family: inherit;
 }
 
 .settings-btn-secondary:hover,
 .chatgpt-btn-secondary:hover {
-  background: #333333;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #4a4a52;
   color: #ffffff;
+}
+
+.settings-btn-primary,
+.chatgpt-btn-primary {
+  background: #ffffff;
+  border: none;
+  color: #000000;
+  border-radius: 9999px;
+  padding: 0.45rem 1.25rem;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  font-family: inherit;
+  transition: opacity 0.15s ease;
+}
+
+.settings-btn-primary:hover,
+.chatgpt-btn-primary:hover {
+  opacity: 0.92;
 }
 
 .settings-btn-danger,
 .chatgpt-btn-danger {
   background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.3);
   color: #f87171;
   border-radius: 9999px;
   padding: 0.45rem 1rem;
@@ -457,12 +512,14 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  font-family: inherit;
 }
 
 .settings-btn-danger:hover,
 .chatgpt-btn-danger:hover {
   background: rgba(239, 68, 68, 0.2);
   color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.5);
 }
 
 /* Shortcuts Grid */
@@ -478,36 +535,36 @@
 .settings-shortcut-label,
 .chatgpt-shortcut-label {
   font-size: 13px;
-  color: #a3a3a3;
+  color: #8c8c94;
 }
 
 .settings-kbd,
 .chatgpt-kbd {
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #171717;
+  border: 1px solid #28282c;
   border-radius: 6px;
   padding: 0.2rem 0.5rem;
   font-size: 11.5px;
   font-family: inherit;
-  color: #ececec;
+  color: #ffffff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .settings-badge,
 .chatgpt-badge {
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #171717;
+  border: 1px solid #28282c;
   border-radius: 9999px;
   padding: 0.2rem 0.65rem;
   font-size: 11.5px;
-  color: #a3a3a3;
+  color: #8c8c94;
   font-weight: 500;
 }
 
 .settings-badge-success,
 .chatgpt-badge-success {
-  background: rgba(34, 197, 94, 0.15);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.28);
   color: #4ade80;
   border-radius: 9999px;
   padding: 0.2rem 0.65rem;
@@ -525,22 +582,331 @@
   to { transform: rotate(360deg); }
 }
 
+/* ==========================================================================
+   Data Controls Tab Cards (Connect Drive Hardware Bezel Aesthetic)
+   ========================================================================== */
+
+.data-control-card {
+  background-color: #0E0E0E !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 4px #171717, inset 0 0 0 5px #28282c !important;
+  padding: 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.data-control-card:hover {
+  border-color: #3e3f46 !important;
+}
+
+.data-control-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.data-control-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.data-control-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #171717;
+  border: 1px solid #28282c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.data-control-title-group h4 {
+  margin: 0 0 4px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  letter-spacing: -0.01em;
+}
+
+.data-control-title-group p {
+  margin: 0;
+  font-size: 12.8px !important;
+  color: #8c8c94 !important;
+  line-height: 1.48 !important;
+}
+
+.data-control-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.data-specs-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.data-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #171717;
+  border: 1px solid #28282c;
+  font-size: 11.5px;
+  color: #a3a3a8;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   About Butterfly Tab Cards & Grid (Connect Drive Card Aesthetic)
+   ========================================================================== */
+
+.about-hero-card {
+  background-color: #0E0E0E !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 0 0 4px #171717, inset 0 0 0 5px #28282c !important;
+  padding: 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+
+.about-hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-hero-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-hero-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #171717;
+  border: 1px solid #28282c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.about-hero-title-group h3 {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.about-hero-title-group p {
+  margin: 2px 0 0 0;
+  font-size: 12.5px;
+  color: #8c8c94;
+}
+
+.about-version-badge {
+  padding: 4px 10px;
+  background: #171717;
+  border: 1px solid #28282c;
+  border-radius: 999px;
+  color: #d4d4d4;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.about-hero-description {
+  margin: 0;
+  font-size: 13.5px;
+  color: #a3a3a8;
+  line-height: 1.55;
+}
+
+.about-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.about-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #171717;
+  border: 1px solid #28282c;
+  border-radius: 9999px;
+  font-size: 12px;
+  color: #d4d4d8;
+  font-weight: 500;
+}
+
+.about-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.about-spec-card {
+  background-color: #0E0E0E !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 15px !important;
+  box-shadow: inset 0 0 0 3px #171717, inset 0 0 0 4px #28282c !important;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease;
+}
+
+.about-spec-card:hover {
+  border-color: #3e3f46 !important;
+}
+
+.about-spec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.about-spec-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #171717;
+  border: 1px solid #28282c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.about-spec-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #171717;
+  border: 1px solid #28282c;
+  color: #8c8c94;
+}
+
+.about-spec-card h4 {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.about-spec-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #8c8c94;
+  line-height: 1.45;
+}
+
+.about-card-row {
+  background-color: #0E0E0E !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 4px #171717, inset 0 0 0 5px #28282c !important;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  box-sizing: border-box;
+}
+
+.about-card-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-card-info h4 {
+  margin: 0 0 3px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.about-card-info p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #8c8c94;
+  line-height: 1.4;
+}
+
 /* Responsive */
 @media (max-width: 680px) {
+  .about-specs-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-hero-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .about-card-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .settings-modal-dialog,
   .chatgpt-settings-dialog {
     flex-direction: column;
     height: 90vh;
     max-height: 90vh;
-    border-radius: 18px;
+    border-radius: 18px !important;
+    padding: 6px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), inset 0 0 0 5px #171717, inset 0 0 0 6px #28282c !important;
   }
   .settings-modal-sidebar,
   .chatgpt-settings-sidebar {
     width: 100%;
     min-width: 100%;
     border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid #28282c;
+    border-radius: 12px 12px 0 0;
     padding: 0.75rem;
+  }
+  .settings-modal-content,
+  .chatgpt-settings-content {
+    border-radius: 0 0 12px 12px;
   }
   .settings-nav-list,
   .chatgpt-nav-list {
