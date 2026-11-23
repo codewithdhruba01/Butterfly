@@ -36,6 +36,7 @@ export const TRANSLATIONS = {
 
     // Settings Modal Tabs
     tabGeneral: 'General',
+    tabAccount: 'Account',
     tabAiRag: 'AI & RAG Engine',
     tabData: 'Data Controls',
     tabHelp: 'Help & FAQ',
@@ -134,6 +135,7 @@ export const TRANSLATIONS = {
 
     // Settings Modal Tabs
     tabGeneral: 'General',
+    tabAccount: 'Cuenta',
     tabAiRag: 'Motor de IA y RAG',
     tabData: 'Control de datos',
     tabHelp: 'Ayuda y FAQ',
@@ -232,6 +234,7 @@ export const TRANSLATIONS = {
 
     // Settings Modal Tabs
     tabGeneral: 'Général',
+    tabAccount: 'Compte',
     tabAiRag: 'Moteur IA et RAG',
     tabData: 'Gestion des données',
     tabHelp: 'Aide et FAQ',
@@ -330,6 +333,7 @@ export const TRANSLATIONS = {
 
     // Settings Modal Tabs
     tabGeneral: 'Allgemein',
+    tabAccount: 'Konto',
     tabAiRag: 'KI- & RAG-Engine',
     tabData: 'Datenkontrollen',
     tabHelp: 'Hilfe & FAQ',
@@ -428,6 +432,7 @@ export const TRANSLATIONS = {
 
     // Settings Modal Tabs
     tabGeneral: 'सामान्य',
+    tabAccount: 'खाता',
     tabAiRag: 'एआई और आरएजी इंजन',
     tabData: 'डेटा नियंत्रण',
     tabHelp: 'सहायता और अक्सर पूछे जाने वाले प्रश्न',

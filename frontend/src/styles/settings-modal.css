@@ -873,8 +873,278 @@
   line-height: 1.4;
 }
 
+/* ==========================================================================
+   Account Section & Profile Card Styles
+   ========================================================================== */
+
+.account-hero-card {
+  background-color: #0E0E0E !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 0 0 4px #171717, inset 0 0 0 5px #28282c !important;
+  padding: 1.35rem 1.45rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.account-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.account-avatar-wrapper {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1c1c20;
+  border: 2px solid #2c2d33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.account-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.account-user-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.account-name-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.account-user-name {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.account-badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 9999px;
+}
+
+.account-user-email {
+  margin: 0;
+  font-size: 13px;
+  color: #8c8c94;
+  word-break: break-all;
+}
+
+.account-badges-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.account-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #171717;
+  border: 1px solid #28282c;
+  color: #b0b0b8;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 9999px;
+}
+
+.account-id-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  color: #7a7a85;
+}
+
+.account-status-active {
+  color: #4ade80;
+}
+
+.account-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 6px rgba(34, 197, 94, 0.6);
+  flex-shrink: 0;
+}
+
+/* 2x2 Details Grid */
+.account-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 0.5rem;
+}
+
+.account-detail-cell {
+  background: #141416;
+  border: 1px solid #242428;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.account-detail-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #7a7a85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.account-detail-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #efede8;
+  word-break: break-all;
+}
+
+/* Security Points */
+.account-security-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 0.4rem;
+}
+
+.account-security-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #141416;
+  border: 1px solid #242428;
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.account-security-item-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #1c1c20;
+  border: 1px solid #2c2d33;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4ade80;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.account-security-item-text h5 {
+  margin: 0 0 3px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.account-security-item-text p {
+  margin: 0;
+  font-size: 12px;
+  color: #8c8c94;
+  line-height: 1.45;
+}
+
+/* Service Row */
+.account-service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+  background: #141416;
+  border: 1px solid #242428;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.account-service-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.account-service-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.account-service-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.account-service-desc {
+  font-size: 12px;
+  color: #8c8c94;
+  line-height: 1.4;
+}
+
+.account-service-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
 /* Responsive */
 @media (max-width: 680px) {
+  .account-details-grid {
+    grid-template-columns: 1fr;
+  }
+  .account-hero-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .account-service-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .about-specs-grid {
     grid-template-columns: 1fr;
   }

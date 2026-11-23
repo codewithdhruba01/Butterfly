@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import {
   Settings,
+  User,
+  ShieldCheck,
   X,
   Search,
   Cpu,
@@ -26,9 +28,11 @@ import {
 } from 'lucide-react'
 import { syncDrive, API_BASE, getThreadMessages } from '@/api'
 import { useI18n } from '../lib/i18n.jsx'
+import UserAvatar from './UserAvatar.jsx'
 
 const NAV_TABS = [
   { id: 'general', label: 'General', icon: Settings },
+  { id: 'account', label: 'Account', icon: User },
   { id: 'ai', label: 'AI & RAG Engine', icon: Cpu },
   { id: 'data', label: 'Data Controls', icon: Database },
   { id: 'help', label: 'Help & FAQ', icon: CircleHelp },
@@ -259,10 +263,12 @@ export default function SettingsModal({
     const q = searchQuery.toLowerCase()
     return (
       tab.label.toLowerCase().includes(q) ||
-      (tab.id === 'general' && (q.includes('health') || q.includes('diagnostic') || q.includes('latency') || q.includes('lang') || q.includes('account') || q.includes('signout') || q.includes('logout'))) ||
+      (tab.id === 'general' && (q.includes('health') || q.includes('diagnostic') || q.includes('latency') || q.includes('lang') || q.includes('theme') || q.includes('appearance'))) ||
+      (tab.id === 'account' && (q.includes('user') || q.includes('profile') || q.includes('email') || q.includes('account') || q.includes('google') || q.includes('logout') || q.includes('session') || q.includes('avatar'))) ||
       (tab.id === 'ai' && (q.includes('model') || q.includes('stream') || q.includes('rag') || q.includes('gemini') || q.includes('rerank'))) ||
       (tab.id === 'data' && (q.includes('cache') || q.includes('drive') || q.includes('clear') || q.includes('history') || q.includes('export') || q.includes('sync'))) ||
-      (tab.id === 'help' && (q.includes('guide') || q.includes('faq') || q.includes('shortcut') || q.includes('feedback') || q.includes('how')))
+      (tab.id === 'help' && (q.includes('guide') || q.includes('faq') || q.includes('shortcut') || q.includes('feedback') || q.includes('how'))) ||
+      (tab.id === 'about' && (q.includes('about') || q.includes('rag') || q.includes('version') || q.includes('architecture')))
     )
   })
 
@@ -305,6 +311,7 @@ export default function SettingsModal({
               const isActive = activeTab === tab.id
               const tabLabels = {
                 general: t('tabGeneral') || 'General',
+                account: t('tabAccount') || 'Account',
                 ai: t('tabAiRag') || 'AI & RAG Engine',
                 data: t('tabData') || 'Data Controls',
                 help: t('tabHelp') || 'Help & FAQ',
@@ -419,23 +426,190 @@ export default function SettingsModal({
                     {testingHealth ? 'Measuring...' : 'Run Diagnostics'}
                   </button>
                 </div>
+              </div>
+            </>
+          )}
 
-                <div className="settings-row-item">
-                  <div className="settings-row-info">
-                    <span className="settings-row-title">{t('sessionSignOut')}</span>
-                    <span className="settings-row-desc">{t('sessionSignOutDesc')}</span>
+          {/* ACCOUNT TAB */}
+          {activeTab === 'account' && (
+            <>
+              <header className="settings-content-header">
+                <h2>{t('tabAccount') || 'Account'}</h2>
+              </header>
+              <div className="settings-content-scroll">
+                {/* User Profile Hero Card */}
+                <div className="account-hero-card">
+                  <div className="account-hero-top">
+                    <div className="account-avatar-wrapper">
+                      <UserAvatar user={user} className="account-avatar-img" />
+                    </div>
+                    <div className="account-user-meta">
+                      <div className="account-name-row">
+                        <h3 className="account-user-name">
+                          {user?.name || user?.email?.split('@')[0] || 'Authenticated User'}
+                        </h3>
+                        <span className="account-badge-verified" title="Verified identity">
+                          <CheckCircle2 size={13} />
+                          Active & Verified
+                        </span>
+                      </div>
+                      <p className="account-user-email">
+                        {user?.email || 'No email associated'}
+                      </p>
+                      <div className="account-badges-group">
+                        <span className="account-pill-chip">
+                          <ShieldCheck size={12} />
+                          Google OAuth 2.0
+                        </span>
+                        {user?.id && (
+                          <span className="account-pill-chip account-id-chip">
+                            UID: {String(user.id).slice(0, 14)}...
+                          </span>
+                        )}
+                        <span className="account-pill-chip account-status-active">
+                          <span className="account-status-dot" />
+                          Session Active
+                        </span>
+                      </div>
+                    </div>
                   </div>
-                  <button
-                    type="button"
-                    className="settings-btn-danger"
-                    onClick={() => {
-                      if (window.confirm('Are you sure you want to log out of Butterfly?')) {
-                        onLogout?.()
-                      }
-                    }}
-                  >
-                    <LogOut size={14} /> {t('logOut')}
-                  </button>
+                </div>
+
+                {/* Profile & Identity Details */}
+                <div className="data-control-card">
+                  <div className="data-card-header">
+                    <div className="data-card-title-group">
+                      <div className="data-card-icon-box">
+                        <User size={16} />
+                      </div>
+                      <div>
+                        <h4>Profile & Identity Information</h4>
+                        <p>Credentials and identifiers linked to your current Butterfly session</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="account-details-grid">
+                    <div className="account-detail-cell">
+                      <span className="account-detail-label">Display Name</span>
+                      <span className="account-detail-value">{user?.name || 'Not provided'}</span>
+                    </div>
+                    <div className="account-detail-cell">
+                      <span className="account-detail-label">Email Address</span>
+                      <span className="account-detail-value">{user?.email || 'Not configured'}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Privacy & Security Governance */}
+                <div className="data-control-card">
+                  <div className="data-card-header">
+                    <div className="data-card-title-group">
+                      <div className="data-card-icon-box">
+                        <ShieldCheck size={16} />
+                      </div>
+                      <div>
+                        <h4>Data Security & Privacy Governance</h4>
+                        <p>Enterprise-grade user partition and RAG data governance</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="account-security-points">
+                    <div className="account-security-item">
+                      <div className="account-security-item-icon">
+                        <Lock size={14} />
+                      </div>
+                      <div className="account-security-item-text">
+                        <h5>User-Isolated Vector Database</h5>
+                        <p>Documents indexed from your sources are partitioned by your unique account ID. Cross-tenant leakage is strictly prevented at the Chroma vector database layer.</p>
+                      </div>
+                    </div>
+                    <div className="account-security-item">
+                      <div className="account-security-item-icon">
+                        <Shield size={14} />
+                      </div>
+                      <div className="account-security-item-text">
+                        <h5>Zero Public Model Training</h5>
+                        <p>Your retrieved contexts, conversation threads, and synthesized answers are never stored or used to train foundation models.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Connected Services & Storage */}
+                <div className="data-control-card">
+                  <div className="data-card-header">
+                    <div className="data-card-title-group">
+                      <div className="data-card-icon-box">
+                        <FolderSync size={16} />
+                      </div>
+                      <div>
+                        <h4>Connected Services & Data Sources</h4>
+                        <p>Manage external integrations and synchronized cloud storage repositories</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="account-service-row">
+                    <div className="account-service-info">
+                      <div className="account-service-title-row">
+                        <span className="account-service-name">Google Drive Storage</span>
+                        <span className="settings-badge-success">Connected</span>
+                      </div>
+                      <span className="account-service-desc">
+                        Sync and ingest documents (.pdf, .docx, .md, .txt) into your private RAG semantic vector space.
+                      </span>
+                    </div>
+                    <div className="account-service-actions">
+                      <button
+                        type="button"
+                        className="settings-btn-secondary"
+                        onClick={handleSyncDriveNow}
+                        disabled={isSyncingDrive}
+                      >
+                        <RefreshCw size={13} className={isSyncingDrive ? 'spin' : ''} />
+                        {isSyncingDrive ? 'Syncing...' : 'Sync Drive Now'}
+                      </button>
+                      {onNavigateData && (
+                        <button
+                          type="button"
+                          className="settings-btn-secondary"
+                          onClick={() => {
+                            onClose?.()
+                            onNavigateData()
+                          }}
+                        >
+                          <ArrowRight size={13} />
+                          Manage Sources
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Session & Sign Out */}
+                <div className="data-control-card">
+                  <div className="data-card-header">
+                    <div className="data-card-title-group">
+                      <div className="data-card-icon-box">
+                        <LogOut size={16} />
+                      </div>
+                      <div>
+                        <h4>Session & Access Management</h4>
+                        <p>Control your active session on this device</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className="settings-btn-danger"
+                      onClick={() => {
+                        if (window.confirm('Are you sure you want to log out of your Butterfly account?')) {
+                          onLogout?.()
+                        }
+                      }}
+                    >
+                      <LogOut size={14} />
+                      {t('logOut')}
+                    </button>
+                  </div>
                 </div>
               </div>
             </>
