@@ -81,6 +81,37 @@ function extractHeadings(markdownText) {
   return headings
 }
 
+function DocsCodeBlock({ children, ...props }) {
+  const [copied, setCopied] = useState(false)
+  const codeText = getNodeText(children)
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(codeText)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // ignore
+    }
+  }
+
+  return (
+    <div className="docs-code-block-card">
+      <button
+        type="button"
+        className={`docs-code-copy-btn ${copied ? 'copied' : ''}`}
+        onClick={handleCopy}
+        title="Copy code"
+        aria-label="Copy code to clipboard"
+      >
+        {copied ? <Check size={12} /> : <Copy size={12} />}
+        <span>{copied ? 'Copied' : 'Copy'}</span>
+      </button>
+      <pre {...props}>{children}</pre>
+    </div>
+  )
+}
+
 export default function DocsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const rawDocId = searchParams.get('doc') || 'introduction'
@@ -274,6 +305,7 @@ export default function DocsPage() {
                       </h3>
                     )
                   },
+                  pre: DocsCodeBlock,
                 }}
               >
                 {activeDoc.content}

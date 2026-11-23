@@ -317,17 +317,56 @@
   color: #f4f4f5;
 }
 
+/* ==========================================================================
+   Code Block Card — Double Border Design matching Connect Google Drive
+   ========================================================================== */
+.docs-code-block-card,
 .docs-article pre {
-  background: #18181b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 16px 18px;
-  overflow-x: auto;
+  position: relative;
+  background-color: #0E0E0E !important;
+  background-image: none !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 20px !important;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c !important;
   margin-top: 1.25rem;
   margin-bottom: 1.5rem;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.docs-code-block-card pre {
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 22px 24px;
+  overflow-x: auto;
   font-family: 'Geist Mono', ui-monospace, monospace;
   font-size: 0.84rem;
   line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb, #3f414a) transparent;
+}
+
+.docs-code-copy-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: none;
+  backdrop-filter: blur(8px);
 }
 
 .docs-article pre code {
@@ -335,6 +374,27 @@
   border: none;
   padding: 0;
   color: #ededed;
+}
+
+.docs-article pre::-webkit-scrollbar,
+.docs-code-block-card pre::-webkit-scrollbar {
+  height: 6px;
+}
+
+.docs-article pre::-webkit-scrollbar-track,
+.docs-code-block-card pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.docs-article pre::-webkit-scrollbar-thumb,
+.docs-code-block-card pre::-webkit-scrollbar-thumb {
+  background: #3f414a;
+  border-radius: 999px;
+}
+
+.docs-article pre::-webkit-scrollbar-thumb:hover,
+.docs-code-block-card pre::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
 }
 
 /* ==========================================================================
