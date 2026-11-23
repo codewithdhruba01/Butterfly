@@ -393,6 +393,7 @@ def login_google_callback(
             token,
             GoogleAuthRequest(),
             os.getenv("GOOGLE_CLIENT_ID"),
+            clock_skew_in_seconds=60,
         )
         stored_user = _db.upsert_user(user_info)
     except Exception as e:

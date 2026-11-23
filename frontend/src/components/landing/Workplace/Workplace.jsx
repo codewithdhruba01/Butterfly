@@ -720,7 +720,7 @@ const recentThreads = [
 
 const allThreads = [pinnedThread, ...recentThreads]
 
-export default function Workplace({ isHeroEmbed = false }) {
+export default function Workplace() {
   const [activeId, setActiveId] = useState('who-is-dhrubaraj')
   const [openSourcesMap, setOpenSourcesMap] = useState({})
   const [draft, setDraft] = useState('')
@@ -828,14 +828,16 @@ export default function Workplace({ isHeroEmbed = false }) {
     }
   }
 
-  const demoCard = (
-    <motion.div
-      className="premium-chat-demo"
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5 }}
-    >
+  return (
+    <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-label="Workplace demo">
+      <div className="chat-demo-inner">
+        <motion.div
+          className="premium-chat-demo"
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+        >
           {sidebarOpen && (
             <div
               className="demo-sidebar-backdrop"
@@ -1185,16 +1187,6 @@ export default function Workplace({ isHeroEmbed = false }) {
             )}
           </div>
         </motion.div>
-  )
-
-  if (isHeroEmbed) {
-    return demoCard
-  }
-
-  return (
-    <section id="chat-demo" className="chat-demo-section" data-nav-theme="dark" aria-label="Workplace demo">
-      <div className="chat-demo-inner">
-        {demoCard}
       </div>
     </section>
   )

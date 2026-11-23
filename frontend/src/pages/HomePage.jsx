@@ -1,6 +1,7 @@
 import React, { useRef } from 'react'
 import useHomepageReveal from '../lib/useHomepageReveal.js'
 import HeroSection from '../components/landing/Hero/HeroSection.jsx'
+import Workplace from '../components/landing/Workplace/Workplace.jsx'
 import ServicesSection from '../components/landing/Services/ServicesSection.jsx'
 import FeatureSection from '../components/landing/Features/FeatureSection.jsx'
 import FrequentlyAskedQuestions from '../components/landing/FAQ/FrequentlyAskedQuestions.jsx'
@@ -13,22 +14,25 @@ export default function HomePage() {
 
   return (
     <div className="home-page" ref={homeRef}>
-      {/* 1. Hero Section (Includes Workplace Card under Get Started button) */}
+      {/* 1. Hero Section */}
       <HeroSection />
 
-      {/* 2. Services Section */}
+      {/* 2. Workplace Section (Directly below Hero) */}
+      <Workplace />
+
+      {/* 3. Services Section */}
       <ServicesSection />
 
-      {/* 3. Feature Section */}
+      {/* 4. Feature Section */}
       <FeatureSection />
 
-      {/* 4. Frequently Asked Questions */}
+      {/* 5. Frequently Asked Questions */}
       <FrequentlyAskedQuestions />
 
-      {/* 5. Final CTA - Integration */}
+      {/* 6. Final CTA - Integration */}
       <IntegrationCTA />
 
-      {/* 6. Footer */}
+      {/* 7. Footer */}
       <Footer />
     </div>
   )
