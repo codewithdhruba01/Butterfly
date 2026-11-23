@@ -3,183 +3,133 @@ import { Link } from 'react-router-dom'
 import Footer from '../layout/Footer.jsx'
 import '../styles/privacy-policy.css'
 
-const updated = 'September 29, 2026'
+const updated = 'November 2026'
 
 const pageData = {
   title: 'Privacy Policy',
   updatedDate: `Last Updated ${updated}`,
   intro: [
-    "At Butterfly, we respect customers' need for privacy. We offer our Sites and Services (defined below) to customers and users either directly or via a reseller. Where we refer to \"Customers\" in this Privacy Policy, we refer to customers that have entered into an agreement with us or our resellers to use the Services (each, an \"Agreement\"). Each Customer's respective website users or applicable visitors are referred to as their \"End Users.\"",
-    "By using or accessing our Sites and Services in any manner, you accept the practices and policies outlined in this Privacy Policy and you acknowledge that we may process and share your information.",
+    'Welcome to Butterfly. We develop an open-source retrieval-augmented generation (RAG) workspace designed to help individuals and teams index documents, websites, and Google Drive files into cited, streaming answers.',
+    'We believe privacy is fundamental to document intelligence. Your uploaded source documents, extracted text passages, mathematical vector embeddings, and conversation histories are your property. This Privacy Policy details the types of information Butterfly collects, how that data is processed within our retrieval pipeline, how tenant isolation is maintained, and your rights over your data.',
+    'By accessing or using Butterfly (the "Platform" or "Services"), you acknowledge and accept the data handling practices described in this Privacy Policy.',
   ],
   sections: [
     {
       id: 'about-butterfly',
-      title: 'About Butterfly Products and Services',
+      title: 'About the Butterfly Platform',
       paragraphs: [
-        'Butterfly provides an enterprise-ready document intelligence workspace and retrieval-augmented question answering platform. Our services enable teams to securely index, search, and analyze private knowledge bases—including PDFs, DOCX, Markdown, static URLs, and Google Drive files—using advanced language models.',
-        'Our architecture is engineered with strict tenant isolation. Your uploaded documents, extracted textual passages, and mathematical vector embeddings are stored in user-scoped partitions. Butterfly never uses your proprietary documents, vector embeddings, or queries to train public foundation models.',
-      ],
-    },
-    {
-      id: 'applicability',
-      title: 'Applicability',
-      paragraphs: [
-        'This Privacy Policy applies to personal data and customer content processed across Butterfly web interfaces, APIs, client applications, and connected integrations. It does not apply to third-party software, applications, or external cloud services that you independently choose to link or access.',
+        'Butterfly is a private knowledge workspace and retrieval-augmented question answering application. The platform ingests supported file types (PDF, DOCX, TXT), static web URLs, and Google Drive documents, segments content into searchable chunks, generates dense semantic embeddings alongside sparse BM25 indices, and queries configured language models to deliver accurate, source-cited responses.',
+        'Core Privacy Principle: Butterfly does NOT use your private documents, parsed excerpts, vector embeddings, or chat interactions to train, fine-tune, or improve public foundation models.',
       ],
     },
     {
       id: 'information-we-collect',
       title: 'Information We Collect',
       paragraphs: [
-        'We collect information necessary to operate, authenticate, and secure your document workspaces. Depending on how you interact with Butterfly, we collect information across the following categories:',
+        'We collect only the information required to authenticate your account, maintain your document index, execute search queries, and operate the platform securely.',
       ],
       subsections: [
         {
-          id: 'that-you-provide-directly',
-          title: 'That You Provide Directly',
+          id: 'account-and-identity',
+          title: 'Account and Authentication Data',
           paragraphs: [
-            '• Account Credentials: When you create an account, we collect your name, verified email address, authentication provider ID, and securely hashed passwords when local authentication is used.',
-            '• Prompts and Workspace Queries: Questions submitted to the assistant, conversation history, and feedback ratings.',
-            '• Workspace Documents: Uploaded source files (PDFs, DOCX, Markdown), static web URLs, and Google Drive selections along with extracted passages and source metadata.',
+            '• Credentials: When you register locally, we collect your username, email address, and a cryptographically salted and hashed password.',
+            '• OAuth Identity: When you sign in with Google OAuth, we receive your verified email address, name, and basic profile identifier. We do not receive or store your Google account password.',
           ],
         },
         {
-          id: 'from-third-parties',
-          title: 'From Third Parties',
+          id: 'workspace-content',
+          title: 'Workspace Content and Uploaded Documents',
           paragraphs: [
-            '• Authentication Providers: When you sign in with Google OAuth, we receive your authentication identity and verified email address.',
-            '• Google Drive Integration: If you connect Google Drive, we access only the specific files you select for ingestion. We do not inspect or index unrelated files in your Drive.',
+            '• Source Documents: Files you upload directly (PDF, DOCX, TXT, Markdown, CSV) and public web URLs you submit for ingestion.',
+            '• Text Passages & Chunks: Content extracted, parsed, cleaned, and partitioned into discrete passages for search indexing.',
+            '• Vector Embeddings: Numerical vector representations computed from your document chunks and stored in our ChromaDB vector database.',
+            '• Chat Threads & Prompts: User queries, questions, conversation history, model-generated responses, and citation metadata.',
           ],
         },
         {
-          id: 'from-customers',
-          title: 'From Customers',
+          id: 'integrations-data',
+          title: 'Connected Integrations (Google Drive)',
           paragraphs: [
-            'Where an organization deploys Butterfly for their team, that Customer may provide account provisioning lists, organizational email domains, and workspace permissions governing their End Users.',
+            '• Restricted File Access: If you enable Google Drive sync, Butterfly accesses only the specific files you choose to import via the Drive file picker. We never read, index, or catalogue unrelated personal files in your Google Drive.',
+            '• Secure Token Storage: OAuth tokens required to sync selected Drive files are encrypted at rest using industry-standard AES-256 encryption.',
           ],
         },
         {
-          id: 'automatically',
-          title: 'Automatically',
+          id: 'technical-diagnostics',
+          title: 'Technical and Session Telemetry',
           paragraphs: [
-            '• Diagnostic Telemetry: We log IP addresses, browser user agent, device operating system, request latencies, and diagnostic logs strictly to maintain uptime and prevent abusive traffic.',
-            '• Session Cookies: Signed HTTP-only session cookies and CSRF security tokens required to secure your authenticated workspace.',
+            '• Diagnostic Logs: Temporary operational logs including client IP address, browser type, request timestamps, and API latencies strictly for troubleshooting, performance monitoring, and rate-limiting.',
+            '• Client Sessions: HTTP-only session identifiers and CSRF security tokens required to maintain authenticated sessions without exposing credentials to client scripts.',
           ],
         },
       ],
     },
     {
       id: 'how-we-use-information',
-      title: 'How We Use Information',
+      title: 'How We Process and Use Your Information',
       paragraphs: [
-        'We process your data strictly to deliver, maintain, and safeguard the Butterfly Services. Specifically:',
-        '• Document Indexing & Retrieval: Parsing text, generating vector embeddings, and retrieving relevant source chunks for grounded answer generation.',
-        '• Session Authentication: Maintaining secure HTTP-only signed sessions and validating CSRF security tokens.',
-        '• Service Integrity: Protecting user accounts against unauthorized access, malicious attacks, scraping, and abusive traffic.',
-        'Butterfly does not sell, rent, or broker your personal information or document contents to data brokers, advertisers, or third parties under any circumstances.',
+        'We use your data solely to deliver and protect the Butterfly workspace:',
+        '• Document Indexing & Hybrid Retrieval: Extracting textual content, generating embeddings in ChromaDB, maintaining BM25 indices, and fusing dense and keyword results via Reciprocal Rank Fusion (RRF).',
+        '• Answer Generation: Assembling contextual prompts consisting of your query and top-ranked document excerpts, and sending them to your chosen LLM provider to stream back an answer with inline citations.',
+        '• Tenant Scoping: Ensuring that search queries only retrieve passages from collections and workspaces owned by your authenticated user ID.',
+        '• Security & Abuse Prevention: Detecting unauthorized access, mitigating denial-of-service attempts, and enforcing API rate limits.',
+        'We do NOT sell, rent, monetize, or disclose your personal data or document contents to advertisers, data brokers, or third parties.',
       ],
     },
     {
-      id: 'how-we-retain-information',
-      title: 'How We Retain Information',
+      id: 'ai-models-and-subprocessors',
+      title: 'AI Models and Subprocessor Protections',
       paragraphs: [
-        'We retain your personal data, workspace documents, vector embeddings, and conversation histories only for as long as your account remains active or as needed to provide the Services.',
-        'When you delete a document source or remove a conversation thread, the corresponding database records and vector index entries are permanently purged from active storage partitions. Server log archives are rotated and purged within standard operational retention windows.',
+        'To stream grounded answers, Butterfly transmits your search query and the most relevant retrieved passages to configured LLM inference providers (such as AgentRouter, Google Gemini, OpenAI, or user-configured self-hosted backends).',
+        '• Zero Model Training: Enterprise API agreements and terms with our supported model providers explicitly prohibit using API input or completion data to train public foundation models.',
+        '• Ephemeral Inference: Data sent to model provider APIs is processed ephemerally solely to generate your response.',
       ],
     },
     {
-      id: 'how-we-disclose-information',
-      title: 'How We Disclose Information',
+      id: 'data-isolation-security',
+      title: 'Tenant Isolation and Data Security',
       paragraphs: [
-        'We disclose personal data and document excerpts only under strict confidentiality and operational safeguards:',
-        '• Model Infrastructure Subprocessors: Generative AI completions require sending prompt text and retrieved document snippets to configured model providers (such as Google Cloud Vertex AI, OpenAI, or Anthropic). These subprocessors are bound by enterprise agreements prohibiting the use of customer data for model training.',
-        '• Legal Compliance: We may disclose information only if required by a valid, legally enforceable court order, subpoena, or applicable statutory obligation.',
+        'We enforce strict architectural safeguards to protect customer data:',
+        '• User-Scoped Partitions: Vector collections in ChromaDB and database records in PostgreSQL/SQLite are segmented strictly by user ID. One user cannot search, retrieve, or view another user’s knowledge base.',
+        '• Encryption: Data in transit is protected using TLS 1.3 encryption. OAuth refresh credentials and stored secrets are encrypted at rest.',
+        '• Session Hardening: Authentication tokens are delivered via secure, HTTP-only, SameSite=Lax cookies, complemented by anti-CSRF token verification.',
       ],
     },
     {
-      id: 'how-we-secure-information',
-      title: 'How We Secure Information',
+      id: 'data-retention-and-deletion',
+      title: 'Data Retention and Deletion',
       paragraphs: [
-        'We enforce modern defense-in-depth security standards to protect your documents and credentials:',
-        '• Cryptographic Isolation: Every customer’s vector collections and embeddings are partitioned with account-scoped tenant boundaries.',
-        '• Encryption Standards: All data in transit is protected using TLS 1.3 encryption, and persisted database records are encrypted at rest with AES-256.',
-        '• Transport & Cookie Hardening: Authentication tokens are transmitted in HTTP-only, SameSite=Lax signed session cookies with strict CSRF verification on mutation routes.',
+        'You have full control over your data in Butterfly:',
+        '• Document Deletion: When you delete a document source, all parsed text chunks, metadata, and corresponding ChromaDB vector embeddings are permanently removed.',
+        '• Thread Deletion: Deleting a chat thread permanently purges all conversation history, citations, and message records from the database.',
+        '• Account Deletion: If you delete your account, all associated knowledge sources, vectors, threads, and credentials are permanently wiped from the active database.',
       ],
     },
     {
-      id: 'third-party-services',
-      title: 'Third-Party Services',
+      id: 'open-source-self-hosting',
+      title: 'Open Source and Self-Hosting',
       paragraphs: [
-        'Our Services may interface with third-party platforms (such as Google Drive for document imports). Your interactions with those platforms are governed by their respective privacy terms and policies. We urge you to review the privacy notices of any third-party services you enable.',
-      ],
-    },
-    {
-      id: 'how-we-transfer-information',
-      title: 'How We Transfer Information',
-      paragraphs: [
-        'Butterfly operates secure cloud infrastructure. Where data is transferred across international jurisdictions, we implement standard contractual clauses (SCCs) and robust data transfer mechanisms to ensure equivalent protection under applicable data privacy laws.',
-      ],
-    },
-    {
-      id: 'data-privacy-framework',
-      title: 'Data Privacy Framework',
-      paragraphs: [
-        'Butterfly complies with recognized international privacy frameworks and data protection standards, including the EU-U.S. Data Privacy Framework (EU-U.S. DPF) and the UK Extension to the EU-U.S. DPF regarding the collection, use, and retention of personal data.',
+        'Butterfly is an open-source project licensed under the Apache 2.0 license. If you deploy Butterfly on your own self-hosted infrastructure (e.g., via Docker, Hugging Face, or local bare metal), all database storage, Chroma vector databases, and document files remain entirely within your private environment.',
+        'In self-hosted deployments, you control your own API keys, database backups, and network access boundaries.',
       ],
     },
     {
       id: 'your-privacy-rights',
       title: 'Your Privacy Rights',
       paragraphs: [
-        'Depending on your jurisdiction (such as the European Economic Area under GDPR or California under CCPA/CPRA), you may have the following rights:',
-        '• Right of Access & Portability: Request an export of your personal information and indexed workspace data.',
-        '• Right to Rectification: Correct inaccurate account details directly in your settings.',
-        '• Right to Erasure: Request immediate and permanent deletion of your account and all associated documents and vector indexes.',
-        '• Right to Disconnect: Revoke third-party integrations (such as Google Drive) at any time through the workspace interface.',
-      ],
-    },
-    {
-      id: 'minimum-age',
-      title: 'Minimum Age',
-      paragraphs: [
-        'Our Services are intended exclusively for business professionals and individuals aged 18 and older (or the minimum legal age of digital consent in your jurisdiction). We do not knowingly collect personal information from minors.',
-      ],
-    },
-    {
-      id: 'changes',
-      title: 'Changes',
-      paragraphs: [
-        'We may update this Privacy Policy periodically to reflect new features, infrastructure changes, or legal requirements. When material updates occur, we will revise the "Last Updated" date at the top of this page and provide notice through our web interface.',
-      ],
-    },
-    {
-      id: 'jurisdiction',
-      title: 'Jurisdiction',
-      paragraphs: [
-        'This Privacy Policy and any disputes arising hereunder are governed by and construed in accordance with applicable governing law specified in your master customer agreement.',
+        'Regardless of your location, Butterfly supports the following privacy rights:',
+        '• Right to Access: View and inspect all indexed sources, citations, and conversation logs.',
+        '• Right to Erasure: Permanently delete individual sources, chat conversations, or your full account at any time.',
+        '• Right to Revoke Access: Disconnect Google Drive or any connected cloud provider at any time directly through the interface.',
       ],
     },
     {
       id: 'contact-us',
-      title: 'Contact Us',
+      title: 'Contact and Inquiries',
       paragraphs: [
-        'If you have questions about this Policy or our data privacy practices, please contact us at privacy@butterfly.ai or write to us:',
-        'Butterfly Inc.\n440 N Barranca Avenue #4133\nCovina, CA 91723\nUnited States',
+        'If you have questions, feedback, or privacy concerns regarding Butterfly, please reach out to us at privacy@butterfly.ai or visit our project repository at https://github.com/codewithdhruba01/Butterfly.',
       ],
-    },
-    {
-      id: 'previous-versions',
-      title: 'Previous Versions',
-      paragraphs: [
-        'The previous versions of our Privacy Policies are listed below:',
-      ],
-      versions: [
-        { label: 'March 15, 2025', href: '#previous-versions' },
-        { label: 'April 23, 2026', href: '#previous-versions' },
-        { label: 'September 29, 2026', href: '#previous-versions' },
-      ],
-      effectiveDate: `Effective Date: ${updated}`,
     },
   ],
 }

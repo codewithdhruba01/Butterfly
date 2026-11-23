@@ -3,77 +3,99 @@ import { Link } from 'react-router-dom'
 import Footer from '../layout/Footer.jsx'
 import '../styles/terms-of-service.css'
 
-const updated = 'September 29, 2026'
+const updated = 'November 2026'
 
 const pageData = {
   title: 'Terms of Service',
   updatedDate: `Last Updated ${updated}`,
   intro: [
-    'These Terms of Service ("Terms") govern your access to and use of Butterfly’s document-grounded answer workspace, APIs, and web services. By creating an account or using Butterfly, you agree to be bound by these Terms.',
-    'If you are accessing the Services on behalf of a company or legal entity, you represent and warrant that you have authority to bind that entity to these Terms.',
+    'Welcome to Butterfly. These Terms of Service ("Terms") govern your access to and use of Butterfly’s document intelligence workspace, retrieval-augmented generation (RAG) platform, APIs, and associated web services.',
+    'By creating an account, connecting data sources, or interacting with the Butterfly application, you agree to comply with and be bound by these Terms. If you do not agree, you must discontinue use of the platform immediately.',
   ],
   sections: [
     {
-      id: 'about-terms',
-      title: 'About Butterfly Services',
+      id: 'about-services',
+      title: '1. The Butterfly Platform',
       paragraphs: [
-        'Butterfly provides a platform allowing users to index source documents, configure embeddings, and generate answers with citations. You may use Butterfly only in compliance with applicable law and these Terms.',
+        'Butterfly provides a retrieval-augmented generation platform enabling users to upload and index documents (PDF, DOCX, TXT, Markdown, CSV), fetch public web URLs, and sync selected Google Drive files into private, searchable knowledge bases.',
+        'The service integrates ChromaDB vector search, BM25 keyword matching, cross-encoder reranking, and language model inference to deliver grounded responses with verifiable source citations.',
       ],
     },
     {
       id: 'accounts-security',
-      title: 'Accounts and Security',
+      title: '2. Accounts and Authentication',
       paragraphs: [
-        'You are responsible for maintaining the confidentiality of your credentials and account sessions. Provide accurate registration details and notify us immediately of any suspected unauthorized access.',
+        '• Eligibility: You must be at least 18 years old or the legal age of digital consent in your jurisdiction to use Butterfly.',
+        '• Credential Security: You are responsible for safeguarding your login credentials and maintaining the confidentiality of your account. You agree to notify us immediately of any suspected unauthorized access.',
+        '• Accurate Information: You agree to provide accurate, truthful account details during registration and keep your profile information up to date.',
       ],
     },
     {
-      id: 'user-content',
-      title: 'Your Content and Intellectual Property',
+      id: 'user-content-ownership',
+      title: '3. Your Documents and Intellectual Property',
       paragraphs: [
-        'You retain full ownership and intellectual property rights in the documents, files, and queries you submit to Butterfly. You grant Butterfly only the limited license required to process, embed, and retrieve your data to provide the Services.',
+        '• Ownership Retention: You retain 100% ownership, copyright, and intellectual property rights in all documents, files, text, and queries you submit to Butterfly.',
+        '• Limited Technical License: You grant Butterfly only the limited, non-exclusive license strictly necessary to extract, chunk, generate embeddings for, store, and retrieve your content to provide the search and Q&A features you request.',
+        '• No Model Training: Butterfly does not use your private documents, search queries, or chat history to train public foundation models.',
       ],
     },
     {
-      id: 'generated-answers',
-      title: 'Model-Generated Answers and Citations',
+      id: 'ai-disclaimer',
+      title: '4. AI-Generated Answers and Citation Verification',
       paragraphs: [
-        'Butterfly generates responses grounded in retrieved source passages. While designed to minimize hallucinations, generated answers may still contain inaccuracies. Always review cited source passages before making consequential decisions.',
+        '• Grounded Generation: Butterfly is designed to ground its answers in your retrieved document passages and presents inline citations so you can inspect source evidence.',
+        '• Independent Verification Required: While retrieval-augmented generation significantly reduces hallucinations, language models may still synthesize incomplete, inaccurate, or outdated statements. AI-generated answers do not constitute legal, medical, financial, or certified professional advice.',
+        '• User Responsibility: You are solely responsible for reviewing and verifying cited source passages before making critical operational, financial, or business decisions.',
       ],
     },
     {
       id: 'acceptable-use',
-      title: 'Acceptable Use Policy',
+      title: '5. Acceptable Use Policy',
       paragraphs: [
-        'You agree not to probe other tenants’ partitions, attempt to bypass access controls, upload malicious scripts, scrape unauthorized data, or deploy abusive automated traffic.',
+        'You agree not to misuse the Butterfly platform. Specifically, you must not:',
+        '• Upload malicious files, viruses, trojans, or documents containing harmful scripts.',
+        '• Execute prompt injection attacks or adversarial inputs intended to breach backend isolation or manipulate underlying LLM safety policies.',
+        '• Attempt to access, inspect, or query another user’s tenant collection, vector index, or conversation threads.',
+        '• Circumvent rate limits, automate abusive scraping, or launch denial-of-service attacks against Butterfly infrastructure.',
+        '• Ingest content in violation of third-party intellectual property rights, non-disclosure agreements, or applicable laws.',
       ],
     },
     {
-      id: 'availability-changes',
-      title: 'Service Availability and Modifications',
+      id: 'third-party-integrations',
+      title: '6. Third-Party Integrations and APIs',
       paragraphs: [
-        'We continuously improve the Butterfly platform. We reserve the right to modify, suspend, or discontinue features to safeguard users or comply with applicable laws.',
+        '• Google Drive: By connecting Google Drive, you authorize Butterfly to fetch only the specific files you select. Access is governed by Google’s API terms and privacy policies.',
+        '• LLM Providers: Answer synthesis relies on configured AI providers (AgentRouter, Google Gemini, OpenAI). Service latency, rate limits, and model uptime may be subject to third-party availability.',
+      ],
+    },
+    {
+      id: 'service-modifications',
+      title: '7. Service Availability and Modifications',
+      paragraphs: [
+        'We continuously develop and enhance Butterfly. We reserve the right to update, modify, or discontinue features, APIs, or model integrations to improve performance, maintain security, or comply with legal requirements.',
+      ],
+    },
+    {
+      id: 'open-source-license',
+      title: '8. Open Source Terms',
+      paragraphs: [
+        'The core Butterfly codebase is distributed under the Apache License, Version 2.0. In the event of any conflict between these Terms of Service (governing the hosted cloud application) and the Apache 2.0 license, the Apache 2.0 license shall govern the underlying open-source software source code.',
+      ],
+    },
+    {
+      id: 'disclaimer-liability',
+      title: '9. Disclaimer of Warranties and Limitation of Liability',
+      paragraphs: [
+        '• "AS IS" Provision: The Butterfly platform is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied.',
+        '• Limitation of Liability: To the maximum extent permitted by applicable law, Butterfly and its contributors shall not be liable for any indirect, incidental, punitive, or consequential damages arising from your use or inability to use the platform, including data loss or reliance on AI outputs.',
       ],
     },
     {
       id: 'contact-us',
-      title: 'Contact Us',
+      title: '10. Contact Information',
       paragraphs: [
-        'If you have questions about these Terms, please contact us at legal@butterfly.ai or write to Butterfly Inc.',
+        'If you have questions regarding these Terms of Service, please contact us at legal@butterfly.ai or visit our project repository at https://github.com/codewithdhruba01/Butterfly.',
       ],
-    },
-    {
-      id: 'previous-versions',
-      title: 'Previous Versions',
-      paragraphs: [
-        'The previous versions of our Terms of Service are listed below:',
-      ],
-      versions: [
-        { label: 'March 15, 2025', href: '#previous-versions' },
-        { label: 'April 23, 2026', href: '#previous-versions' },
-        { label: 'September 29, 2026', href: '#previous-versions' },
-      ],
-      effectiveDate: `Effective Date: ${updated}`,
     },
   ],
 }
@@ -206,8 +228,8 @@ export default function TermsOfService() {
 
                   {section.paragraphs &&
                     section.paragraphs.map((p, idx) => {
-                      if (p.includes('privacy@butterfly.ai') || p.includes('legal@butterfly.ai')) {
-                        const parts = p.split(/(privacy@butterfly\.ai|legal@butterfly\.ai)/)
+                      if (p.includes('legal@butterfly.ai') || p.includes('privacy@butterfly.ai')) {
+                        const parts = p.split(/(legal@butterfly\.ai|privacy@butterfly\.ai)/)
                         return (
                           <p key={idx}>
                             {parts.map((part, pIdx) =>

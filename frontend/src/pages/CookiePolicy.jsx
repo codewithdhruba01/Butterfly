@@ -3,70 +3,83 @@ import { Link } from 'react-router-dom'
 import Footer from '../layout/Footer.jsx'
 import '../styles/cookie-policy.css'
 
-const updated = 'September 29, 2026'
+const updated = 'November 2026'
 
 const pageData = {
   title: 'Cookie Policy',
   updatedDate: `Last Updated ${updated}`,
   intro: [
-    'This Cookie Policy explains how Butterfly uses cookies and similar storage technologies to authenticate users, maintain security, and remember non-sensitive display preferences.',
-    'We do not deploy third-party advertising cookies, cross-site trackers, or marketing beacons.',
+    'This Cookie Policy explains how Butterfly uses cookies, session tokens, and local browser storage technologies to provide an authenticated, secure, and responsive document intelligence workspace.',
+    'Privacy Commitment: Butterfly does NOT deploy third-party advertising cookies, cross-site tracking beacons, or commercial marketing pixels.',
   ],
   sections: [
     {
+      id: 'what-are-cookies',
+      title: '1. What Are Cookies and Local Storage?',
+      paragraphs: [
+        'Cookies are small data files placed on your device by websites you visit. They are widely used to make web applications function efficiently and securely.',
+        'In addition to cookies, Butterfly uses modern browser Web Storage (localStorage) to preserve non-sensitive display preferences without transmitting them across the network on every request.',
+      ],
+    },
+    {
       id: 'essential-cookies',
-      title: 'Essential Session Cookies',
+      title: '2. Essential Authentication Cookies',
       paragraphs: [
-        'After authentication, Butterfly sets a signed, HTTP-only session cookie. This cookie ensures you stay signed in and verifies that protected workspace requests originate from your authenticated session.',
+        'Butterfly requires strictly essential session cookies to function. These include:',
+        '• Session Token Cookie: When you sign in, Butterfly sets a secure, signed HTTP-only session cookie. This cookie confirms your identity across page navigations and ensures protected document workspace and chat routes are accessible only to you.',
+        '• Cookie Attributes: Our session cookies are configured with SameSite=Lax and Secure flags, preventing unauthorized transmission across third-party domains.',
       ],
     },
     {
-      id: 'security-tokens',
-      title: 'Security and CSRF Protection Tokens',
+      id: 'security-csrf-tokens',
+      title: '3. Security and Anti-CSRF Protection',
       paragraphs: [
-        'Authenticated sessions receive anti-forgery CSRF tokens to protect workspace operations against cross-site attack vectors. These tokens are essential for application security.',
+        'To protect your documents and account against Cross-Site Request Forgery (CSRF) attacks, Butterfly sets cryptographic anti-forgery tokens.',
+        'These tokens verify that document upload requests, indexing triggers, and chat messages originate directly from your authenticated browser session rather than an external origin.',
       ],
     },
     {
-      id: 'local-preferences',
-      title: 'Local Display Preferences',
+      id: 'local-browser-storage',
+      title: '4. Local Browser Storage (localStorage)',
       paragraphs: [
-        'The interface stores non-sensitive display settings (such as UI theme and sidebar collapse states) in your local browser storage. Chat conversations, source metadata, and document vector embeddings are kept securely on the account-scoped backend.',
+        'We use client-side localStorage to remember non-sensitive UI settings and improve interface responsiveness:',
+        '• UI Theme Preference: Saves your dark/light theme choice.',
+        '• Sidebar State: Remembers whether the workspace navigation sidebar is expanded or collapsed.',
+        '• Active Thread Selection: Caches the currently selected chat thread ID for seamless page reloads.',
+        'No uploaded documents, raw text chunks, or vector embeddings are stored in localStorage; all knowledge assets remain securely isolated in our backend ChromaDB and database storage.',
       ],
     },
     {
-      id: 'third-party-auth',
-      title: 'Third-Party Authentication Cookies',
+      id: 'third-party-auth-cookies',
+      title: '5. Third-Party Authentication Cookies',
       paragraphs: [
-        'When signing in via Google, you interact with Google’s authentication service. Google may set cookies in accordance with its privacy policies.',
+        'If you choose to authenticate via Google OAuth or sync files via the Google Drive picker, Google may set cookies necessary to authenticate your Google identity and render the file picker dialog.',
+        'These cookies are governed directly by Google’s Privacy and Cookie Policies.',
+      ],
+    },
+    {
+      id: 'no-advertising-trackers',
+      title: '6. Zero Advertising and Tracking Trackers',
+      paragraphs: [
+        'Butterfly does not partner with third-party ad networks, telemetry trackers, or marketing analytics platforms.',
+        'We never sell your browsing activity or document queries to commercial brokers.',
       ],
     },
     {
       id: 'managing-cookies',
-      title: 'Managing Your Cookie Preferences',
+      title: '7. How to Manage and Disable Cookies',
       paragraphs: [
-        'You can manage or clear cookies through your browser settings. Please note that disabling essential session cookies will prevent access to authenticated workspace features.',
+        'You can manage, restrict, or clear cookies through your browser settings (Chrome, Firefox, Safari, Edge).',
+        'Please note: Because our session cookies are strictly necessary for user authentication and tenant isolation, disabling cookies will prevent you from signing in or accessing the Butterfly workspace.',
       ],
     },
     {
-      id: 'contact-us',
-      title: 'Contact Us',
+      id: 'policy-updates-contact',
+      title: '8. Updates and Contact',
       paragraphs: [
-        'If you have questions regarding our use of cookies, contact us at privacy@butterfly.ai.',
+        'We may update this Cookie Policy as our platform features evolve. Updates will be reflected on this page with a revised "Last Updated" date.',
+        'For questions regarding our use of cookies and storage technologies, please contact privacy@butterfly.ai or visit https://github.com/codewithdhruba01/Butterfly.',
       ],
-    },
-    {
-      id: 'previous-versions',
-      title: 'Previous Versions',
-      paragraphs: [
-        'The previous versions of our Cookie Policy are listed below:',
-      ],
-      versions: [
-        { label: 'March 15, 2025', href: '#previous-versions' },
-        { label: 'April 23, 2026', href: '#previous-versions' },
-        { label: 'September 29, 2026', href: '#previous-versions' },
-      ],
-      effectiveDate: `Effective Date: ${updated}`,
     },
   ],
 }

@@ -2,7 +2,7 @@
 .legal-vercel-page {
   position: relative;
   min-height: 100vh;
-  background-color: #000000;
+  background-color: #131314;
   color: #ededed;
   overflow-x: hidden;
   font-family: 'Inter', sans-serif !important;
@@ -37,7 +37,7 @@
 /* Blueprint Framing Container with Grid Lines */
 .vercel-grid-box {
   position: relative;
-  background: #000000;
+  background: #131314;
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
