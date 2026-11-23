@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import Workplace from '../Workplace/Workplace.jsx'
 import './hero.css'
 
 export default function HeroSection() {
@@ -49,6 +50,11 @@ export default function HeroSection() {
                 View Documentation
               </Link>
             </div>
+          </div>
+
+          {/* Workplace card directly inside hero section below Get Started button */}
+          <div className="hero-workplace-slot">
+            <Workplace />
           </div>
         </div>
       </div>
