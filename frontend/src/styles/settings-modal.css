@@ -253,6 +253,27 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+/* Hide scrollbars across Settings Modal while maintaining full scrollability */
+.settings-modal-dialog,
+.chatgpt-settings-dialog,
+.settings-modal-dialog *,
+.chatgpt-settings-dialog * {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.settings-modal-dialog::-webkit-scrollbar,
+.chatgpt-settings-dialog::-webkit-scrollbar,
+.settings-modal-dialog *::-webkit-scrollbar,
+.chatgpt-settings-dialog *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
 }
 
 /* Highlight Banner Card - Matching .connect-drive card design */
