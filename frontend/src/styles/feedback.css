@@ -48,39 +48,39 @@
 /* Modal Close Button */
 .feedback-modal-close {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: #262626;
-  color: #a3a3a3;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid #2c2d33;
+  background: #17171a;
+  color: #8e8e93;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.15s ease;
-  z-index: 20;
+  z-index: 25;
 }
 
 .feedback-modal-close:hover {
-  background: #333333;
+  background: #24252a;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: #3e3f46;
 }
 
-/* Feedback Card */
+/* Feedback Card - Matching Butterfly's Dark Hardware Bezel Design System */
 .feedback-widget-card {
   width: 100%;
   max-width: 440px;
-  background: #171717;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  box-shadow: 0 32px 64px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
-  padding: 24px;
-  color: #ececec;
-  font-family: inherit;
+  background-color: #0E0E0E !important;
+  border: 1px solid #2c2d33 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 32px 80px -16px rgba(0, 0, 0, 0.95), inset 0 0 0 5px #171717, inset 0 0 0 6px #28282c !important;
+  padding: 24px 26px;
+  color: #ededed !important;
+  font-family: 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
   overflow: hidden;
   box-sizing: border-box;
   position: relative;
@@ -102,16 +102,17 @@
   font-size: 15px;
   font-weight: 600;
   color: #ffffff;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   user-select: none;
+  font-family: inherit;
 }
 
 /* Emoji Group */
 .feedback-emoji-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
 }
 
 .feedback-emoji-btn {
@@ -119,13 +120,13 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: none;
-  background: transparent;
+  border: 1px solid #28282c;
+  background: #161618;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #737373;
+  color: #8e8e93;
   padding: 0;
   outline: none;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -133,7 +134,9 @@
 
 .feedback-emoji-btn:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  background: #222328;
+  border-color: #3e3f46;
+  transform: translateY(-1px);
 }
 
 .feedback-emoji-btn:active {
@@ -142,6 +145,7 @@
 
 .feedback-emoji-btn.active {
   background: #2563eb !important;
+  border-color: #3b82f6 !important;
   color: #ffffff !important;
   box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
 }
@@ -162,30 +166,32 @@
 
 .feedback-section-label {
   font-size: 11px;
-  font-weight: 700;
-  color: #a3a3a3;
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: #8e8e93;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   user-select: none;
+  font-family: inherit;
 }
 
 .feedback-preview-btn {
   font-size: 11.5px;
   font-weight: 500;
-  color: #ececec;
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 6px;
+  color: #d4d4d8;
+  background: #18181b;
+  border: 1px solid #27272a;
+  border-radius: 7px;
   padding: 3px 10px;
   cursor: pointer;
   transition: all 0.15s ease;
   outline: none;
+  font-family: inherit;
 }
 
 .feedback-preview-btn:hover {
-  background: #333333;
+  background: #27272a;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.15);
+  border-color: #3f3f46;
 }
 
 /* Textarea & Preview Area */
@@ -197,13 +203,14 @@
 .feedback-textarea {
   width: 100%;
   height: 140px;
-  background: #212121;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  background: #121214 !important;
+  border: 1px solid #28282c !important;
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4) !important;
   padding: 12px 14px;
   font-size: 13.5px;
-  line-height: 1.5;
-  color: #ececec;
+  line-height: 1.55;
+  color: #ededed !important;
   resize: none;
   outline: none;
   box-sizing: border-box;
@@ -212,25 +219,26 @@
 }
 
 .feedback-textarea:focus {
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+  border-color: #3b82f6 !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 0 2px rgba(59, 130, 246, 0.25) !important;
 }
 
 .feedback-textarea::placeholder {
-  color: #737373;
+  color: #636369;
   font-size: 13.5px;
 }
 
 .feedback-preview-content {
   width: 100%;
   height: 140px;
-  background: #212121;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  background: #121214 !important;
+  border: 1px solid #28282c !important;
+  border-radius: 13px !important;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4) !important;
   padding: 12px 14px;
   font-size: 13.5px;
-  line-height: 1.5;
-  color: #ececec;
+  line-height: 1.55;
+  color: #ededed !important;
   overflow-y: auto;
   box-sizing: border-box;
   font-family: inherit;
@@ -259,7 +267,7 @@
 .feedback-divider-line {
   width: 100%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.08);
+  background: #24252a;
   margin: 16px 0 14px 0;
   border: none;
 }
@@ -274,10 +282,11 @@
 .feedback-footer-note {
   margin: 0;
   padding: 0;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 400;
-  color: #737373;
+  color: #71717a;
   user-select: none;
+  font-family: inherit;
 }
 
 .feedback-send-btn {
@@ -293,8 +302,8 @@
 }
 
 .feedback-send-btn:disabled {
-  background: #262626;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #1c1c1f;
+  border: 1px solid #28282c;
   color: #52525b;
   cursor: not-allowed;
   pointer-events: none;
@@ -309,6 +318,7 @@
 .feedback-send-btn:not(:disabled):hover {
   background: #e5e5e5;
   transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 255, 255, 0.18);
 }
 
 .feedback-send-btn:not(:disabled):active {

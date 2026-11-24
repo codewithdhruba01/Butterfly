@@ -1138,6 +1138,11 @@ export default function SettingsModal({
                         <MessageSquareHeart size={14} /> Give Feedback
                       </button>
                     </div>
+                    <div className="data-specs-pill-row">
+                      <span className="data-spec-chip">Feature Requests</span>
+                      <span className="data-spec-chip">Bug Reports</span>
+                      <span className="data-spec-chip">Direct Team Input</span>
+                    </div>
                   </div>
                 )}
               </div>
