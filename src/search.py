@@ -810,6 +810,7 @@ class RAGSearch:
         direct_snippets: list[str],
         memory_context: str | None,
         language: str | None = None,
+        synthesis_mode: bool = True,
     ) -> str:
         context_blocks = []
         for source in sources:
@@ -835,11 +836,20 @@ class RAGSearch:
         if language and language.lower() not in {"auto", ""}:
             language_instruction = f"Write the answer in language code '{language}'.\n"
 
+        task_instruction = ""
+        if synthesis_mode:
+            task_instruction = (
+                "For generative or synthesis requests (such as creating questions, practice quizzes, flashcards, "
+                "interview prep, study notes, or summaries), formulate them directly from the concepts, definitions, principles, "
+                "and architectures explained in the retrieved context. Cite the relevant source passages where these topics are covered.\n\n"
+            )
+
         return (
             "Answer the user query using only relevant information from the retrieved context.\n"
             "Whenever you make a factual claim from context, add inline citations like [1], [2].\n"
             "If multiple sources support one claim, cite all relevant references.\n"
             "Do not fabricate citations.\n\n"
+            f"{task_instruction}"
             "When presenting comparable multi-row data, use a valid Markdown table with a header and separator row.\n"
             "Use proper Unicode currency symbols (for example ₹) and never reproduce garbled encoding such as â characters.\n"
             f"{language_instruction}"
@@ -941,13 +951,27 @@ class RAGSearch:
         parent_expanded = self._expand_to_parent_context(ranked, top_k=top_k)
         return parent_expanded, retrieval_query
 
-    def _summary_request_context(self, query: str, user_id: str, source_ids: list[str] | None):
-        if not re.search(r"\b(summari[sz]e|summary|overview)\b", query, re.I):
+    def _summary_request_context(self, query: str, user_id: str, source_ids: list[str] | None, synthesis_mode: bool = True):
+        is_summary = bool(re.search(r"\b(summari[sz]e|summary|overview)\b", query, re.I))
+        is_synthesis = bool(
+            synthesis_mode
+            and (
+                re.search(r"\b(create|make|generate|give|list|provide|prepare|write)\b[\w\s]{0,40}\b(questions?|quiz(?:zes)?|flashcards?|interview|study\s*guide|practice)\b", query, re.I)
+                or re.search(r"\b(top\s+\d+|practice\s+questions?|interview\s+questions?|sample\s+questions?|flashcards?|study\s*guide)\b", query, re.I)
+            )
+        )
+        if not is_summary and not is_synthesis:
             return None
         if not user_id:
             raise ValueError("Authenticated user_id is required for retrieval")
+        if not hasattr(self, 'vectorstore') or not self.vectorstore or not hasattr(self.vectorstore, 'get_user_sources'):
+            return None
         available = self.vectorstore.get_user_sources(user_id=user_id)
+        if not available:
+            return None
         candidates = [item for item in available if not source_ids or item.get('source_id') in source_ids]
+        if not candidates:
+            return None
         normalize = lambda value: re.sub(r'[^\w]+', ' ', str(value).casefold()).strip()
         normalized_query = normalize(query)
         named = []
@@ -959,18 +983,25 @@ class RAGSearch:
                 named.append(item)
         generic_words = {'summarize', 'summarise', 'summary', 'overview', 'the', 'a', 'an', 'my', 'this', 'that', 'it',
                          'pdf', 'file', 'document', 'please', 'give', 'me', 'of', 'provide', 'can', 'you', 'could',
-                         'short', 'brief', 'quick', 'detailed', 'again', 'once', 'more', 'in', 'detail'}
+                         'short', 'brief', 'quick', 'detailed', 'again', 'once', 'more', 'in', 'detail',
+                         'question', 'questions', 'quiz', 'quizzes', 'flashcard', 'flashcards', 'interview', 'study',
+                         'guide', 'prep', 'practice', 'takeaway', 'takeaways', 'top', 'list', 'create', 'make', 'generate'}
         generic = set(normalized_query.split()).issubset(generic_words)
         if not generic and not named:
-            # Topic-specific requests (e.g. "summarize revenue growth") still
-            # use relevance search rather than sampling unrelated sections.
-            return None
-        chosen = named if named else candidates
+            # In synthesis mode, allow broad requests for candidate sources (e.g. "top cloud questions")
+            if is_synthesis and len(candidates) == 1:
+                chosen = candidates
+            else:
+                return None
+        else:
+            chosen = named if named else candidates
         if len(chosen) != 1:
             if not chosen:
                 return [], "Choose an indexed document from Sources or add one in Data Center, then I can summarize it."
             names = [str(item.get('title') or item.get('source') or 'Document').replace('\n', ' ') for item in chosen]
             return [], "Which document would you like me to summarize?\n\n" + '\n'.join(f"- {name}" for name in names) + "\n\nTell me its name, or select just that document from Sources."
+        if not hasattr(self.vectorstore, 'get_user_metadata'):
+            return None
         rows = self.vectorstore.get_user_metadata(user_id, [chosen[0]['source_id']])
         rows = [row for row in rows if row.get('user_id') == user_id and row.get('source_id') == chosen[0]['source_id'] and str(row.get('text') or '').strip()]
         def order(row):
@@ -987,13 +1018,17 @@ class RAGSearch:
         results = [{'metadata': {**rows[index], 'text': str(rows[index]['text'])[:1400]}} for index in indexes]
         return results, None
 
-    def answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, **kwargs) -> dict:
-        summary = self._summary_request_context(query, user_id, source_ids)
+    def answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, synthesis_mode: bool = True, **kwargs) -> dict:
+        synthesis_mode = kwargs.get("synthesis_mode", synthesis_mode)
+        summary = self._summary_request_context(query, user_id, source_ids, synthesis_mode=synthesis_mode)
         if summary is not None and summary[1]:
             return {"answer": summary[1], "sources": []}
         if summary is not None:
             ranked_results = summary[0]
-            query = f"{query}\nSummarize the supplied document excerpts with citations. This is a valid document-summary request. Describe the main themes visible in the excerpts; for long documents make clear this is an overview based on sampled passages, not an exhaustive review."
+            if synthesis_mode and re.search(r"\b(questions?|quiz(?:zes)?|flashcards?|interview|study\s*guide|practice)\b", query, re.I):
+                query = f"{query}\nFormulate questions, study material, or practice items directly grounded in the topics, definitions, architectures, and principles explained in the supplied document excerpts. Cite the relevant source excerpts with [1], [2]."
+            else:
+                query = f"{query}\nSummarize the supplied document excerpts with citations. This is a valid document-summary request. Describe the main themes visible in the excerpts; for long documents make clear this is an overview based on sampled passages, not an exhaustive review."
         else:
             ranked_results, _ = self._retrieve_for_answer(query, top_k, memory_context, user_id=user_id, use_reranker=use_reranker, source_ids=source_ids)
         ranked_results = [row for row in ranked_results if (row.get("metadata") or {}).get("user_id") == user_id]
@@ -1002,20 +1037,24 @@ class RAGSearch:
             return {"answer": self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model), "sources": []}
 
         direct_snippets = self._extract_direct_snippets(query, ranked_results)
-        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language)
+        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language, synthesis_mode=synthesis_mode)
         response = self._invoke_with_fallback(prompt, model)
         answer = str(response.content or "").strip() or EMPTY_ANSWER_MESSAGE
         if answer.startswith(DOCUMENT_SCOPE_MARKER):
             return {"answer": self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model), "sources": []}
         return {"answer": answer, "sources": sources}
 
-    def stream_answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, **kwargs) -> tuple[list[dict], Iterator[str]]:
-        summary = self._summary_request_context(query, user_id, source_ids)
+    def stream_answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, synthesis_mode: bool = True, **kwargs) -> tuple[list[dict], Iterator[str]]:
+        synthesis_mode = kwargs.get("synthesis_mode", synthesis_mode)
+        summary = self._summary_request_context(query, user_id, source_ids, synthesis_mode=synthesis_mode)
         if summary is not None and summary[1]:
             return [], iter([summary[1]])
         if summary is not None:
             ranked_results = summary[0]
-            query = f"{query}\nSummarize the supplied document excerpts with citations. This is a valid document-summary request. Describe the main themes visible in the excerpts; for long documents make clear this is an overview based on sampled passages, not an exhaustive review."
+            if synthesis_mode and re.search(r"\b(questions?|quiz(?:zes)?|flashcards?|interview|study\s*guide|practice)\b", query, re.I):
+                query = f"{query}\nFormulate questions, study material, or practice items directly grounded in the topics, definitions, architectures, and principles explained in the supplied document excerpts. Cite the relevant source excerpts with [1], [2]."
+            else:
+                query = f"{query}\nSummarize the supplied document excerpts with citations. This is a valid document-summary request. Describe the main themes visible in the excerpts; for long documents make clear this is an overview based on sampled passages, not an exhaustive review."
         else:
             ranked_results, _ = self._retrieve_for_answer(query, top_k, memory_context, user_id=user_id, use_reranker=use_reranker, source_ids=source_ids)
         ranked_results = [row for row in ranked_results if (row.get("metadata") or {}).get("user_id") == user_id]
@@ -1024,7 +1063,7 @@ class RAGSearch:
             return [], iter([self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model)])
 
         direct_snippets = self._extract_direct_snippets(query, ranked_results)
-        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language)
+        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language, synthesis_mode=synthesis_mode)
         tokens = iter(self._stream_with_fallback(prompt, model))
         prefix = ""
         # Hold only the opening marker, so it cannot flash in the UI. Ordinary
@@ -1039,6 +1078,7 @@ class RAGSearch:
                 return [], iter([self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model)])
             if stripped and not DOCUMENT_SCOPE_MARKER.startswith(stripped):
                 return sources, chain([prefix], tokens)
+        return sources, iter([prefix or EMPTY_ANSWER_MESSAGE])
         return sources, iter([prefix or EMPTY_ANSWER_MESSAGE])
 
     def summarize_history(self, existing_summary: str, history_text: str) -> str:

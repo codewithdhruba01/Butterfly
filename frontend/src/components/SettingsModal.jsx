@@ -75,6 +75,7 @@ export default function SettingsModal({
   const [streaming, setStreaming] = useState(() => localStorage.getItem('butterfly_streaming') !== 'false')
   const [enterSends, setEnterSends] = useState(() => localStorage.getItem('butterfly_enter_sends') !== 'false')
   const [citationPreviews, setCitationPreviews] = useState(() => localStorage.getItem('butterfly_citation_previews') !== 'false')
+  const [synthesisMode, setSynthesisMode] = useState(() => localStorage.getItem('butterfly_synthesis_mode') !== 'false')
   const [useReranker, setUseReranker] = useState(() => localStorage.getItem('butterfly_reranker') !== 'false')
   const [topK, setTopK] = useState(() => Number(localStorage.getItem('butterfly_top_k') || 5))
   const [model, setModel] = useState(() => localStorage.getItem('butterfly_model') || '')
@@ -137,6 +138,18 @@ export default function SettingsModal({
     setUseReranker(nextVal)
     localStorage.setItem('butterfly_reranker', String(nextVal))
     onToast?.({ type: 'info', message: `Semantic CrossEncoder ${nextVal ? 'enabled' : 'disabled'}` })
+  }
+
+  const handleToggleSynthesisMode = () => {
+    const nextVal = !synthesisMode
+    setSynthesisMode(nextVal)
+    localStorage.setItem('butterfly_synthesis_mode', String(nextVal))
+    onToast?.({
+      type: 'info',
+      message: nextVal
+        ? 'Synthesis & Creative Tasks Mode enabled (questions, quiz, prep)'
+        : 'Factual Answers Mode enabled (strict literal context only)',
+    })
   }
 
   const handleTopKChange = (e) => {
@@ -300,7 +313,7 @@ export default function SettingsModal({
       tab.label.toLowerCase().includes(q) ||
       (tab.id === 'general' && (q.includes('health') || q.includes('diagnostic') || q.includes('latency') || q.includes('lang') || q.includes('theme') || q.includes('appearance') || q.includes('enter') || q.includes('citation') || q.includes('shortcut'))) ||
       (tab.id === 'account' && (q.includes('user') || q.includes('profile') || q.includes('email') || q.includes('account') || q.includes('google') || q.includes('logout') || q.includes('session') || q.includes('avatar'))) ||
-      (tab.id === 'ai' && (q.includes('model') || q.includes('stream') || q.includes('rag') || q.includes('gemini') || q.includes('rerank'))) ||
+      (tab.id === 'ai' && (q.includes('model') || q.includes('stream') || q.includes('rag') || q.includes('gemini') || q.includes('rerank') || q.includes('synthesis') || q.includes('creative') || q.includes('question') || q.includes('mode'))) ||
       (tab.id === 'data' && (q.includes('cache') || q.includes('drive') || q.includes('clear') || q.includes('history') || q.includes('export') || q.includes('sync'))) ||
       (tab.id === 'help' && (q.includes('guide') || q.includes('faq') || q.includes('shortcut') || q.includes('feedback') || q.includes('how'))) ||
       (tab.id === 'about' && (q.includes('about') || q.includes('rag') || q.includes('version') || q.includes('architecture')))
@@ -787,6 +800,27 @@ export default function SettingsModal({
                   </div>
                 </div>
 
+                {/* Synthesis & Creative Tasks Mode (Rule B vs Rule A) */}
+                <div className="settings-row-item">
+                  <div className="settings-row-info">
+                    <span className="settings-row-title">Synthesis & Creative Mode</span>
+                    <span className="settings-row-desc">
+                      {synthesisMode
+                        ? 'Creative mode active: Formulates top questions, quizzes, flashcards, and interview prep from document concepts.'
+                        : 'Factual mode only: Strict literal lookup. Refuses generative questions not explicitly written in the document.'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={synthesisMode}
+                    onClick={handleToggleSynthesisMode}
+                    className={`settings-switch ${synthesisMode ? 'checked' : ''}`}
+                  >
+                    <span className="settings-switch-knob" />
+                  </button>
+                </div>
+
                 <div className="settings-row-item">
                   <div className="settings-row-info">
                     <span className="settings-row-title">Reset AI Preferences</span>
@@ -800,10 +834,12 @@ export default function SettingsModal({
                       setTopK(5)
                       setUseReranker(true)
                       setStreaming(true)
+                      setSynthesisMode(true)
                       localStorage.removeItem('butterfly_model')
                       localStorage.setItem('butterfly_top_k', '5')
                       localStorage.setItem('butterfly_reranker', 'true')
                       localStorage.setItem('butterfly_streaming', 'true')
+                      localStorage.setItem('butterfly_synthesis_mode', 'true')
                       onToast?.({ type: 'info', message: 'AI settings restored to recommended defaults' })
                     }}
                   >

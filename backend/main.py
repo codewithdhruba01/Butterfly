@@ -1045,6 +1045,7 @@ class QueryRequest(BaseModel):
     use_reranker: bool = True
     language: str | None = Field(default=None, max_length=32)
     source_ids: list[str] | None = Field(default=None, max_length=100)
+    synthesis_mode: bool = True
 
 
 _memory_store = ChatMemoryStore()
@@ -1212,6 +1213,7 @@ def handle_query(req: QueryRequest, request: Request):
             use_reranker=req.use_reranker,
             source_ids=req.source_ids,
             language=req.language,
+            synthesis_mode=req.synthesis_mode,
         )
         answer = response_payload.get("answer", "")
         sources = _prepare_sources_for_client(response_payload.get("sources", []))
@@ -1293,6 +1295,7 @@ def handle_query_stream(req: QueryRequest, request: Request, background_tasks: B
                 use_reranker=req.use_reranker,
                 source_ids=req.source_ids,
                 language=req.language,
+                synthesis_mode=req.synthesis_mode,
             )
             prepared_sources = _prepare_sources_for_client(sources)
             yield _sse_event(

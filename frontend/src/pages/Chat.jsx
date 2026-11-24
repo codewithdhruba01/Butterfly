@@ -1197,6 +1197,7 @@ export default function Chat({ user, onUserChange, onToast }) {
       useReranker: localStorage.getItem('butterfly_reranker') !== 'false',
       language: localStorage.getItem('butterfly_lang') || 'auto',
       sourceIds: [...selectedSourceKeys],
+      synthesisMode: localStorage.getItem('butterfly_synthesis_mode') !== 'false',
       signal: controller.signal,
     }
 

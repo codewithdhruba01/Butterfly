@@ -251,6 +251,7 @@ function queryBody(query, options = {}) {
     use_reranker: options.useReranker ?? true,
     language: options.language || 'auto',
     source_ids: options.sourceIds?.length ? options.sourceIds : undefined,
+    synthesis_mode: options.synthesisMode ?? true,
   }
 }
 
