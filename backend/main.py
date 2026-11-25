@@ -1050,6 +1050,7 @@ class QueryRequest(BaseModel):
     language: str | None = Field(default=None, max_length=32)
     source_ids: list[str] | None = Field(default=None, max_length=100)
     synthesis_mode: bool = True
+    web_search: bool = False
 
 
 _memory_store = ChatMemoryStore()
@@ -1064,7 +1065,10 @@ def _source_link(item: dict) -> str | None:
     source_type = str(item.get("type", "") or "").lower()
     file_id = str(item.get("file_id", "") or "")
 
-    if source_type == "url" and source:
+    if source_type in {"url", "web"} and source:
+        return source
+
+    if source.startswith("http://") or source.startswith("https://"):
         return source
 
     if source_type == "drive" and file_id:
@@ -1136,6 +1140,7 @@ def _query_fingerprint(req: QueryRequest) -> str:
         "use_reranker": req.use_reranker,
         "language": req.language,
         "source_ids": sorted(set(req.source_ids or [])),
+        "web_search": req.web_search,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
@@ -1218,6 +1223,7 @@ def handle_query(req: QueryRequest, request: Request):
             source_ids=req.source_ids,
             language=req.language,
             synthesis_mode=req.synthesis_mode,
+            web_search=req.web_search,
         )
         answer = response_payload.get("answer", "")
         sources = _prepare_sources_for_client(response_payload.get("sources", []))
@@ -1300,6 +1306,7 @@ def handle_query_stream(req: QueryRequest, request: Request, background_tasks: B
                 source_ids=req.source_ids,
                 language=req.language,
                 synthesis_mode=req.synthesis_mode,
+                web_search=req.web_search,
             )
             prepared_sources = _prepare_sources_for_client(sources)
             yield _sse_event(

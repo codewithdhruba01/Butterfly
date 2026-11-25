@@ -413,6 +413,7 @@ export default function Chat({ user, onUserChange, onToast }) {
   const [threadRetry, setThreadRetry] = useState(0)
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  const [webSearchEnabled, setWebSearchEnabled] = useState(false)
   const { t } = useI18n()
   const [isListening, setIsListening] = useState(false)
   const recognitionRef = useRef(null)
@@ -1198,6 +1199,7 @@ export default function Chat({ user, onUserChange, onToast }) {
       language: localStorage.getItem('butterfly_lang') || 'auto',
       sourceIds: [...selectedSourceKeys],
       synthesisMode: localStorage.getItem('butterfly_synthesis_mode') !== 'false',
+      webSearch: webSearchEnabled,
       signal: controller.signal,
     }
 
@@ -1643,6 +1645,11 @@ export default function Chat({ user, onUserChange, onToast }) {
                                     <p>{fullText}</p>
                                     <div className="source-meta-row">
                                       <small>Relevance: {Number(source.score || 0).toFixed(3)}</small>
+                                      {source.type === 'web' && (
+                                        <span className="source-type-pill">
+                                          <Globe size={10} /> Web
+                                        </span>
+                                      )}
                                     </div>
                                   </article>
                                 )
@@ -1985,6 +1992,18 @@ export default function Chat({ user, onUserChange, onToast }) {
                       </div>
                     )}
                   </div>
+
+                  <button
+                    type="button"
+                    className={`chat-web-search-btn ${webSearchEnabled ? 'active' : ''}`}
+                    onClick={() => setWebSearchEnabled((prev) => !prev)}
+                    title={webSearchEnabled ? 'Live Web Search: ON (combines web results with docs)' : 'Live Web Search: OFF (documents only)'}
+                    aria-label={webSearchEnabled ? 'Web search enabled' : 'Web search disabled'}
+                    aria-pressed={webSearchEnabled}
+                  >
+                    <Globe size={15} />
+                    <span className="web-search-label">Web</span>
+                  </button>
 
                   <button
                     type="button"

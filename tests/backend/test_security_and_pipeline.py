@@ -689,6 +689,40 @@ def test_allowed_mimes_includes_images():
         assert ext in {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp"}
 
 
+def test_web_search_integration(monkeypatch):
+    from backend.main import QueryRequest, _source_link
+    import src.web_search as web_mod
+
+    # Test QueryRequest model
+    req = QueryRequest(
+        query="Latest Python release",
+        thread_id="t1",
+        request_id="req-12345678",
+        web_search=True,
+    )
+    assert req.web_search is True
+
+    # Test _source_link for web sources
+    web_source = {"source": "https://python.org", "type": "web", "title": "Python"}
+    assert _source_link(web_source) == "https://python.org"
+
+    # Test perform_web_search schema
+    fake_results = [
+        {
+            "title": "Python 3.14 Release",
+            "url": "https://docs.python.org/3.14",
+            "snippet": "Python 3.14 includes new features.",
+            "source": "https://docs.python.org/3.14",
+            "type": "web",
+        }
+    ]
+    monkeypatch.setattr(web_mod, "_search_duckduckgo_html", lambda *a, **k: fake_results)
+    res = web_mod.perform_web_search("Python 3.14")
+    assert len(res) == 1
+    assert res[0]["title"] == "Python 3.14 Release"
+    assert res[0]["type"] == "web"
+
+
 def test_logout_requires_csrf_and_allowed_origin(api):
     _, client, auth = api
     alice = auth("alice")

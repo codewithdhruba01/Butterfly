@@ -252,6 +252,7 @@ function queryBody(query, options = {}) {
     language: options.language || 'auto',
     source_ids: options.sourceIds?.length ? options.sourceIds : undefined,
     synthesis_mode: options.synthesisMode ?? true,
+    web_search: Boolean(options.webSearch),
   }
 }
 

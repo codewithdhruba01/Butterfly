@@ -811,6 +811,7 @@ class RAGSearch:
         memory_context: str | None,
         language: str | None = None,
         synthesis_mode: bool = True,
+        has_web_sources: bool = False,
     ) -> str:
         context_blocks = []
         for source in sources:
@@ -844,6 +845,21 @@ class RAGSearch:
                 "and architectures explained in the retrieved context. Cite the relevant source passages where these topics are covered.\n\n"
             )
 
+        if has_web_sources:
+            scope_instruction = (
+                "You have access to live web search results as well as local documents. "
+                "Provide an accurate, up-to-date, and helpful answer grounded in the retrieved sources. "
+                "Cite factual statements with inline citations like [1], [2]. If the question is about current events or latest releases, "
+                "answer confidently using the web sources."
+            )
+        else:
+            scope_instruction = (
+                f"If the context does not support an answer, return exactly {DOCUMENT_SCOPE_MARKER} and nothing else. "
+                "Do not say ‘I couldn’t find’, ‘no relevant documents’, ‘not enough information’, "
+                "or imply an upload/indexing failure. Do not repeat a document overview on follow-up turns. "
+                "Do not invent document topics or answer from general knowledge."
+            )
+
         return (
             "Answer the user query using only relevant information from the retrieved context.\n"
             "Whenever you make a factual claim from context, add inline citations like [1], [2].\n"
@@ -857,10 +873,7 @@ class RAGSearch:
             f"{direct_match_block}"
             f"User query: {query}\n\n"
             f"Retrieved context:\n{context}\n\n"
-            f"If the context does not support an answer, return exactly {DOCUMENT_SCOPE_MARKER} and nothing else. "
-            "Do not say ‘I couldn’t find’, ‘no relevant documents’, ‘not enough information’, "
-            "or imply an upload/indexing failure. Do not repeat a document overview on follow-up turns. "
-            "Do not invent document topics or answer from general knowledge."
+            f"{scope_instruction}"
         )
 
     def _document_scope_guidance(self, user_id: str, source_ids: list[str] | None = None,
@@ -1018,9 +1031,11 @@ class RAGSearch:
         results = [{'metadata': {**rows[index], 'text': str(rows[index]['text'])[:1400]}} for index in indexes]
         return results, None
 
-    def answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, synthesis_mode: bool = True, **kwargs) -> dict:
+    def answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, synthesis_mode: bool = True, web_search: bool = False, **kwargs) -> dict:
+        web_search = kwargs.get("web_search", web_search)
         synthesis_mode = kwargs.get("synthesis_mode", synthesis_mode)
         summary = self._summary_request_context(query, user_id, source_ids, synthesis_mode=synthesis_mode)
+        has_web_sources = False
         if summary is not None and summary[1]:
             return {"answer": summary[1], "sources": []}
         if summary is not None:
@@ -1030,23 +1045,58 @@ class RAGSearch:
             else:
                 query = f"{query}\nSummarize the supplied document excerpts with citations. This is a valid document-summary request. Describe the main themes visible in the excerpts; for long documents make clear this is an overview based on sampled passages, not an exhaustive review."
         else:
-            ranked_results, _ = self._retrieve_for_answer(query, top_k, memory_context, user_id=user_id, use_reranker=use_reranker, source_ids=source_ids)
-        ranked_results = [row for row in ranked_results if (row.get("metadata") or {}).get("user_id") == user_id]
+            local_results, _ = self._retrieve_for_answer(query, top_k, memory_context, user_id=user_id, use_reranker=use_reranker, source_ids=source_ids)
+            local_results = [row for row in local_results if (row.get("metadata") or {}).get("user_id") == user_id]
+
+            web_ranked = []
+            if web_search:
+                try:
+                    from src.web_search import perform_web_search
+                    web_items = perform_web_search(query, max_results=min(5, top_k or 5))
+                    for idx, item in enumerate(web_items):
+                        web_ranked.append(
+                            {
+                                "metadata": {
+                                    "source": item["url"],
+                                    "source_type": "web",
+                                    "title": item["title"],
+                                    "text": f"{item['title']}\n{item['snippet']}",
+                                    "source_id": f"web_{idx + 1}",
+                                    "user_id": user_id,
+                                    "url": item["url"],
+                                },
+                                "score": 0.95 - (idx * 0.05),
+                            }
+                        )
+                except Exception as exc:
+                    print(f"[WARN] Live web search failed: {exc}")
+
+            if web_ranked and local_results:
+                ranked_results = local_results[:3] + web_ranked[:3]
+                has_web_sources = True
+            elif web_ranked:
+                ranked_results = web_ranked
+                has_web_sources = True
+            else:
+                ranked_results = local_results
+
         sources = self._build_source_payload(ranked_results)
         if not sources:
             return {"answer": self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model), "sources": []}
 
         direct_snippets = self._extract_direct_snippets(query, ranked_results)
-        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language, synthesis_mode=synthesis_mode)
+        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language, synthesis_mode=synthesis_mode, has_web_sources=has_web_sources)
         response = self._invoke_with_fallback(prompt, model)
         answer = str(response.content or "").strip() or EMPTY_ANSWER_MESSAGE
-        if answer.startswith(DOCUMENT_SCOPE_MARKER):
+        if answer.startswith(DOCUMENT_SCOPE_MARKER) and not has_web_sources:
             return {"answer": self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model), "sources": []}
         return {"answer": answer, "sources": sources}
 
-    def stream_answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, synthesis_mode: bool = True, **kwargs) -> tuple[list[dict], Iterator[str]]:
+    def stream_answer_with_sources(self, query: str, top_k: int = 5, memory_context: str | None = None, user_id: str | None = None, model: str | None = None, use_reranker: bool = True, source_ids: list[str] | None = None, language: str | None = None, synthesis_mode: bool = True, web_search: bool = False, **kwargs) -> tuple[list[dict], Iterator[str]]:
+        web_search = kwargs.get("web_search", web_search)
         synthesis_mode = kwargs.get("synthesis_mode", synthesis_mode)
         summary = self._summary_request_context(query, user_id, source_ids, synthesis_mode=synthesis_mode)
+        has_web_sources = False
         if summary is not None and summary[1]:
             return [], iter([summary[1]])
         if summary is not None:
@@ -1056,14 +1106,47 @@ class RAGSearch:
             else:
                 query = f"{query}\nSummarize the supplied document excerpts with citations. This is a valid document-summary request. Describe the main themes visible in the excerpts; for long documents make clear this is an overview based on sampled passages, not an exhaustive review."
         else:
-            ranked_results, _ = self._retrieve_for_answer(query, top_k, memory_context, user_id=user_id, use_reranker=use_reranker, source_ids=source_ids)
-        ranked_results = [row for row in ranked_results if (row.get("metadata") or {}).get("user_id") == user_id]
+            local_results, _ = self._retrieve_for_answer(query, top_k, memory_context, user_id=user_id, use_reranker=use_reranker, source_ids=source_ids)
+            local_results = [row for row in local_results if (row.get("metadata") or {}).get("user_id") == user_id]
+
+            web_ranked = []
+            if web_search:
+                try:
+                    from src.web_search import perform_web_search
+                    web_items = perform_web_search(query, max_results=min(5, top_k or 5))
+                    for idx, item in enumerate(web_items):
+                        web_ranked.append(
+                            {
+                                "metadata": {
+                                    "source": item["url"],
+                                    "source_type": "web",
+                                    "title": item["title"],
+                                    "text": f"{item['title']}\n{item['snippet']}",
+                                    "source_id": f"web_{idx + 1}",
+                                    "user_id": user_id,
+                                    "url": item["url"],
+                                },
+                                "score": 0.95 - (idx * 0.05),
+                            }
+                        )
+                except Exception as exc:
+                    print(f"[WARN] Live web search failed: {exc}")
+
+            if web_ranked and local_results:
+                ranked_results = local_results[:3] + web_ranked[:3]
+                has_web_sources = True
+            elif web_ranked:
+                ranked_results = web_ranked
+                has_web_sources = True
+            else:
+                ranked_results = local_results
+
         sources = self._build_source_payload(ranked_results)
         if not sources:
             return [], iter([self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model)])
 
         direct_snippets = self._extract_direct_snippets(query, ranked_results)
-        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language, synthesis_mode=synthesis_mode)
+        prompt = self._build_answer_prompt(query, sources, direct_snippets, memory_context, language, synthesis_mode=synthesis_mode, has_web_sources=has_web_sources)
         tokens = iter(self._stream_with_fallback(prompt, model))
         prefix = ""
         # Hold only the opening marker, so it cannot flash in the UI. Ordinary
@@ -1071,14 +1154,13 @@ class RAGSearch:
         for token in tokens:
             prefix += str(token or "")
             stripped = prefix.lstrip()
-            if stripped.startswith(DOCUMENT_SCOPE_MARKER):
+            if stripped.startswith(DOCUMENT_SCOPE_MARKER) and not has_web_sources:
                 close = getattr(tokens, "close", None)
                 if close:
                     close()
                 return [], iter([self._document_scope_guidance(user_id, source_ids, kwargs.get("initial_question", False), model)])
-            if stripped and not DOCUMENT_SCOPE_MARKER.startswith(stripped):
+            if stripped and (has_web_sources or not DOCUMENT_SCOPE_MARKER.startswith(stripped)):
                 return sources, chain([prefix], tokens)
-        return sources, iter([prefix or EMPTY_ANSWER_MESSAGE])
         return sources, iter([prefix or EMPTY_ANSWER_MESSAGE])
 
     def summarize_history(self, existing_summary: str, history_text: str) -> str:

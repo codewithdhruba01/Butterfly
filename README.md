@@ -50,7 +50,9 @@ The system retrieves relevant content, ranks the evidence, and generates a conte
 
 ### Knowledge Management
 
-- **Multi-source ingestion:** Import PDF, DOCX, TXT, public URLs, and Google Drive documents.
+- **Multi-source ingestion:** Import PDF, DOCX, TXT, images (PNG, JPG, JPEG, WEBP), public URLs, and Google Drive documents.
+- **Multimodal Gemini Vision OCR:** Extract verbatim printed/handwritten text, Markdown tables, and diagram/flowchart descriptions from uploaded images using `gemini-3.5-flash-lite` and `gemini-3.8-flash`.
+- **Scanned PDF Fallback:** Automatically detects scanned or low-text PDF pages (< 30 characters), renders them via PyMuPDF (`fitz`), and triggers Gemini Vision OCR.
 - **Document extraction:** Extract readable content from supported document formats.
 - **Recursive chunking:** Split large documents into smaller, overlapping text segments.
 - **Persistent indexing:** Store document embeddings for future retrieval.
@@ -62,8 +64,10 @@ The system retrieves relevant content, ranks the evidence, and generates a conte
 - **BM25 keyword search:** Identify exact terms, technical keywords, and identifiers.
 - **Reciprocal Rank Fusion:** Combine results from different retrieval strategies.
 - **Neural reranking:** Improve relevance using a Cross-Encoder model.
+- **Live Web Search:** Real-time internet search toggle powered by DuckDuckGo and Tavily, fetching fresh external evidence without mandatory API keys.
+- **Hybrid RAG Grounding:** Dynamically blends private indexed documents with live web search results for up-to-date, zero-hallucination answers.
 - **Context expansion:** Retrieve relevant parent context when needed.
-- **Inline citations:** Connect generated answers with their supporting sources.
+- **Inline citations:** Connect generated answers with their supporting sources (documents, Drive files, and live web URLs).
 
 ### AI Conversation
 
@@ -125,19 +129,22 @@ Butterfly processes knowledge through four major stages.
 
 Users provide knowledge through supported sources:
 
-- PDF documents.
-- DOCX documents.
-- TXT files.
+- PDF documents (digital & scanned).
+- Word documents (`.docx`).
+- Plain text (`.txt`).
+- Images (`.png`, `.jpg`, `.jpeg`, `.webp`).
 - Public website URLs.
-- Selected Google Drive files.
+- Selected Google Drive files & images.
 
-The ingestion engine extracts the text using appropriate parsers.
+The ingestion engine extracts text and structure using appropriate parsers.
 
 **Processing technologies:**
 
-- PyMuPDF for PDF extraction.
+- PyMuPDF (`fitz`) for PDF text extraction and raster rendering for OCR fallback.
+- Google Gemini Vision (`gemini-3.5-flash-lite` / `gemini-3.8-flash`) for multimodal image & scanned document OCR.
 - docx2txt for Word documents.
 - BeautifulSoup4 for HTML content extraction.
+- DuckDuckGo & Tavily engines for on-demand live web search.
 
 ### Stage 2 — Text Processing and Indexing
 
@@ -242,11 +249,12 @@ Butterfly uses a modular codebase to separate ingestion, retrieval, storage, aut
 
 | Module                | Responsibilities                                                                   |
 | --------------------- | ---------------------------------------------------------------------------------- |
-| `src/ingest.py`       | Extract PDF, DOCX, and web content; normalize and recursively chunk text           |
+| `src/ingest.py`       | Extract PDF, DOCX, text, and images; Gemini Vision OCR and recursive chunking       |
+| `src/web_search.py`   | Real-time live web search using DuckDuckGo HTML parser, ddgs, and Tavily fallback  |
 | `src/chroma_store.py` | Manage persistent ChromaDB collections and user-scoped vector storage              |
 | `src/embedding.py`    | Generate dense embeddings using Sentence Transformers                              |
-| `src/search.py`       | Hybrid retrieval, BM25, RRF, reranking, context assembly, and citations            |
-| `src/drive_loader.py` | Google OAuth integration, token refresh, and Drive file retrieval                  |
+| `src/search.py`       | Hybrid retrieval, BM25, RRF, reranking, live web synthesis, and inline citations   |
+| `src/drive_loader.py` | Google OAuth integration, Drive file & image retrieval, and token refresh          |
 | `src/database.py`     | SQLAlchemy ORM, SQLite/PostgreSQL connectivity, and database initialization        |
 | `backend/main.py`     | FastAPI application, authentication, REST APIs, background jobs, and SSE streaming |
 | `frontend/`           | React interface, chat experience, documentation, and application navigation        |
@@ -337,6 +345,28 @@ where={"user_id": current_user}
 
 This helps prevent one user's indexed content from appearing in another user's retrieval results.
 
+### 6.5 Multimodal Gemini Vision OCR & Scanned PDF Extraction
+
+Butterfly natively ingests image files (`.png`, `.jpg`, `.jpeg`, `.webp`) and scanned documents through **Google Gemini Vision** multimodal models (`gemini-3.5-flash-lite` with automatic fallback to `gemini-3.8-flash`).
+
+Key capabilities include:
+
+- **Verbatim Text Extraction:** Transcribes printed, handwritten, and photographic text accurately.
+- **Table Preservation:** Formats complex data grids directly into Markdown tables.
+- **Visual Diagram Interpretation:** Flowcharts, architecture diagrams, and infographics are translated into structured bracketed annotations (`[Diagram: ...]`) preserving system relationships and metrics.
+- **Scanned PDF Fallback:** When a PDF page contains no digital text or fewer than 30 characters, Butterfly renders the page at 150 DPI via PyMuPDF (`fitz`) and automatically routes it through Gemini Vision OCR.
+
+### 6.6 Live Web Search & Real-Time Hybrid Grounding
+
+To answer questions about current events, breaking releases, or topics outside uploaded documents, Butterfly includes **Live Web Search** accessible via a toggle in the chat interface.
+
+Key architectural features:
+
+- **Zero-Key Primary Search:** Uses DuckDuckGo HTML parser and `ddgs` to fetch clean snippets, titles, and URLs with zero subscription cost or API key requirement.
+- **Enterprise Fallback:** Automatically switches to Tavily AI Search when `TAVILY_API_KEY` is provided in `.env`.
+- **Hybrid Context Synthesis:** When both local documents and web search are active, Butterfly balances evidence from private uploads with live internet search results.
+- **Source Link Cards:** Every web citation is verified and presented with a dedicated `WEB` pill and an external link opening directly to the source article.
+
 ---
 
 ## 7. Technology Stack
@@ -366,7 +396,9 @@ This helps prevent one user's indexed content from appearing in another user's r
 | ChromaDB              | Vector database                        |
 | rank-bm25             | Keyword retrieval                      |
 | Cross-Encoder         | Semantic reranking                     |
-| Google Gemini         | LLM generation                         |
+| DuckDuckGo / ddgs     | Zero-key live web search               |
+| Tavily Search         | Real-time search fallback              |
+| Google Gemini         | LLM generation & Vision OCR            |
 | AgentRouter           | Alternative model-provider integration |
 | DeepSeek              | Model access through AgentRouter       |
 
@@ -381,12 +413,13 @@ This helps prevent one user's indexed content from appearing in another user's r
 
 ### Document Processing
 
-| Technology         | Purpose               |
-| ------------------ | --------------------- |
-| PyMuPDF            | PDF text extraction   |
-| docx2txt           | DOCX text extraction  |
-| BeautifulSoup4     | HTML parsing          |
-| Recursive chunking | Document segmentation |
+| Technology             | Purpose                                           |
+| ---------------------- | ------------------------------------------------- |
+| PyMuPDF (`fitz`)       | PDF text extraction & OCR page rendering          |
+| Google Gemini Vision   | Multimodal OCR for images (.png, .jpg, .webp, etc) |
+| docx2txt               | DOCX text extraction                              |
+| BeautifulSoup4         | HTML parsing                                      |
+| Recursive chunking     | Document segmentation                             |
 
 ### Infrastructure and Deployment
 
@@ -461,30 +494,30 @@ Butterfly exposes REST APIs through FastAPI.
 
 ### Document Ingestion
 
-| Method | Endpoint                | Description                          |
-| ------ | ----------------------- | ------------------------------------ |
-| POST   | `/ingest/files`         | Upload and index supported documents |
-| POST   | `/ingest/jobs/files`    | Start asynchronous document indexing |
-| GET    | `/ingest/jobs/{job_id}` | Retrieve background job progress     |
-| POST   | `/ingest/url`           | Extract and index a public web page  |
-| GET    | `/ingest/sources`       | List indexed sources                 |
-| POST   | `/ingest/unindex`       | Remove indexed source content        |
+| Method | Endpoint                | Description                                                          |
+| ------ | ----------------------- | -------------------------------------------------------------------- |
+| POST   | `/ingest/files`         | Upload and index documents & images (`.pdf`, `.docx`, `.png`, etc.)   |
+| POST   | `/ingest/jobs/files`    | Start background document & image indexing with OCR                   |
+| GET    | `/ingest/jobs/{job_id}` | Retrieve background job progress                                     |
+| POST   | `/ingest/url`           | Extract and index a public web page                                  |
+| GET    | `/ingest/sources`       | List indexed sources                                                 |
+| POST   | `/ingest/unindex`       | Remove indexed source content                                        |
 
 ### Google Drive Integration
 
-| Method | Endpoint         | Description                            |
-| ------ | ---------------- | -------------------------------------- |
-| GET    | `/auth/url`      | Generate Drive OAuth authorization URL |
-| GET    | `/auth/callback` | Handle Drive OAuth callback            |
-| GET    | `/drive/files`   | Browse supported Google Drive files    |
-| POST   | `/drive/sync`    | Synchronize selected Drive documents   |
+| Method | Endpoint         | Description                                       |
+| ------ | ---------------- | ------------------------------------------------- |
+| GET    | `/auth/url`      | Generate Drive OAuth authorization URL            |
+| GET    | `/auth/callback` | Handle Drive OAuth callback                       |
+| GET    | `/drive/files`   | Browse supported Google Drive files & images      |
+| POST   | `/drive/sync`    | Synchronize selected Drive documents & images     |
 
 ### RAG and Conversation
 
-| Method | Endpoint                 | Description                                |
-| ------ | ------------------------ | ------------------------------------------ |
-| POST   | `/query`                 | Submit a query and receive a JSON response |
-| POST   | `/query/stream`          | Stream an AI response using SSE            |
+| Method | Endpoint                 | Description                                                  |
+| ------ | ------------------------ | ------------------------------------------------------------ |
+| POST   | `/query`                 | Submit a query (with optional `web_search`) for JSON answer  |
+| POST   | `/query/stream`          | Stream an AI response (with optional `web_search`) using SSE |
 | GET    | `/threads`               | Retrieve conversation threads              |
 | POST   | `/threads`               | Create a conversation thread               |
 | GET    | `/threads/{id}/messages` | Retrieve messages from a thread            |
