@@ -46,6 +46,9 @@ SUPPORTED_MIME_TYPES = {
     "text/plain": "txt",
     # Google Docs → export as plain text
     "application/vnd.google-apps.document": "gdoc",
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/webp": "webp",
 }
 
 # Persistent cache for OAuth PKCE verifier keyed by OAuth state.
@@ -328,27 +331,38 @@ def load_documents_from_drive(creds: Credentials, file_ids: List[str] | None = N
         try:
             raw_bytes = _download_file(service, file_id, mime)
 
-            if mime == "application/pdf":
-                # Use pypdf to extract text from PDF bytes
-                import pypdf
+            if mime in {"image/png", "image/jpeg", "image/webp"}:
+                from src.ingest import extract_text_with_gemini_vision
 
-                reader = pypdf.PdfReader(io.BytesIO(raw_bytes))
-                for page_num, page in enumerate(reader.pages):
-                    text = page.extract_text() or ""
-                    if text.strip():
-                        documents.append(
-                            Document(
-                                page_content=text,
-                                metadata={
-                                    "source": f"drive://{name}",
-                                    "source_type": "drive",
-                                    "file_id": file_id,
-                                    "modified_time": f.get("modifiedTime", ""),
-                                    "version": f.get("version", ""),
-                                    "page": page_num,
-                                },
-                            )
+                text = extract_text_with_gemini_vision(raw_bytes, mime_type=mime, file_name=name)
+                if text.strip():
+                    documents.append(
+                        Document(
+                            page_content=text,
+                            metadata={
+                                "source": f"drive://{name}",
+                                "source_type": "drive",
+                                "file_id": file_id,
+                                "modified_time": f.get("modifiedTime", ""),
+                                "version": f.get("version", ""),
+                                "file_type": "image",
+                            },
                         )
+                    )
+            elif mime == "application/pdf":
+                from src.ingest import load_uploaded_file
+
+                # Use load_uploaded_file so scanned PDF pages automatically fallback to Gemini Vision OCR
+                pdf_docs = load_uploaded_file(name, raw_bytes)
+                for doc in pdf_docs:
+                    meta = dict(doc.metadata or {})
+                    meta["source"] = f"drive://{name}"
+                    meta["source_type"] = "drive"
+                    meta["file_id"] = file_id
+                    meta["modified_time"] = f.get("modifiedTime", "")
+                    meta["version"] = f.get("version", "")
+                    doc.metadata = meta
+                    documents.append(doc)
             else:
                 # TXT or exported Google Doc
                 text = raw_bytes.decode("utf-8", errors="replace")

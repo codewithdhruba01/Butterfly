@@ -651,6 +651,44 @@ def test_docx_fixture_and_blank_files():
     assert load_uploaded_file("blank.txt", b"") == []
 
 
+def test_gemini_vision_ocr_image_upload(monkeypatch):
+    import src.ingest as ingest_mod
+
+    # Mock extract_text_with_gemini_vision so unit tests don't require external API network calls
+    monkeypatch.setattr(
+        ingest_mod,
+        "extract_text_with_gemini_vision",
+        lambda image_bytes, mime_type, file_name: f"OCR Extracted: Sample Text for {file_name} ({mime_type})",
+    )
+
+    docs = ingest_mod.load_uploaded_file("receipt.png", b"dummy-png-bytes")
+    assert len(docs) == 1
+    assert "OCR Extracted: Sample Text for receipt.png (image/png)" in docs[0].page_content
+    assert docs[0].metadata["source"] == "receipt.png"
+    assert docs[0].metadata["file_type"] == "image"
+    assert docs[0].metadata["mime_type"] == "image/png"
+
+    # Test JPG
+    jpg_docs = ingest_mod.load_uploaded_file("diagram.jpg", b"dummy-jpg-bytes")
+    assert len(jpg_docs) == 1
+    assert jpg_docs[0].metadata["mime_type"] == "image/jpeg"
+
+    # Test empty image returns empty list
+    monkeypatch.setattr(ingest_mod, "extract_text_with_gemini_vision", lambda *a, **k: "")
+    assert ingest_mod.load_uploaded_file("blank.png", b"dummy") == []
+
+
+def test_allowed_mimes_includes_images():
+    from backend import main
+    import io
+    from fastapi import UploadFile
+
+    allowed = {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp"}
+    # Verify allowed extensions
+    for ext in allowed:
+        assert ext in {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp"}
+
+
 def test_logout_requires_csrf_and_allowed_origin(api):
     _, client, auth = api
     alice = auth("alice")

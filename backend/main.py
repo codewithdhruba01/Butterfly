@@ -842,6 +842,10 @@ def _index_uploaded_files(user, files, progress=None):
         ".pdf": {"application/pdf"},
         ".txt": {"text/plain"},
         ".docx": {"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+        ".png": {"image/png"},
+        ".jpg": {"image/jpeg"},
+        ".jpeg": {"image/jpeg"},
+        ".webp": {"image/webp"},
     }
     documents = []
     preliminary = []
@@ -961,7 +965,7 @@ def queue_uploaded_files(request: Request, files: list[UploadFile] = File(...)):
     total = 0
     for file in files:
         name = (file.filename or "uploaded-file").strip()
-        if Path(name).suffix.lower() not in {".pdf", ".txt", ".docx"}:
+        if Path(name).suffix.lower() not in {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp"}:
             raise HTTPException(status_code=400, detail=f"Unsupported file: {name}")
         content = file.file.read(MAX_UPLOAD_BYTES + 1)
         total += len(content)

@@ -2026,7 +2026,7 @@ export default function Chat({ user, onUserChange, onToast }) {
       <input
         ref={quickFileInputRef}
         type="file"
-        accept=".pdf,.docx,.txt"
+        accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp"
         multiple
         hidden
         onChange={(event) => {
