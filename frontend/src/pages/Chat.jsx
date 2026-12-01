@@ -70,6 +70,7 @@ import ResponseActions from '../components/ResponseActions.jsx'
 import KnowledgeBase from './KnowledgeBase.jsx'
 import Sidebar from '../components/ui/Sidebar.jsx'
 import ChatSearchModal, { parseThreadTimestamp } from '../components/ChatSearchModal.jsx'
+import MessageSources from '../components/MessageSources.jsx'
 
 function isSimpleGreeting(value) {
   const normalized = String(value || '')
@@ -1606,72 +1607,14 @@ export default function Chat({ user, onUserChange, onToast }) {
                         <RetrievalActivity activity={message.activity} />
                       )}
                       {!message.activity && Array.isArray(message.sources) && message.sources.length > 0 && (
-                        <div className="message-sources">
-                          <div
-                            className="source-trigger-wrap"
-                            onMouseEnter={() => setHoveredSourceMessage(message.id)}
-                            onMouseLeave={() => setHoveredSourceMessage(null)}
-                          >
-                            <button
-                              type="button"
-                              className={`source-trigger ${expandedSourceMessages.has(message.id) ? 'open' : ''}`}
-                              onClick={() => toggleMessageSources(message.id)}
-                              aria-expanded={expandedSourceMessages.has(message.id)}
-                            >
-                              <Database size={14} aria-hidden="true" />
-                              <span>Used {message.sources.length} {message.sources.length === 1 ? 'source' : 'sources'}</span>
-                              <ChevronDown size={14} className="source-trigger-chevron" aria-hidden="true" />
-                            </button>
-
-                            {hoveredSourceMessage === message.id && !expandedSourceMessages.has(message.id) && (
-                              <div className="source-hover-preview">
-                                {message.sources.slice(0, 3).map((source, sourceIndex) => {
-                                  const index = Number(source.index || sourceIndex + 1)
-                                  const fullText = String(source.text || '')
-                                  const previewText = String(source.preview || fullText.slice(0, 120))
-                                  return (
-                                    <p key={`${message.id}-preview-${index}`}>
-                                      <strong>[{index}]</strong> {previewText}
-                                    </p>
-                                  )
-                                })}
-                              </div>
-                            )}
-                          </div>
-
-                          {expandedSourceMessages.has(message.id) && (
-                            <div className="source-cards">
-                              {message.sources.map((source, sourceIndex) => {
-                                const index = Number(source.index || sourceIndex + 1)
-                                const highlighted = hoveredCitation?.messageId === message.id
-                                  && Number(hoveredCitation.sourceIndex) === index
-                                const fullText = String(source.text || '')
-
-                                return (
-                                  <article key={`${message.id}-${index}`} className={`source-card ${highlighted ? 'highlighted' : ''}`}>
-                                    <header>
-                                      <span className="source-index">[{index}]</span>
-                                      {source.link ? (
-                                        <a href={source.link} target="_blank" rel="noreferrer">{source.title || source.source}</a>
-                                      ) : (
-                                        <strong>{source.title || source.source}</strong>
-                                      )}
-                                    </header>
-                                    <p>{fullText}</p>
-                                    <div className="source-meta-row">
-                                      <small>Relevance: {Number(source.score || 0).toFixed(3)}</small>
-                                      {source.type === 'web' && (
-                                        <span className="source-type-pill">
-                                          <Globe size={10} /> Web
-                                        </span>
-                                      )}
-                                    </div>
-                                  </article>
-                                )
-                              })}
-                            </div>
-                          )}
-                        </div>
+                        <MessageSources
+                          message={message}
+                          expanded={expandedSourceMessages.has(message.id)}
+                          hovered={hoveredSourceMessage === message.id}
+                          hoveredCitation={hoveredCitation}
+                          onToggle={toggleMessageSources}
+                          onHoverChange={setHoveredSourceMessage}
+                        />
                       )}
 
                       <div className="bubble">
