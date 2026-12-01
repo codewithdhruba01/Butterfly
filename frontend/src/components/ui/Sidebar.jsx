@@ -200,19 +200,19 @@ export default function Sidebar({
             </div>
           </div>
 
-          <button
-            className={`new-chat-pill ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
-            onClick={startNewChat}
-          >
-            <SquarePen size={18} />
-            <span>{t('newChat') || 'New chat'}</span>
-          </button>
-
           <div className="sidebar-nav-group">
-            <button className={`history-btn ${appView === 'data' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/data')}>
+            <button
+              type="button"
+              className={`history-btn new-chat-pill ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
+              onClick={startNewChat}
+            >
+              <SquarePen size={18} />
+              <span>{t('newChat') || 'New chat'}</span>
+            </button>
+            <button type="button" className={`history-btn ${appView === 'data' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/data')}>
               <Database size={18} /> <span>Data Center</span>
             </button>
-            <button className={`history-btn ${appView === 'plugins' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/plugins')}>
+            <button type="button" className={`history-btn ${appView === 'plugins' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/plugins')}>
               <Blocks size={18} /> <span>{t('plugins') || 'Plugins'}</span>
             </button>
           </div>
