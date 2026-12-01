@@ -4987,3 +4987,237 @@ button.chat-sidebar-section-title.pinned-section-header:focus-visible .pinned-he
   padding: 8px !important;
   z-index: 70 !important;
 }
+
+/* =========================================================
+   Chat Search Modal (Command Palette)
+   ========================================================= */
+
+dialog.chat-search-dialog {
+  margin: auto;
+  width: min(680px, calc(100vw - 32px));
+  height: min(500px, calc(100vh - 64px));
+  max-width: 100%;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: #1e1e20;
+  color: #f4f4f5;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+  font-family: 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+dialog.chat-search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: thread-dialog-enter 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+dialog.chat-search-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.chat-search-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: thread-dialog-fade-in 150ms ease-out;
+}
+
+.chat-search-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.chat-search-icon {
+  color: #8e8e93;
+  flex-shrink: 0;
+}
+
+.chat-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f4f5;
+  font: 400 0.98rem/1.4 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  outline: none;
+}
+
+.chat-search-input::placeholder {
+  color: #8e8e93;
+}
+
+.chat-search-input::-webkit-search-cancel-button,
+.chat-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.chat-search-clear-btn {
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+  padding: 6px 14px;
+  font: 500 0.84rem/1 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.chat-search-clear-btn:hover,
+.chat-search-clear-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+.chat-search-close-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #bdbdc1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.chat-search-close-btn:hover,
+.chat-search-close-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  outline: none;
+}
+
+.chat-search-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 10px 14px;
+}
+
+.chat-search-section-label {
+  padding: 8px 12px 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #9aa0a6;
+}
+
+.chat-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-search-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #ececef;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.chat-search-item:hover,
+.chat-search-item:focus-visible,
+.chat-search-item.is-highlighted {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  outline: none;
+}
+
+.chat-search-item.is-active {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.chat-search-item-icon {
+  color: #9aa0a6;
+  flex-shrink: 0;
+}
+
+.chat-search-item-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chat-search-item-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.94rem;
+  font-weight: 450;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-search-item-pin {
+  color: #9aa0a6;
+  flex-shrink: 0;
+}
+
+.chat-search-item-snippet {
+  font-size: 0.8rem;
+  color: #8e8e93;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chat-search-item-time {
+  margin-left: auto;
+  padding-left: 12px;
+  font-size: 0.84rem;
+  color: #8e8e93;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chat-search-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: #9aa0a6;
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.chat-search-dialog[open],
+  dialog.chat-search-dialog::backdrop {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 620px) {
+  dialog.chat-search-dialog {
+    width: calc(100vw - 24px);
+    height: min(460px, calc(100vh - 36px));
+    border-radius: 18px;
+  }
+
+  .chat-search-header {
+    padding: 14px 14px 12px;
+  }
+}

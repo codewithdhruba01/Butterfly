@@ -69,6 +69,7 @@ import PluginsPage from '../components/PluginsPage.jsx'
 import ResponseActions from '../components/ResponseActions.jsx'
 import KnowledgeBase from './KnowledgeBase.jsx'
 import Sidebar from '../components/ui/Sidebar.jsx'
+import ChatSearchModal, { parseThreadTimestamp } from '../components/ChatSearchModal.jsx'
 
 function isSimpleGreeting(value) {
   const normalized = String(value || '')
@@ -601,6 +602,11 @@ export default function Chat({ user, onUserChange, onToast }) {
 
   useEffect(() => {
     function handleKeyDown(e) {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCompactSidebarOpen(false)
+        setSearchModalOpen((open) => !open)
+      }
       if ((e.metaKey || e.ctrlKey) && e.shiftKey && (e.key === ',' || e.keyCode === 188)) {
         e.preventDefault()
         openSettingsModal('general')
@@ -636,6 +642,7 @@ export default function Chat({ user, onUserChange, onToast }) {
   const [moreUploadsOpen, setMoreUploadsOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const [threadMenu, setThreadMenu] = useState(null)
+  const [searchModalOpen, setSearchModalOpen] = useState(false)
   const [renameDialog, setRenameDialog] = useState(null)
   const [deleteDialog, setDeleteDialog] = useState(null)
   const [threadActionPending, setThreadActionPending] = useState(false)
@@ -677,7 +684,11 @@ export default function Chat({ user, onUserChange, onToast }) {
   )
 
   const sortedThreads = useMemo(
-    () => [...threads].sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0)),
+    () => [...threads].sort(
+      (a, b) =>
+        parseThreadTimestamp(b?.updatedAt ?? b?.updated_at ?? b?.createdAt ?? b?.created_at) -
+        parseThreadTimestamp(a?.updatedAt ?? a?.updated_at ?? a?.createdAt ?? a?.created_at),
+    ),
     [threads],
   )
 
@@ -1490,6 +1501,10 @@ export default function Chat({ user, onUserChange, onToast }) {
         collapseOrCloseSidebar={collapseOrCloseSidebar}
         navigateFromSidebar={navigateFromSidebar}
         navigate={navigate}
+        onOpenSearch={() => {
+          setCompactSidebarOpen(false)
+          setSearchModalOpen(true)
+        }}
         onToast={onToast}
         t={t}
       />
@@ -2091,6 +2106,14 @@ export default function Chat({ user, onUserChange, onToast }) {
             onToast?.({ type: 'error', message: err?.message || 'Failed to submit feedback. Please try again.' })
           }
         }}
+      />
+      <ChatSearchModal
+        isOpen={searchModalOpen}
+        onClose={() => setSearchModalOpen(false)}
+        threads={sortedThreads}
+        activeThreadId={activeThreadId}
+        pinnedThreadIds={pinnedThreadIds}
+        onSelectThread={openThread}
       />
     </section>
   )

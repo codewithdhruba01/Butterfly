@@ -56,6 +56,7 @@ export default function Sidebar({
   collapseOrCloseSidebar,
   navigateFromSidebar,
   navigate,
+  onOpenSearch,
   onToast,
   t,
 }) {
@@ -106,9 +107,9 @@ export default function Sidebar({
           <button
             className="rail-icon-btn"
             type="button"
-            onClick={() => onToast('Search chats')}
+            onClick={() => onOpenSearch?.()}
             aria-label="Search chats"
-            title="Search chats"
+            title="Search chats (Ctrl+K)"
           >
             <Search size={17} />
           </button>
@@ -181,9 +182,9 @@ export default function Sidebar({
               <button
                 className="sidebar-action-icon-btn"
                 type="button"
-                onClick={() => onToast('Search chats')}
+                onClick={() => onOpenSearch?.()}
                 aria-label="Search chats"
-                title="Search chats"
+                title="Search chats (Ctrl+K)"
               >
                 <Search size={18} />
               </button>
