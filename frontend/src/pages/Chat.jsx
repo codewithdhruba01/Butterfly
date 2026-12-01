@@ -57,6 +57,7 @@ import KnowledgeBase from './KnowledgeBase.jsx'
 import Sidebar from '../components/ui/Sidebar.jsx'
 import ChatSearchModal, { parseThreadTimestamp } from '../components/ChatSearchModal.jsx'
 import MessageSources from '../components/MessageSources.jsx'
+import UserMessageMeta from '../components/ui/UserMessageMeta.jsx'
 
 function isSimpleGreeting(value) {
   const normalized = String(value || '')
@@ -1574,7 +1575,11 @@ export default function Chat({ user, onUserChange, onToast }) {
                                 </Link>
                               )}
                             </div>
-                            <span className="user-message-time">{message.ts}</span>
+                            <UserMessageMeta
+                              text={message.text}
+                              ts={message.ts}
+                              onError={(msg) => onToast?.({ type: 'error', message: msg })}
+                            />
                           </div>
                           <div className="user-message-avatar" aria-hidden="true" title={user?.name || displayName}>
                             <UserAvatar user={user} displayName={displayName} maxInitials={2} className="user-message-avatar-inner" />
