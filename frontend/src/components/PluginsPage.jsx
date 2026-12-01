@@ -184,10 +184,6 @@ export default function PluginsPage({ onToast }) {
       {/* Top Banner / Hero */}
       <header className="plugins-page-header">
         <div className="plugins-header-content">
-          <div className="plugins-kicker">
-            <Blocks size={14} />
-            <span>Extensions & Ecosystem</span>
-          </div>
           <h1>Plugins & Tools</h1>
           <p>
             Supercharge your Butterfly workflow with modular intelligence, developer runtimes, and external connectors.

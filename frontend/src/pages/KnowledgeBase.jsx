@@ -323,10 +323,6 @@ export default function KnowledgeBase({ onToast }) {
     <section className="data-page">
       <header className="data-header">
         <div className="data-header-content">
-          <div className="data-kicker">
-            <Database size={14} className="data-kicker-icon" />
-            <span>Knowledge Base & Grounding</span>
-          </div>
           <h1>Knowledge Base & Sources</h1>
           <p>
             Connect cloud repositories, upload local documents, and index web URLs to ground Butterfly responses on verified private knowledge.
