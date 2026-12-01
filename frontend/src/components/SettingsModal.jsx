@@ -28,7 +28,7 @@ import {
 } from 'lucide-react'
 import { syncDrive, API_BASE, getThreadMessages } from '@/api'
 import { useI18n } from '../lib/i18n.jsx'
-import UserAvatar from './UserAvatar.jsx'
+import UserAvatar from './ui/UserAvatar.jsx'
 
 const NAV_TABS = [
   { id: 'general', label: 'General', icon: Settings },

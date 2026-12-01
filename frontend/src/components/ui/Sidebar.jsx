@@ -21,7 +21,7 @@ import {
   SquarePen,
   Trash2,
 } from 'lucide-react'
-import UserAvatar from '../UserAvatar.jsx'
+import UserAvatar from './UserAvatar.jsx'
 
 export default function Sidebar({
   sidebarCollapsed,

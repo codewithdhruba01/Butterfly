@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { API_BASE } from '../api.js'
+import { API_BASE } from '../../api.js'
 
 function AvatarImage({ sources, initial, displayName, className }) {
   const [attempt, setAttempt] = useState(0)
