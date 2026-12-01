@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDisplayUrl, getSourceWebUrl, getUniqueWebSources } from '../../../frontend/src/lib/sourceMetadata.js'
+import { formatDisplayUrl, getSourceWebUrl } from '../../../frontend/src/lib/sourceMetadata.js'
 
 describe('sourceMetadata web URL helpers', () => {
   it('extracts http/https URLs from link, url, or source while ignoring file names', () => {
@@ -8,20 +8,8 @@ describe('sourceMetadata web URL helpers', () => {
     expect(getSourceWebUrl({ type: 'file', source: 'notes.pdf', link: null })).toBe('')
   })
 
-  it('formats URLs concisely and deduplicates website sources in order', () => {
+  it('formats URLs concisely for display', () => {
     expect(formatDisplayUrl('https://www.example.com/docs/rag/')).toBe('example.com/docs/rag')
     expect(formatDisplayUrl('https://wikipedia.org/')).toBe('wikipedia.org')
-
-    const unique = getUniqueWebSources([
-      { type: 'file', source: 'report.pdf' },
-      { type: 'web', title: 'FastAPI Docs', link: 'https://fastapi.tiangolo.com/tutorial/' },
-      { type: 'web', title: 'FastAPI Docs Chunk 2', link: 'https://fastapi.tiangolo.com/tutorial/' },
-      { type: 'url', title: 'Python', source: 'https://www.python.org/' },
-    ])
-
-    expect(unique).toEqual([
-      { url: 'https://fastapi.tiangolo.com/tutorial/', label: 'fastapi.tiangolo.com/tutorial', title: 'FastAPI Docs' },
-      { url: 'https://www.python.org/', label: 'python.org', title: 'Python' },
-    ])
   })
 })

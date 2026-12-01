@@ -1,41 +1,27 @@
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { LayoutAlignLeftIcon, LayoutAlignRightIcon } from '@hugeicons/core-free-icons'
+import { LayoutAlignRightIcon } from '@hugeicons/core-free-icons'
 import {
   ArrowDown,
   ArrowUp,
-  Blocks,
   Check,
   ChevronDown,
   ChevronRight,
-  CircleHelp,
   Cloud,
   Database,
   FileText,
-  Filter,
   FolderSync,
   Globe,
-  Info,
-  LogOut,
   Maximize2,
-  Menu,
-  MessageSquareHeart,
   Mic,
   Minimize2,
   MoreHorizontal,
-  PanelLeft,
-  PanelLeftClose,
   Paperclip,
-  Pencil,
-  Pin,
-  PinOff,
   Plus,
   RefreshCw,
   Search,
   Send,
-  Settings,
-  SquarePen,
   Trash2,
   Upload,
   X,
@@ -597,9 +583,6 @@ export default function Chat({ user, onUserChange, onToast }) {
     setSettingsModalTab(tab)
     setSettingsModalOpen(true)
   }
-  const openChatGPTModal = openSettingsModal
-  const chatgptModalOpen = settingsModalOpen
-  const setChatgptModalOpen = setSettingsModalOpen
 
   useEffect(() => {
     function handleKeyDown(e) {

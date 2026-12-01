@@ -12,7 +12,6 @@ import {
   RefreshCw,
   Shield,
   Upload,
-  X,
 } from 'lucide-react'
 import UploadProgress from '../components/UploadProgress.jsx'
 import { repairSourceMetadata } from '../lib/sourceMetadata.js'

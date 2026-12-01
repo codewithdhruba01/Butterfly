@@ -52,20 +52,3 @@ export function formatDisplayUrl(rawUrl) {
     return value.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '')
   }
 }
-
-export function getUniqueWebSources(sources) {
-  if (!Array.isArray(sources)) return []
-  const seen = new Set()
-  const unique = []
-  for (const item of sources) {
-    const url = getSourceWebUrl(item)
-    if (!url || seen.has(url)) continue
-    seen.add(url)
-    unique.push({
-      url,
-      label: formatDisplayUrl(url),
-      title: String(item?.title || '').trim(),
-    })
-  }
-  return unique
-}

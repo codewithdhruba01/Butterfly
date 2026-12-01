@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react'
 import {
   Blocks,
   Globe,
-  Code2,
   Terminal,
   Database,
   Image,
@@ -12,10 +11,6 @@ import {
   Search,
   Check,
   Plus,
-  Trash2,
-  Sparkles,
-  ExternalLink,
-  Sliders,
   FolderSync,
 } from 'lucide-react'
 import '../styles/plugins.css'
