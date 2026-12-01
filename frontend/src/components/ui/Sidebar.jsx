@@ -1,13 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { LayoutAlignLeftIcon, LayoutAlignRightIcon } from '@hugeicons/core-free-icons'
 import {
-  Blocks,
   ChevronDown,
   ChevronRight,
   CircleHelp,
-  Database,
   Filter,
   Info,
   LogOut,
@@ -16,11 +12,14 @@ import {
   Pencil,
   Pin,
   PinOff,
-  Search,
   Settings,
-  SquarePen,
   Trash2,
 } from 'lucide-react'
+import DatabaseIcon from '../icons/Database.jsx'
+import PluginsIcon from '../icons/Plugins.jsx'
+import SearchIcon from '../icons/Search.jsx'
+import SidebarIcon from '../icons/Sidebar.jsx'
+import WrittingIcon from '../icons/Writting.jsx'
 import UserAvatar from './UserAvatar.jsx'
 
 export default function Sidebar({
@@ -91,7 +90,7 @@ export default function Sidebar({
             title="Open sidebar"
           >
             <img src="/butterflylogo.png" alt="Butterfly logo" className="rail-logo-img" />
-            <HugeiconsIcon icon={LayoutAlignRightIcon} size={18} className="rail-open-icon" />
+            <SidebarIcon size={18} className="rail-open-icon" style={{ transform: 'scaleX(-1)' }} />
           </button>
 
           <button
@@ -101,7 +100,7 @@ export default function Sidebar({
             aria-label={t('newChat') || 'New chat'}
             title={t('newChat') || 'New chat'}
           >
-            <SquarePen size={17} />
+            <WrittingIcon size={17} />
           </button>
 
           <button
@@ -111,7 +110,7 @@ export default function Sidebar({
             aria-label="Search chats"
             title="Search chats (Ctrl+K)"
           >
-            <Search size={17} />
+            <SearchIcon size={17} />
           </button>
 
           <button
@@ -121,7 +120,7 @@ export default function Sidebar({
             aria-label="Data Center"
             title="Data Center"
           >
-            <Database size={17} />
+            <DatabaseIcon size={17} />
           </button>
 
           <button
@@ -131,7 +130,7 @@ export default function Sidebar({
             aria-label={t('plugins') || 'Plugins'}
             title={t('plugins') || 'Plugins'}
           >
-            <Blocks size={17} />
+            <PluginsIcon size={17} />
           </button>
 
           <div
@@ -186,7 +185,7 @@ export default function Sidebar({
                 aria-label="Search chats"
                 title="Search chats (Ctrl+K)"
               >
-                <Search size={18} />
+                <SearchIcon size={18} />
               </button>
               <button
                 className="sidebar-toggle-btn"
@@ -195,7 +194,7 @@ export default function Sidebar({
                 aria-label="Collapse sidebar"
                 title="Collapse sidebar"
               >
-                <HugeiconsIcon icon={LayoutAlignLeftIcon} size={18} />
+                <SidebarIcon size={18} />
               </button>
             </div>
           </div>
@@ -206,14 +205,14 @@ export default function Sidebar({
               className={`history-btn new-chat-pill ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
               onClick={startNewChat}
             >
-              <SquarePen size={18} />
+              <WrittingIcon size={18} />
               <span>{t('newChat') || 'New chat'}</span>
             </button>
             <button type="button" className={`history-btn ${appView === 'data' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/data')}>
-              <Database size={18} /> <span>Data Center</span>
+              <DatabaseIcon size={18} /> <span>Data Center</span>
             </button>
             <button type="button" className={`history-btn ${appView === 'plugins' ? 'active' : ''}`} onClick={() => navigateFromSidebar('/chat/plugins')}>
-              <Blocks size={18} /> <span>{t('plugins') || 'Plugins'}</span>
+              <PluginsIcon size={18} /> <span>{t('plugins') || 'Plugins'}</span>
             </button>
           </div>
 

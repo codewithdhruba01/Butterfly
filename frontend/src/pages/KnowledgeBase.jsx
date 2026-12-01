@@ -14,6 +14,7 @@ import {
   Upload,
 } from 'lucide-react'
 import UploadProgress from '../components/UploadProgress.jsx'
+import GoogleDrive from '../components/icons/GoogleDrive.jsx'
 import { repairSourceMetadata } from '../lib/sourceMetadata.js'
 import '../styles/knowledgebase.css'
 import {
@@ -357,7 +358,7 @@ export default function KnowledgeBase({ onToast }) {
         <article className="panel connect-drive">
           <div className="connect-drive-center">
             <div className="connect-drive-icon-wrap" aria-hidden="true">
-              <img src="/icons/Gdrive.png" alt="Google Drive" className="connect-drive-icon" />
+              <GoogleDrive className="connect-drive-icon" width={56} height={56} aria-hidden="true" />
             </div>
 
             <h3 className="connect-drive-title">Connect Google Drive</h3>
