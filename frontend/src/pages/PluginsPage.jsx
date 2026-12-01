@@ -2,17 +2,17 @@ import { useState, useMemo } from 'react'
 import {
   Blocks,
   Globe,
-  Terminal,
-  Database,
-  Image,
-  LayoutGrid,
   GitBranch,
   Calculator,
   Search,
   Check,
   Plus,
-  FolderSync,
 } from 'lucide-react'
+import Canva from '../components/icons/Canva.jsx'
+import Codesandbox from '../components/icons/Codesandbox.jsx'
+import Figma from '../components/icons/Figma.jsx'
+import GoogleDrive from '../components/icons/GoogleDrive.jsx'
+import MySQL from '../components/icons/MySQL.jsx'
 import '../styles/plugins.css'
 
 const AVAILABLE_PLUGINS = [
@@ -20,7 +20,7 @@ const AVAILABLE_PLUGINS = [
     id: 'google-workspace',
     name: 'Google Workspace',
     category: 'productivity',
-    icon: FolderSync,
+    icon: GoogleDrive,
     iconColor: '#34a853',
     author: 'Google',
     description: 'Ground responses directly on your Google Docs, Sheets, and Slides in real-time.',
@@ -44,7 +44,7 @@ const AVAILABLE_PLUGINS = [
     id: 'code-sandbox',
     name: 'Code Sandbox',
     category: 'developer',
-    icon: Terminal,
+    icon: Codesandbox,
     iconColor: '#a855f7',
     author: 'Butterfly Dev',
     description: 'Execute Python, JavaScript, and shell scripts in an isolated secure execution environment.',
@@ -56,7 +56,7 @@ const AVAILABLE_PLUGINS = [
     id: 'database-studio',
     name: 'Database SQL Runner',
     category: 'developer',
-    icon: Database,
+    icon: MySQL,
     iconColor: '#06b6d4',
     author: 'DataStack',
     description: 'Inspect database schemas, query PostgreSQL, MySQL, and SQLite databases securely.',
@@ -68,7 +68,7 @@ const AVAILABLE_PLUGINS = [
     id: 'canva-assistant',
     name: 'Canva Creative Studio',
     category: 'ai',
-    icon: Image,
+    icon: Canva,
     iconColor: '#ec4899',
     author: 'Canva Partners',
     description: 'Design presentation assets, social media banners, and graphic templates directly from prompts.',
@@ -80,7 +80,7 @@ const AVAILABLE_PLUGINS = [
     id: 'figma-connect',
     name: 'Figma Connect',
     category: 'developer',
-    icon: LayoutGrid,
+    icon: Figma,
     iconColor: '#f97316',
     author: 'Figma',
     description: 'Inspect design frames, map component tokens, and convert design specs into clean code.',
@@ -288,7 +288,7 @@ export default function PluginsPage({ onToast }) {
               >
                 <div className="plugin-card-header">
                   <div className="plugin-card-icon-wrap" style={{ color: plugin.iconColor }}>
-                    <Icon size={22} />
+                    <Icon width={22} height={22} aria-hidden="true" />
                   </div>
                   <div className="plugin-card-title-group">
                     <div className="plugin-card-headline">

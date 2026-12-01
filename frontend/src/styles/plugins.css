@@ -161,41 +161,52 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #1e1f20;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 18px;
-  padding: 20px;
-  transition: all 160ms ease;
-  min-height: 190px;
+  background-color: #0E0E0E;
+  background-image: none;
+  border: 1px solid #2c2d33;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c;
+  padding: 26px;
+  min-height: 208px;
+  box-sizing: border-box;
+  transition: none;
 }
 
 .plugin-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  border-color: #2c2d33;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c;
+  transform: none;
 }
 
 .plugin-card.is-installed {
-  background: #1c1d1f;
-  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #0E0E0E;
+  border-color: #2c2d33;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c;
 }
 
 .plugin-card-header {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .plugin-card-icon-wrap {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
+  background: #18181b;
+  border: 1px solid #27272a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.plugin-card-icon-wrap svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .plugin-card-title-group {
@@ -211,36 +222,39 @@
 
 .plugin-card-headline h4 {
   margin: 0;
-  font-size: 0.95rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.02rem;
   font-weight: 600;
   color: #ffffff;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .plugin-card-badge {
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #e3e3e3;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 9999px;
+  background: #151518;
+  border: 1px solid #242428;
+  color: #8c8c94;
   flex-shrink: 0;
 }
 
 .plugin-card-author {
   display: block;
-  font-size: 0.74rem;
-  color: #8e8e93;
-  margin-top: 2px;
+  font-size: 0.76rem;
+  color: #8c8c94;
+  margin-top: 3px;
 }
 
 .plugin-card-description {
-  font-size: 0.84rem;
-  color: #9aa0a6;
-  line-height: 1.45;
-  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: #8c8c94;
+  line-height: 1.48;
+  margin: 0 0 18px;
   flex: 1;
 }
 
@@ -248,23 +262,24 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 14px;
+  border-top: 1px solid #1c1c1f;
 }
 
 .plugin-card-downloads {
-  font-size: 0.75rem;
-  color: #636366;
+  font-size: 0.74rem;
+  color: #71717a;
 }
 
 .plugin-action-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-size: 0.80rem;
-  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
   border: none;
   cursor: pointer;
   transition: all 140ms ease;
@@ -273,30 +288,33 @@
 .plugin-action-btn.install {
   background: #ffffff;
   color: #000000;
-  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
 }
 
 .plugin-action-btn.install:hover {
-  background: #e5e5e5;
+  background: #f0f0f0;
 }
 
 .plugin-action-btn.installed {
-  background: rgba(255, 255, 255, 0.08);
-  color: #c4c7c5;
+  background: transparent;
+  color: #efede8;
+  border: 1px solid #38383e;
 }
 
 .plugin-action-btn.installed:hover {
-  background: rgba(239, 68, 68, 0.15);
-  color: #f87171;
+  background: rgba(255, 107, 107, 0.1);
+  color: #ff6b6b;
+  border-color: rgba(255, 107, 107, 0.35);
 }
 
 .plugins-empty-state {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 64px 20px;
-  background: #1a1a1c;
-  border-radius: 18px;
-  border: 1px dashed rgba(255, 255, 255, 0.1);
+  padding: 64px 26px;
+  background-color: #0E0E0E;
+  border: 1px solid #2c2d33;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 6px #171717, inset 0 0 0 7px #28282c;
 }
 
 .plugins-empty-icon {
