@@ -55,27 +55,27 @@ export default function ContextSection() {
 
           <svg
             className="context-tree-svg"
-            viewBox="0 0 1120 72"
+            viewBox="0 0 1120 96"
             preserveAspectRatio="none"
           >
-            {/* Outer left branch -> Card 1 center (134) */}
+            {/* Outer left branch (6px above logo center) -> Card 1 center (134) */}
             <path
-              d="M532 0 H150 Q134 0 134 16 V72"
+              d="M532 22 H150 Q134 22 134 38 V96"
               className="context-branch-path"
             />
-            {/* Inner left branch -> Card 2 center (418) */}
+            {/* Inner left branch (6px below logo center) -> Card 2 center (418) */}
             <path
-              d="M532 0 H434 Q418 0 418 16 V72"
+              d="M532 34 H434 Q418 34 418 50 V96"
               className="context-branch-path"
             />
-            {/* Inner right branch -> Card 3 center (702) */}
+            {/* Inner right branch (6px below logo center) -> Card 3 center (702) */}
             <path
-              d="M588 0 H686 Q702 0 702 16 V72"
+              d="M588 34 H686 Q702 34 702 50 V96"
               className="context-branch-path"
             />
-            {/* Outer right branch -> Card 4 center (986) */}
+            {/* Outer right branch (6px above logo center) -> Card 4 center (986) */}
             <path
-              d="M588 0 H970 Q986 0 986 16 V72"
+              d="M588 22 H970 Q986 22 986 38 V96"
               className="context-branch-path"
             />
           </svg>
