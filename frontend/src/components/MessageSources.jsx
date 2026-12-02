@@ -1,37 +1,59 @@
 import React from 'react'
-import { ChevronDown, Database } from 'lucide-react'
-import { formatDisplayUrl, getSourceWebUrl } from '../lib/sourceMetadata.js'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { getSourceDisplayInfo } from '../lib/sourceMetadata.js'
 
-function SourceListCard({ items, messageId, hoveredCitation, className = '' }) {
+function SourceAvatarStack({ sources, maxItems = 4 }) {
+  const visible = sources.slice(0, maxItems)
   return (
-    <div className={`source-list-card ${className}`.trim()}>
+    <span className="source-avatar-stack" aria-hidden="true">
+      {visible.map((source, idx) => {
+        const info = getSourceDisplayInfo(source, idx + 1)
+        return (
+          <span key={`avatar-${info.index}-${idx}`} className="source-avatar-dot">
+            {info.initial}
+          </span>
+        )
+      })}
+    </span>
+  )
+}
+
+function SourceListCard({ items, messageId, hoveredCitation }) {
+  return (
+    <div className="source-list-card">
       <ol className="source-list">
         {items.map((source, sourceIndex) => {
-          const index = Number(source.index || sourceIndex + 1)
+          const info = getSourceDisplayInfo(source, sourceIndex + 1)
           const highlighted = hoveredCitation?.messageId === messageId
-            && Number(hoveredCitation.sourceIndex) === index
-          const webUrl = getSourceWebUrl(source)
-          const cardLink = source.link || webUrl
-          const displayTitle = source.title || (webUrl ? formatDisplayUrl(webUrl) : source.source)
+            && Number(hoveredCitation.sourceIndex) === info.index
 
           return (
             <li
-              key={`${messageId}-${index}`}
+              key={`${messageId}-${info.index}`}
               className={`source-list-row ${highlighted ? 'highlighted' : ''}`}
             >
-              <strong className="source-list-index">[{index}]</strong>
-              {cardLink ? (
+              <span className="source-list-index">{info.index}</span>
+              <span className="source-list-badge" aria-hidden="true">{info.initial}</span>
+
+              {info.cardLink ? (
                 <a
-                  href={cardLink}
+                  href={info.cardLink}
                   target="_blank"
                   rel="noreferrer"
                   className="source-list-link"
-                  title={webUrl || displayTitle}
+                  title={info.webUrl || info.title}
                 >
-                  {displayTitle}
+                  <span className="source-list-name">{info.title}</span>
+                  <span className="source-list-domain">
+                    <span>{info.subtitle}</span>
+                    <ArrowUpRight size={13} strokeWidth={1.9} aria-hidden="true" />
+                  </span>
                 </a>
               ) : (
-                <span className="source-list-title">{displayTitle}</span>
+                <div className="source-list-static">
+                  <span className="source-list-name">{info.title}</span>
+                  <span className="source-list-domain">{info.subtitle}</span>
+                </div>
               )}
             </li>
           )
@@ -44,41 +66,27 @@ function SourceListCard({ items, messageId, hoveredCitation, className = '' }) {
 export default function MessageSources({
   message,
   expanded = false,
-  hovered = false,
   hoveredCitation = null,
   onToggle,
-  onHoverChange,
 }) {
   const sources = Array.isArray(message?.sources) ? message.sources : []
   if (sources.length === 0) return null
 
+  const label = `${sources.length} ${sources.length === 1 ? 'source' : 'sources'}`
+
   return (
     <div className="message-sources">
-      <div
-        className="source-trigger-wrap"
-        onMouseEnter={() => onHoverChange?.(message.id)}
-        onMouseLeave={() => onHoverChange?.(null)}
+      <button
+        type="button"
+        className={`source-trigger ${expanded ? 'open' : ''}`}
+        onClick={() => onToggle?.(message.id)}
+        aria-expanded={expanded}
+        aria-label={label}
       >
-        <button
-          type="button"
-          className={`source-trigger ${expanded ? 'open' : ''}`}
-          onClick={() => onToggle?.(message.id)}
-          aria-expanded={expanded}
-        >
-          <Database size={14} aria-hidden="true" />
-          <span>Used {sources.length} {sources.length === 1 ? 'source' : 'sources'}</span>
-          <ChevronDown size={14} className="source-trigger-chevron" aria-hidden="true" />
-        </button>
-
-        {hovered && !expanded && (
-          <SourceListCard
-            items={sources.slice(0, 5)}
-            messageId={message.id}
-            hoveredCitation={hoveredCitation}
-            className="source-hover-preview"
-          />
-        )}
-      </div>
+        <SourceAvatarStack sources={sources} />
+        <span className="source-trigger-label">{label}</span>
+        <ChevronDown size={14} className="source-trigger-chevron" aria-hidden="true" />
+      </button>
 
       {expanded && (
         <SourceListCard

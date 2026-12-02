@@ -56,6 +56,7 @@ import ResponseActions from '../components/ResponseActions.jsx'
 import KnowledgeBase from './KnowledgeBase.jsx'
 import Sidebar from '../components/ui/Sidebar.jsx'
 import ChatSearchModal, { parseThreadTimestamp } from '../components/ChatSearchModal.jsx'
+import InlineCitation from '../components/InlineCitation.jsx'
 import MessageSources from '../components/MessageSources.jsx'
 import UserMessageMeta from '../components/ui/UserMessageMeta.jsx'
 
@@ -189,45 +190,48 @@ export default function Chat({ user, onUserChange, onToast }) {
 
   function renderInlineText(text, keyPrefix, message) {
     const value = String(text || '')
-    const citationRegex = /\[(\d+)\]/g
+    const clusterRegex = /(\[\d+(?:\s*,\s*\d+)*\](?:\s*,?\s*\[\d+(?:\s*,\s*\d+)*\])*)/g
     const nodes = []
     let lastIndex = 0
     let match
     let counter = 0
 
-    while ((match = citationRegex.exec(value)) !== null) {
+    while ((match = clusterRegex.exec(value)) !== null) {
       const before = value.slice(lastIndex, match.index)
       if (before) {
         nodes.push(...renderBoldText(before, `${keyPrefix}-b-${counter}`))
       }
 
-      const citationIndex = Number(match[1])
-      const hasSource = Array.isArray(message?.sources)
-        && message.sources.some((source) => Number(source.index) === citationIndex)
+      const rawCluster = match[0]
+      const indexMatches = (rawCluster.match(/\d+/g) || []).map((num) => Number(num))
+      const resolvedSources = []
+      const seenIndices = new Set()
 
-      if (hasSource) {
-        nodes.push(
-          <button
-            key={`${keyPrefix}-c-${counter}`}
-            className="citation-ref"
-            onMouseEnter={() => {
-              if (localStorage.getItem('butterfly_citation_previews') !== 'false') {
-                setHoveredCitation({ messageId: message.id, sourceIndex: citationIndex })
-              }
-            }}
-            onMouseLeave={() => setHoveredCitation(null)}
-            onFocus={() => setHoveredCitation({ messageId: message.id, sourceIndex: citationIndex })}
-            onBlur={() => setHoveredCitation(null)}
-            type="button"
-          >
-            [{citationIndex}]
-          </button>,
-        )
-      } else {
-        nodes.push(<span key={`${keyPrefix}-c-${counter}`}>{match[0]}</span>)
+      for (const citationIndex of indexMatches) {
+        if (seenIndices.has(citationIndex)) continue
+        const found = Array.isArray(message?.sources)
+          ? message.sources.find((source) => Number(source.index) === citationIndex)
+          : null
+        if (found) {
+          seenIndices.add(citationIndex)
+          resolvedSources.push(found)
+        }
       }
 
-      lastIndex = match.index + match[0].length
+      if (resolvedSources.length > 0) {
+        nodes.push(
+          <InlineCitation
+            key={`${keyPrefix}-c-${counter}`}
+            sources={resolvedSources}
+            messageId={message.id}
+            onHoverCitation={setHoveredCitation}
+          />,
+        )
+      } else {
+        nodes.push(<span key={`${keyPrefix}-c-${counter}`}>{rawCluster}</span>)
+      }
+
+      lastIndex = match.index + rawCluster.length
       counter += 1
     }
 
@@ -617,7 +621,6 @@ export default function Chat({ user, onUserChange, onToast }) {
   const [error, setError] = useState('')
   const [hoveredCitation, setHoveredCitation] = useState(null)
   const [expandedSourceMessages, setExpandedSourceMessages] = useState(new Set())
-  const [hoveredSourceMessage, setHoveredSourceMessage] = useState(null)
   const [indexedSources, setIndexedSources] = useState([])
   const [sourcesLoading, setSourcesLoading] = useState(false)
   const [sourcesUnindexing, setSourcesUnindexing] = useState(false)
@@ -1594,16 +1597,6 @@ export default function Chat({ user, onUserChange, onToast }) {
                       {message.activity && (
                         <RetrievalActivity activity={message.activity} />
                       )}
-                      {!message.activity && Array.isArray(message.sources) && message.sources.length > 0 && (
-                        <MessageSources
-                          message={message}
-                          expanded={expandedSourceMessages.has(message.id)}
-                          hovered={hoveredSourceMessage === message.id}
-                          hoveredCitation={hoveredCitation}
-                          onToggle={toggleMessageSources}
-                          onHoverChange={setHoveredSourceMessage}
-                        />
-                      )}
 
                       <div className="bubble">
                         {renderAssistantText(message.text, message)}
@@ -1617,6 +1610,15 @@ export default function Chat({ user, onUserChange, onToast }) {
                           <span className="response-interrupted" role="status">Response interrupted</span>
                         )}
                       </div>
+
+                      {!message.activity && Array.isArray(message.sources) && message.sources.length > 0 && (
+                        <MessageSources
+                          message={message}
+                          expanded={expandedSourceMessages.has(message.id)}
+                          hoveredCitation={hoveredCitation}
+                          onToggle={toggleMessageSources}
+                        />
+                      )}
 
                       {!message.streaming && message.text && (
                         <ResponseActions

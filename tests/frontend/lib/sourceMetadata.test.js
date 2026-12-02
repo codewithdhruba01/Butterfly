@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatDisplayUrl, getSourceWebUrl } from '../../../frontend/src/lib/sourceMetadata.js'
+import { formatDisplayUrl, getSourceDisplayInfo, getSourceWebUrl } from '../../../frontend/src/lib/sourceMetadata.js'
 
 describe('sourceMetadata web URL helpers', () => {
   it('extracts http/https URLs from link, url, or source while ignoring file names', () => {
@@ -11,5 +11,30 @@ describe('sourceMetadata web URL helpers', () => {
   it('formats URLs concisely for display', () => {
     expect(formatDisplayUrl('https://www.example.com/docs/rag/')).toBe('example.com/docs/rag')
     expect(formatDisplayUrl('https://wikipedia.org/')).toBe('wikipedia.org')
+  })
+
+  it('builds consistent display metadata for web and file sources', () => {
+    const webInfo = getSourceDisplayInfo({
+      index: 1,
+      type: 'web',
+      title: 'Great animations',
+      link: 'https://www.emilkowal.ski/ui/great-animations',
+      text: 'Excerpt line',
+    })
+    expect(webInfo.initial).toBe('E')
+    expect(webInfo.chipLabel).toBe('emilkowal.ski')
+    expect(webInfo.subtitle).toBe('emilkowal.ski')
+    expect(webInfo.excerpt).toBe('Excerpt line')
+
+    const fileInfo = getSourceDisplayInfo({
+      index: 2,
+      type: 'file',
+      title: 'Architecture.pdf',
+      source: 'Architecture.pdf',
+    })
+    expect(fileInfo.initial).toBe('A')
+    expect(fileInfo.chipLabel).toBe('Architecture.pdf')
+    expect(fileInfo.subtitle).toBe('Document')
+    expect(fileInfo.cardLink).toBe('')
   })
 })

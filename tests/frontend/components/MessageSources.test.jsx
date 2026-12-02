@@ -37,47 +37,37 @@ const sampleMessage = {
 }
 
 describe('MessageSources', () => {
-  it('renders Used N sources trigger cleanly without extra URL chips', () => {
+  it('renders borderless pill trigger with overlapping initial circles and N sources count', () => {
     const onToggle = vi.fn()
-    render(<MessageSources message={sampleMessage} onToggle={onToggle} />)
+    const { container } = render(<MessageSources message={sampleMessage} onToggle={onToggle} />)
 
-    expect(screen.getByText('Used 6 sources')).toBeTruthy()
+    expect(screen.getByText('6 sources')).toBeTruthy()
+    const dots = container.querySelectorAll('.source-avatar-dot')
+    expect(dots).toHaveLength(4)
+    expect([...dots].map((dot) => dot.textContent)).toEqual(['F', 'L', 'S', 'S'])
     expect(screen.queryByRole('link')).toBeNull()
+    expect(container.querySelector('.source-hover-preview')).toBeNull()
 
-    fireEvent.click(screen.getByRole('button', { name: /Used 6 sources/i }))
+    fireEvent.click(screen.getByRole('button', { name: /6 sources/i }))
     expect(onToggle).toHaveBeenCalledWith('msg-1')
   })
 
-  it('renders up to 5 numbered sources in the same card design on hover', () => {
-    const { container } = render(<MessageSources message={sampleMessage} hovered />)
-
-    const hoverCard = container.querySelector('.source-list-card.source-hover-preview')
-    expect(hoverCard).toBeTruthy()
-    expect(hoverCard.querySelectorAll('.source-list-row')).toHaveLength(5)
-    expect(screen.getByText('[1]')).toBeTruthy()
-    expect(screen.getByText('[5]')).toBeTruthy()
-    expect(screen.queryByText('[6]')).toBeNull()
-    expect(screen.queryByText('Source Six')).toBeNull()
-    expect(screen.queryByText('FastAPI is a modern web framework.')).toBeNull()
-  })
-
-  it('renders all numbered sources in a single card with iconless title links on click', () => {
+  it('renders all numbered sources with monogram badge, title, and domain arrow when expanded', () => {
     const { container } = render(<MessageSources message={sampleMessage} expanded />)
 
     expect(container.querySelectorAll('.source-list-card')).toHaveLength(1)
     expect(container.querySelectorAll('.source-list-row')).toHaveLength(6)
-    expect(screen.getByText('[1]')).toBeTruthy()
-    expect(screen.getByText('[6]')).toBeTruthy()
+    expect(screen.getByText('1')).toBeTruthy()
+    expect(screen.getByText('6')).toBeTruthy()
 
     const links = screen.getAllByRole('link')
     expect(links).toHaveLength(1)
-    expect(links[0].textContent).toBe('FastAPI Docs')
     expect(links[0].getAttribute('href')).toBe('https://fastapi.tiangolo.com/tutorial/')
-    expect(links[0].querySelector('svg')).toBeNull()
+    expect(links[0].querySelector('.source-list-name')?.textContent).toBe('FastAPI Docs')
+    expect(links[0].querySelector('.source-list-domain span')?.textContent).toBe('fastapi.tiangolo.com')
+    expect(links[0].querySelector('svg')).toBeTruthy()
 
     expect(screen.getByText('local-notes.pdf')).toBeTruthy()
     expect(screen.queryByText('FastAPI is a modern web framework.')).toBeNull()
-    expect(screen.queryByText('Internal architecture note.')).toBeNull()
-    expect(screen.queryByText(/Relevance:/)).toBeNull()
   })
 })

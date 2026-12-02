@@ -52,3 +52,32 @@ export function formatDisplayUrl(rawUrl) {
     return value.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/+$/, '')
   }
 }
+
+export function getSourceDisplayInfo(source, fallbackIndex = 1) {
+  const safe = repairSourceMetadata(source) || {}
+  const index = Number(safe.index || fallbackIndex)
+  const webUrl = getSourceWebUrl(safe)
+  const cardLink = safe.link || webUrl || ''
+  const host = webUrl ? formatDisplayUrl(webUrl).split('/')[0] : ''
+  const rawName = String(safe.title || safe.source || '').trim()
+  const fileName = rawName ? rawName.split(/[\\/]/).pop() : ''
+  const title = rawName || (webUrl ? formatDisplayUrl(webUrl) : `Source ${index}`)
+  const fullLabel = host || fileName || title
+  const chipLabel = fullLabel.length > 24 ? `${fullLabel.slice(0, 21)}...` : fullLabel
+  const initialMatch = fullLabel.toUpperCase().match(/[A-Z0-9]/)
+  const initial = initialMatch ? initialMatch[0] : 'S'
+  const subtitle = host || (String(safe.type || '').toLowerCase() === 'drive' ? 'Google Drive' : 'Document')
+  const excerpt = String(safe.preview || safe.text || '').replace(/\s+/g, ' ').trim()
+
+  return {
+    index,
+    webUrl,
+    cardLink,
+    host,
+    title,
+    chipLabel,
+    initial,
+    subtitle,
+    excerpt,
+  }
+}
