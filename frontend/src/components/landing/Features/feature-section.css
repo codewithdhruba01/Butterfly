@@ -1,99 +1,419 @@
-/* Feature Section Showcase - Workflow */
+/* ==========================================================================
+   Feature Section Showcase — Monochrome Architecture Reference Layout
+   ========================================================================== */
+
 .feature-showcase-section {
   width: 100%;
+  max-width: 100%;
+  margin: 0;
   background-color: #131314;
-  padding: 24px 20px 20px;
+  background-image: radial-gradient(
+    ellipse 52% 62% at 38% 58%,
+    rgba(255, 255, 255, 0.03) 0%,
+    rgba(255, 255, 255, 0.01) 45%,
+    transparent 74%
+  );
+  padding: clamp(64px, 8vw, 108px) clamp(20px, 4vw, 48px) clamp(48px, 6.5vw, 84px);
   position: relative;
   overflow: hidden;
-  color: #ededed;
+  color: #ffffff;
   box-sizing: border-box;
 }
 
-/* Width matches services-container (max-width: 980px) */
-.feature-showcase-inner {
-  max-width: 980px;
-  width: 100%;
+.feature-stage {
+  width: min(1120px, 100%);
   margin: 0 auto;
   position: relative;
 }
 
-.feature-header {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto 36px;
+.feature-stage-title {
+  margin: 0 0 clamp(36px, 5vw, 54px);
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 4.1vw, 3.15rem);
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+  text-align: left;
+  text-wrap: balance;
 }
 
-.feature-showcase-section .feature-header h2,
-.feature-showcase-section .section-head-light h2,
-.feature-header h2 {
-  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-weight: 600 !important;
-  font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.025em !important;
-  color: #ffffff !important;
-  margin: 0 0 4px !important;
-  text-transform: none !important;
-  text-shadow: none !important;
+/* Main Split Grid: Overlapping Mockups + Right Editorial Column */
+.feature-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(240px, 0.72fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
 }
 
-.feature-header p {
-  color: #a1a1aa !important;
-  font-size: clamp(0.9rem, 1.2vw, 0.98rem) !important;
-  line-height: 1.6 !important;
-  margin: 0 auto !important;
-  max-width: 580px !important;
-}
-
-.feature-image-card {
-  width: 100%;
+/* Left Cluster: Back Doc Card + Overlapping Front AI Chat Window */
+.feature-mockup-cluster {
   position: relative;
-  border-radius: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  padding-top: 28px;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Back Document Card */
+.feature-back-doc {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  position: relative;
+  width: min(400px, 66%);
+  min-height: 336px;
+  margin-top: 56px;
+  padding: 58px 28px 36px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0d0d0f 0%, #101012 68%, #131314 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.feature-doc-cube {
+  position: absolute;
+  top: -32px;
+  left: 34px;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.9));
+}
+
+.feature-back-doc-title {
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.38rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.34);
+  line-height: 1.2;
+}
+
+/* Front Overlapping Chat Window */
+.feature-chat-window {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  position: relative;
+  width: min(432px, 70%);
+  margin-top: 0;
+  border-radius: 12px;
+  background: #0c0c0e;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: none;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
-  border: none !important;
-  background: transparent;
-  box-shadow: none !important;
-  user-select: none;
-  -webkit-user-select: none;
+  z-index: 3;
+  box-sizing: border-box;
 }
 
-.feature-showcase-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  border-radius: 20px;
-  border: none !important;
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  -webkit-user-drag: none;
-  user-drag: none;
+.feature-chat-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  color: #a1a1aa;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.feature-chat-thread-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #d4d4d8;
+}
+
+.feature-chat-win-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #a1a1aa;
+}
+
+.feature-chat-body {
+  padding: 12px 18px 20px;
+}
+
+.feature-chat-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.1);
+}
+
+.feature-chat-avatar-logo {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+
+.feature-chat-greeting {
+  margin: 0 0 16px;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.feature-chat-suggestions {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.feature-chat-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d4d4d8;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.feature-chat-suggestion-item svg {
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.feature-chat-composer {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #08080a;
+  padding: 10px 12px 26px;
+}
+
+.feature-chat-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+
+.feature-composer-at {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  font-size: 0.72rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.feature-composer-file-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0c0c0e;
+  color: #d4d4d8;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+.feature-composer-placeholder {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.34);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* Smooth section-color bottom vignette matching reference image */
+.feature-chat-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(to bottom, transparent 0%, #131314 100%);
   pointer-events: none;
-  transform: none !important;
-  transition: none !important;
 }
 
-@media (max-width: 768px) {
+.feature-cluster-bottom-fade {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: 0;
+  height: 82px;
+  background: linear-gradient(to bottom, transparent 0%, #131314 92%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Right Column: Editorial Lead + Features List */
+.feature-aside-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding-bottom: 20px;
+}
+
+.feature-aside-lead {
+  margin: 0 0 28px;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #9ca3af;
+  max-width: 28ch;
+  text-wrap: pretty;
+}
+
+.feature-aside-lead strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.feature-aside-list-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.feature-aside-label {
+  margin: 0 0 10px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #9ca3af;
+  letter-spacing: -0.01em;
+}
+
+.feature-aside-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #f4f4f5;
+  letter-spacing: -0.01em;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .feature-stage-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .feature-mockup-cluster {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .feature-aside-copy {
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 620px) {
   .feature-showcase-section {
-    padding: 20px 16px 20px;
+    padding: 52px 16px 48px;
   }
 
-  .feature-header {
-    margin-bottom: 24px;
+  .feature-stage-title {
+    margin-bottom: 30px;
   }
 
-  .feature-showcase-section .feature-header h2,
-  .feature-header h2 {
-    font-size: clamp(1.8rem, 3.2vw, 2.4rem) !important;
+  .feature-mockup-cluster {
+    padding-top: 24px;
   }
 
-  .feature-image-card {
-    border-radius: 14px;
+  .feature-back-doc {
+    width: 84%;
+    min-height: 180px;
+    margin-top: 26px;
+    padding: 40px 20px 28px;
   }
 
-  .feature-showcase-img {
-    border-radius: 14px;
+  .feature-doc-cube {
+    top: -24px;
+    left: 20px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .feature-doc-cube svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .feature-back-doc-title {
+    font-size: 1.08rem;
+  }
+
+  .feature-chat-window {
+    width: 90%;
+    margin-top: 108px;
+  }
+
+  .feature-chat-body {
+    padding: 10px 14px 16px;
+  }
+
+  .feature-chat-greeting {
+    font-size: 1.05rem;
+  }
+
+  .feature-cluster-bottom-fade {
+    height: 48px;
+  }
+}
+
+@media (forced-colors: active) {
+  .feature-back-doc,
+  .feature-doc-cube,
+  .feature-chat-window,
+  .feature-chat-composer,
+  .feature-composer-at,
+  .feature-composer-file-chip {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .feature-chat-bottom-fade,
+  .feature-cluster-bottom-fade {
+    display: none;
   }
 }
