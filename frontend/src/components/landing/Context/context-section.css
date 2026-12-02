@@ -1,0 +1,478 @@
+/* ==========================================================================
+   Context Section — Architectural Hub & 4-Card Branch Layout
+   ========================================================================== */
+
+.context-section {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  background-color: #131314;
+  padding: clamp(56px, 7.5vw, 96px) clamp(20px, 4vw, 48px) clamp(64px, 8vw, 104px);
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.context-inner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Top-Left Scribble & Heading */
+.context-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: clamp(32px, 5vw, 52px);
+}
+
+.context-scribble {
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 18px;
+  display: block;
+}
+
+.context-title {
+  margin: 0;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-wrap: balance;
+}
+
+/* Diagram Wrapper */
+.context-diagram {
+  position: relative;
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Centered Hub Badge */
+.context-hub-row {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+.context-hub-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #1a1a1e;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.context-hub-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* Dashed Tree Connector SVG */
+.context-tree-svg {
+  display: block;
+  width: 100%;
+  height: 70px;
+  margin-top: -28px;
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.context-branch-path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 4;
+}
+
+/* 4-Card Horizontal Row */
+.context-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Shared Mini Window Card Frame */
+.context-win-card {
+  min-height: 256px;
+  border-radius: 14px;
+  background: #0c0c0e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition:
+    border-color 0.22s ease,
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.context-win-card:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+
+/* Window Title Bar */
+.context-win-bar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: 11px 12px 8px;
+  flex-shrink: 0;
+}
+
+.context-win-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.context-win-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.context-win-title {
+  text-align: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card 1: Butterfly Chat */
+.context-card-chat-body {
+  position: relative;
+  flex: 1;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.context-chat-glow {
+  position: absolute;
+  inset: auto 10px 8px 10px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 75% 75% at 50% 60%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    transparent 80%
+  );
+  filter: blur(14px);
+  pointer-events: none;
+}
+
+.context-chat-prompt-box {
+  position: relative;
+  z-index: 1;
+  border-radius: 11px;
+  background: #141417;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 11px 11px 9px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+.context-chat-placeholder {
+  margin: 0 0 18px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.68rem;
+  color: #a1a1aa;
+  line-height: 1.35;
+}
+
+.context-chat-prompt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.context-chat-mini-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #a1a1aa;
+}
+
+.context-send-square {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #09090b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.context-send-square.is-muted {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Card 2: Actual RAG Pipeline System Diagram */
+.context-card-rag-body {
+  flex: 1;
+  padding: 10px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.context-rag-node {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #131317;
+  color: #e4e4e7;
+  box-sizing: border-box;
+}
+
+.context-rag-node.is-entry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 11px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.context-rag-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.context-rag-connector {
+  width: 100%;
+  height: 16px;
+  display: block;
+  overflow: visible;
+}
+
+.context-rag-connector.is-short {
+  height: 11px;
+}
+
+.context-rag-connector path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.2;
+}
+
+.context-rag-split {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.context-rag-node.is-branch {
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.context-rag-node.is-branch strong {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.context-rag-node.is-branch span {
+  font-size: 0.59rem;
+  color: #a1a1aa;
+  line-height: 1.15;
+}
+
+.context-rag-node.is-rerank {
+  width: 100%;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #17171c;
+  border-color: rgba(255, 255, 255, 0.22);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #f4f4f5;
+}
+
+.context-rag-arrow {
+  color: #a1a1aa;
+}
+
+.context-rag-output {
+  width: 100%;
+  padding: 6px 8px 6px 11px;
+  border-radius: 9px;
+  background: #141417;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.context-rag-output-text {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.context-rag-sse-badge {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #09090b;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+/* Card 3: Knowledge Base — Database Retrieval Flow */
+.context-card-kb-body {
+  flex: 1;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.context-kb-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #131317;
+  color: #f4f4f5;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 500;
+}
+
+.context-kb-lock-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.context-kb-scope-badge {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 960px) {
+  .context-tree-svg {
+    display: none;
+  }
+
+  .context-hub-row {
+    margin-bottom: 24px;
+  }
+
+  .context-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .context-section {
+    padding: 48px 16px 56px;
+  }
+
+  .context-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .context-win-card {
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-win-card {
+    transition: none;
+  }
+
+  .context-win-card:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .context-hub-badge,
+  .context-win-card,
+  .context-chat-prompt-box,
+  .context-rag-node,
+  .context-rag-output,
+  .context-kb-scope-pill,
+  .context-kb-scope-badge {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .context-chat-glow {
+    display: none;
+  }
+}

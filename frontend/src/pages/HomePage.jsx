@@ -3,6 +3,7 @@ import useHomepageReveal from '../lib/useHomepageReveal.js'
 import HeroSection from '../components/landing/Hero/HeroSection.jsx'
 import ServicesSection from '../components/landing/Services/ServicesSection.jsx'
 import FeatureSection from '../components/landing/Features/FeatureSection.jsx'
+import ContextSection from '../components/landing/Context/ContextSection.jsx'
 import FrequentlyAskedQuestions from '../components/landing/FAQ/FrequentlyAskedQuestions.jsx'
 import IntegrationCTA from '../components/landing/CTA/IntegrationCTA.jsx'
 import Footer from '../layout/Footer.jsx'
@@ -22,13 +23,16 @@ export default function HomePage() {
       {/* 3. Feature Section */}
       <FeatureSection />
 
-      {/* 4. Frequently Asked Questions */}
+      {/* 4. Context Layer Section */}
+      <ContextSection />
+
+      {/* 5. Frequently Asked Questions */}
       <FrequentlyAskedQuestions />
 
-      {/* 5. Final CTA - Integration */}
+      {/* 6. Final CTA - Integration */}
       <IntegrationCTA />
 
-      {/* 6. Footer */}
+      {/* 7. Footer */}
       <Footer />
     </div>
   )
