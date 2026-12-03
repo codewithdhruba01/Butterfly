@@ -44,8 +44,12 @@ TOKEN_PATH = Path(__file__).parent.parent / "token.json"
 SUPPORTED_MIME_TYPES = {
     "application/pdf": "pdf",
     "text/plain": "txt",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation": "pptx",
+    "application/vnd.ms-powerpoint": "ppt",
     # Google Docs → export as plain text
     "application/vnd.google-apps.document": "gdoc",
+    # Google Slides → export as PPTX
+    "application/vnd.google-apps.presentation": "gslides",
     "image/png": "png",
     "image/jpeg": "jpg",
     "image/webp": "webp",
@@ -288,9 +292,14 @@ def list_drive_files(creds: Credentials) -> List[dict]:
 
 
 def _download_file(service, file_id: str, mime_type: str) -> bytes:
-    """Download raw file bytes; for Google Docs export as plain text."""
+    """Download raw file bytes; export Google Docs/Slides to standard formats."""
     if mime_type == "application/vnd.google-apps.document":
         req = service.files().export_media(fileId=file_id, mimeType="text/plain")
+    elif mime_type == "application/vnd.google-apps.presentation":
+        req = service.files().export_media(
+            fileId=file_id,
+            mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        )
     else:
         req = service.files().get_media(fileId=file_id)
 
@@ -349,12 +358,21 @@ def load_documents_from_drive(creds: Credentials, file_ids: List[str] | None = N
                             },
                         )
                     )
-            elif mime == "application/pdf":
+            elif mime in {
+                "application/pdf",
+                "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                "application/vnd.ms-powerpoint",
+                "application/vnd.google-apps.presentation",
+            }:
                 from src.ingest import load_uploaded_file
 
-                # Use load_uploaded_file so scanned PDF pages automatically fallback to Gemini Vision OCR
-                pdf_docs = load_uploaded_file(name, raw_bytes)
-                for doc in pdf_docs:
+                upload_name = (
+                    f"{name}.pptx"
+                    if mime == "application/vnd.google-apps.presentation" and not name.lower().endswith((".ppt", ".pptx"))
+                    else name
+                )
+                parsed_docs = load_uploaded_file(upload_name, raw_bytes)
+                for doc in parsed_docs:
                     meta = dict(doc.metadata or {})
                     meta["source"] = f"drive://{name}"
                     meta["source_type"] = "drive"

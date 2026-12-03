@@ -36,5 +36,15 @@ describe('sourceMetadata web URL helpers', () => {
     expect(fileInfo.chipLabel).toBe('Architecture.pdf')
     expect(fileInfo.subtitle).toBe('Document')
     expect(fileInfo.cardLink).toBe('')
+
+    const pptInfo = getSourceDisplayInfo({
+      index: 3,
+      type: 'file',
+      title: 'QuarterlyDeck.pptx',
+      source: 'QuarterlyDeck.pptx',
+    })
+    expect(pptInfo.initial).toBe('Q')
+    expect(pptInfo.chipLabel).toBe('QuarterlyDeck.pptx')
+    expect(pptInfo.subtitle).toBe('Presentation')
   })
 })

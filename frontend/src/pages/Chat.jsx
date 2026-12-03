@@ -925,6 +925,7 @@ export default function Chat({ user, onUserChange, onToast }) {
     const t = String(type || '').toLowerCase()
     if (t.includes('pdf')) return 'PDF document'
     if (t.includes('docx') || t.includes('word')) return 'Word document'
+    if (t.includes('ppt') || t.includes('presentation')) return 'PowerPoint presentation'
     if (t.includes('txt') || t.includes('text')) return 'Text file'
     if (t.includes('drive') || t.includes('google')) return 'Google Drive'
     if (t.includes('web') || t.includes('url') || t.includes('http')) return 'Web link'
@@ -1993,7 +1994,7 @@ export default function Chat({ user, onUserChange, onToast }) {
       <input
         ref={quickFileInputRef}
         type="file"
-        accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp"
+        accept=".pdf,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp"
         multiple
         hidden
         onChange={(event) => {

@@ -1,9 +1,12 @@
 import importlib
+import io
 import json
 import os
+import struct
 import time
 import asyncio
 import threading
+import zipfile
 
 import pytest
 from fastapi.testclient import TestClient
@@ -987,3 +990,172 @@ def test_document_orientation_is_only_for_initial_question(api, monkeypatch, str
         response = client.post(endpoint, json={'query': 'An unrelated question', 'thread_id': tid, 'request_id': f'scope-request-{index}'}, **auth('alice'))
         assert response.status_code == 200
     assert flags == [True, False]
+
+
+def _make_sample_pptx_bytes() -> bytes:
+    buf = io.BytesIO()
+    presentation_xml = (
+        '<p:presentation xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+        '<p:sldIdLst><p:sldId id="256" r:id="rId2"/><p:sldId id="257" r:id="rId1"/></p:sldIdLst>'
+        '</p:presentation>'
+    )
+    presentation_rels = (
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide2.xml"/>'
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide1.xml"/>'
+        '</Relationships>'
+    )
+    slide1_xml = (
+        '<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
+        'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        '<p:cSld><p:spTree>'
+        '<p:sp><p:txBody><a:p><a:r><a:t>Architecture Overview</a:t></a:r></a:p></p:txBody></p:sp>'
+        '<p:graphicFrame><a:graphic><a:graphicData><a:tbl>'
+        '<a:tr><a:tc><a:txBody><a:p><a:r><a:t>Layer</a:t></a:r></a:p></a:txBody></a:tc>'
+        '<a:tc><a:txBody><a:p><a:r><a:t>Engine</a:t></a:r></a:p></a:txBody></a:tc></a:tr>'
+        '<a:tr><a:tc><a:txBody><a:p><a:r><a:t>Vector</a:t></a:r></a:p></a:txBody></a:tc>'
+        '<a:tc><a:txBody><a:p><a:r><a:t>ChromaDB</a:t></a:r></a:p></a:txBody></a:tc></a:tr>'
+        '</a:tbl></a:graphicData></a:graphic></p:graphicFrame>'
+        '</p:spTree></p:cSld></p:sld>'
+    )
+    slide1_rels = (
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide1.xml"/>'
+        '</Relationships>'
+    )
+    notes1_xml = (
+        '<p:notes xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
+        'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        '<p:cSld><p:spTree>'
+        '<p:sp><p:nvSpPr><p:nvPr><p:ph type="sldNum"/></p:nvPr></p:nvSpPr><p:txBody><a:p><a:r><a:t>1</a:t></a:r></a:p></p:txBody></p:sp>'
+        '<p:sp><p:txBody><a:p><a:r><a:t>Speaker note covers hybrid search.</a:t></a:r></a:p></p:txBody></p:sp>'
+        '</p:spTree></p:cSld></p:notes>'
+    )
+    slide2_xml = (
+        '<p:sld xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" '
+        'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        '<p:cSld><p:spTree>'
+        '<p:sp><p:txBody><a:p><a:r><a:t>Deployment Rollout</a:t></a:r></a:p></p:txBody></p:sp>'
+        '</p:spTree></p:cSld></p:sld>'
+    )
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("ppt/presentation.xml", presentation_xml)
+        zf.writestr("ppt/_rels/presentation.xml.rels", presentation_rels)
+        zf.writestr("ppt/slides/slide1.xml", slide1_xml)
+        zf.writestr("ppt/slides/_rels/slide1.xml.rels", slide1_rels)
+        zf.writestr("ppt/notesSlides/notesSlide1.xml", notes1_xml)
+        zf.writestr("ppt/slides/slide2.xml", slide2_xml)
+    return buf.getvalue()
+
+
+def _make_sample_ppt_bytes() -> bytes:
+    def record(ver: int, inst: int, rec_type: int, payload: bytes) -> bytes:
+        return struct.pack("<HHI", (ver & 0xF) | (inst << 4), rec_type, len(payload)) + payload
+
+    slide1 = record(0, 0, 0x03F3, b"\x00" * 20) + record(0, 0, 0x0FA0, "Legacy Slide One".encode("utf-16-le"))
+    slide2 = record(0, 0, 0x03F3, b"\x00" * 20) + record(0, 0, 0x0FA8, b"Legacy Slide Two")
+    ppt_stream = record(0xF, 0, 0x0FF0, slide1 + slide2)
+
+    sector_size = 512
+    stream_sectors = max(1, (len(ppt_stream) + sector_size - 1) // sector_size)
+    padded_stream = ppt_stream.ljust(stream_sectors * sector_size, b"\x00")
+
+    # Sector 0 = FAT, Sector 1 = Directory, Sector 2.. = PowerPoint Document stream
+    fat = [0xFFFFFFFF] * 128
+    fat[0] = 0xFFFFFFFD  # FATSECT
+    fat[1] = 0xFFFFFFFE  # Directory end
+    for i in range(stream_sectors):
+        sid = 2 + i
+        fat[sid] = 0xFFFFFFFE if i == stream_sectors - 1 else sid + 1
+    fat_sector = struct.pack("<128I", *fat)
+
+    def dir_entry(name: str, obj_type: int, start_sec: int, size: int) -> bytes:
+        buf = bytearray(128)
+        encoded = (name + "\x00").encode("utf-16-le")
+        buf[: len(encoded)] = encoded
+        struct.pack_into("<H", buf, 64, len(encoded))
+        buf[66] = obj_type
+        buf[67] = 1
+        struct.pack_into("<III", buf, 68, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF)
+        struct.pack_into("<II", buf, 116, start_sec, size)
+        return bytes(buf)
+
+    dir_sector = (
+        dir_entry("Root Entry", 5, 0xFFFFFFFE, 0)
+        + dir_entry("PowerPoint Document", 2, 2, len(ppt_stream))
+        + b"\x00" * (512 - 256)
+    )
+
+    header = bytearray(512)
+    header[:8] = b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1"
+    struct.pack_into("<HH", header, 24, 0x003E, 0x0003)
+    struct.pack_into("<HHH", header, 28, 0xFFFE, 9, 6)
+    struct.pack_into("<IIIIII", header, 44, 1, 1, 0, 4096, 0xFFFFFFFE, 0)
+    struct.pack_into("<II", header, 68, 0xFFFFFFFE, 0)
+    difat = [0] + [0xFFFFFFFF] * 108
+    struct.pack_into("<109I", header, 76, *difat)
+
+    return bytes(header) + fat_sector + dir_sector + padded_stream
+
+
+def test_pptx_and_ppt_extraction_and_chat_ingestion(api):
+    from src.ingest import load_uploaded_file, SUPPORTED_EXTENSIONS
+
+    assert ".ppt" in SUPPORTED_EXTENSIONS
+    assert ".pptx" in SUPPORTED_EXTENSIONS
+
+    pptx_docs = load_uploaded_file("Deck.pptx", _make_sample_pptx_bytes())
+    assert len(pptx_docs) == 2
+    assert "Architecture Overview" in pptx_docs[0].page_content
+    assert "| Layer | Engine |" in pptx_docs[0].page_content
+    assert "Speaker note covers hybrid search." in pptx_docs[0].page_content
+    assert pptx_docs[0].metadata["slide"] == 1
+    assert pptx_docs[0].metadata["file_type"] == "pptx"
+    assert "Deployment Rollout" in pptx_docs[1].page_content
+    assert pptx_docs[1].metadata["slide"] == 2
+
+    ppt_docs = load_uploaded_file("LegacyDeck.ppt", _make_sample_ppt_bytes())
+    assert len(ppt_docs) == 2
+    assert "Legacy Slide One" in ppt_docs[0].page_content
+    assert ppt_docs[0].metadata["file_type"] == "ppt"
+    assert "Legacy Slide Two" in ppt_docs[1].page_content
+
+    main, client, auth = api
+    response = client.post(
+        "/ingest/files",
+        files=[
+            (
+                "files",
+                (
+                    "Roadmap.pptx",
+                    _make_sample_pptx_bytes(),
+                    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                ),
+            ),
+            (
+                "files",
+                (
+                    "Archive.ppt",
+                    _make_sample_ppt_bytes(),
+                    "application/vnd.ms-powerpoint",
+                ),
+            ),
+        ],
+        **auth("alice"),
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["ok"] is True
+    assert payload["source_count"] == 2
+    assert payload["indexed_chunks"] >= 2
+
+    # Summary helper detects PPT/presentation filenames and keywords cleanly.
+    from src.search import RAGSearch
+
+    rag = RAGSearch.__new__(RAGSearch)
+    rag.vectorstore = main._get_store()
+    ctx, err = rag._summary_request_context("summarize this presentation", user_id="alice", source_ids=None)
+    assert ctx == [] and "Which document" in err
+    named_ctx, named_err = rag._summary_request_context("summarize Roadmap", user_id="alice", source_ids=None)
+    assert named_err is None and named_ctx and any("Architecture Overview" in r["metadata"]["text"] for r in named_ctx)

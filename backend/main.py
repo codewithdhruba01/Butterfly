@@ -93,7 +93,7 @@ from src.drive_loader import (
 from src.chroma_store import ChromaVectorStore
 from src.database import Database
 from src.chat_memory import ChatMemoryStore
-from src.ingest import MAX_UPLOAD_BYTES, load_uploaded_file, load_url_content
+from src.ingest import MAX_UPLOAD_BYTES, SUPPORTED_EXTENSIONS, load_uploaded_file, load_url_content
 
 # ---------------------------------------------------------------------------
 # App setup
@@ -842,6 +842,12 @@ def _index_uploaded_files(user, files, progress=None):
         ".pdf": {"application/pdf"},
         ".txt": {"text/plain"},
         ".docx": {"application/vnd.openxmlformats-officedocument.wordprocessingml.document"},
+        ".ppt": {
+            "application/vnd.ms-powerpoint",
+            "application/x-mspowerpoint",
+            "application/powerpoint",
+        },
+        ".pptx": {"application/vnd.openxmlformats-officedocument.presentationml.presentation"},
         ".png": {"image/png"},
         ".jpg": {"image/jpeg"},
         ".jpeg": {"image/jpeg"},
@@ -965,7 +971,7 @@ def queue_uploaded_files(request: Request, files: list[UploadFile] = File(...)):
     total = 0
     for file in files:
         name = (file.filename or "uploaded-file").strip()
-        if Path(name).suffix.lower() not in {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg", ".webp"}:
+        if Path(name).suffix.lower() not in SUPPORTED_EXTENSIONS:
             raise HTTPException(status_code=400, detail=f"Unsupported file: {name}")
         content = file.file.read(MAX_UPLOAD_BYTES + 1)
         total += len(content)

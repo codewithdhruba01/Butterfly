@@ -991,11 +991,12 @@ class RAGSearch:
         for item in candidates:
             labels = [item.get('source'), item.get('title'), item.get('source_key')]
             if any(label and len(normalize(label).split()) >= 1 and
-                   f" {normalize(re.sub(r'\.(pdf|docx|txt)$', '', str(label), flags=re.I))} " in f" {normalized_query} "
+                   f" {normalize(re.sub(r'\.(pdf|docx|pptx|ppt|txt)$', '', str(label), flags=re.I))} " in f" {normalized_query} "
                    for label in labels):
                 named.append(item)
         generic_words = {'summarize', 'summarise', 'summary', 'overview', 'the', 'a', 'an', 'my', 'this', 'that', 'it',
-                         'pdf', 'file', 'document', 'please', 'give', 'me', 'of', 'provide', 'can', 'you', 'could',
+                         'pdf', 'ppt', 'pptx', 'presentation', 'slide', 'slides', 'deck', 'file', 'document', 'please',
+                         'give', 'me', 'of', 'provide', 'can', 'you', 'could',
                          'short', 'brief', 'quick', 'detailed', 'again', 'once', 'more', 'in', 'detail',
                          'question', 'questions', 'quiz', 'quizzes', 'flashcard', 'flashcards', 'interview', 'study',
                          'guide', 'prep', 'practice', 'takeaway', 'takeaways', 'top', 'list', 'create', 'make', 'generate'}

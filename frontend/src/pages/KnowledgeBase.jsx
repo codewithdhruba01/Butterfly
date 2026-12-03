@@ -434,7 +434,7 @@ export default function KnowledgeBase({ onToast }) {
           </div>
 
           <div className="upload-card-footer">
-            <span className="upload-formats-note">PDF, DOCX, TXT, PNG, JPG, WEBP</span>
+            <span className="upload-formats-note">PDF, DOCX, PPT, PPTX, TXT, PNG, JPG, WEBP</span>
             <span className="upload-privacy-note">
               <CircleDot size={12} className="upload-privacy-icon" />
               <span>Stays on your device, never uploaded</span>
@@ -444,7 +444,7 @@ export default function KnowledgeBase({ onToast }) {
           <input
             ref={fileInputRef}
             type="file"
-            accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp"
+            accept=".pdf,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.webp"
             multiple
             disabled={uploading}
             onChange={onUploadChange}

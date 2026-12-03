@@ -658,7 +658,7 @@ export default function SettingsModal({
                         <span className="settings-badge-success">Connected</span>
                       </div>
                       <span className="account-service-desc">
-                        Sync and ingest documents (.pdf, .docx, .md, .txt) into your private RAG semantic vector space.
+                        Sync and ingest documents (.pdf, .docx, .ppt, .pptx, .txt) into your private RAG semantic vector space.
                       </span>
                     </div>
                     <div className="account-service-actions">
@@ -916,8 +916,8 @@ export default function SettingsModal({
                     </button>
                   </div>
                   <div className="data-specs-pill-row">
-                    <span className="data-spec-chip">PDF & DOCX</span>
-                    <span className="data-spec-chip">Spreadsheets & TXT</span>
+                    <span className="data-spec-chip">PDF, DOCX &amp; PPT/PPTX</span>
+                    <span className="data-spec-chip">TXT &amp; Images</span>
                     <span className="data-spec-chip">Web Crawling</span>
                     <span className="data-spec-chip">OCR Extraction</span>
                   </div>

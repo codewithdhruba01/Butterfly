@@ -11,7 +11,7 @@ export const defaultFAQs = [
   {
     question: "What data sources can I connect to Butterfly?",
     answer:
-      "You can upload PDF, DOCX, and TXT files, add an HTTP or HTTPS page, and import supported PDF, TXT, and Google Docs content from Google Drive. The extracted text is chunked and stored in the application's Chroma collection for retrieval.",
+      "You can upload PDF, DOCX, PPT, PPTX, TXT, and image files, add an HTTP or HTTPS page, and import supported PDF, TXT, presentations, and Google Docs/Slides content from Google Drive. The extracted text is chunked and stored in the application's Chroma collection for retrieval.",
   },
   {
     question: "How does Butterfly cite sources and reduce unsupported answers?",
@@ -36,7 +36,7 @@ export const defaultFAQs = [
   {
     question: "How does Butterfly handle document structure?",
     answer:
-      "Butterfly extracts text from PDF, DOCX, and TXT documents and preserves page metadata where the parser provides it. Scanned PDFs need OCR before upload, and spreadsheet ingestion is not currently supported.",
+      "Butterfly extracts text, tables, and speaker notes from PDF, DOCX, PPT, PPTX, and TXT documents and preserves page/slide metadata where available. Scanned PDFs and image slides can use OCR before indexing, and spreadsheet ingestion is not currently supported.",
   },
   {
     question: "How do you benchmark and evaluate retrieval quality?",

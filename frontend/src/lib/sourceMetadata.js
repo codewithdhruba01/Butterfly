@@ -66,7 +66,14 @@ export function getSourceDisplayInfo(source, fallbackIndex = 1) {
   const chipLabel = fullLabel.length > 24 ? `${fullLabel.slice(0, 21)}...` : fullLabel
   const initialMatch = fullLabel.toUpperCase().match(/[A-Z0-9]/)
   const initial = initialMatch ? initialMatch[0] : 'S'
-  const subtitle = host || (String(safe.type || '').toLowerCase() === 'drive' ? 'Google Drive' : 'Document')
+  const isPresentation = /\.(ppt|pptx)$/i.test(fileName) || ['ppt', 'pptx'].includes(String(safe.type || '').toLowerCase())
+  const subtitle = host || (
+    String(safe.type || '').toLowerCase() === 'drive'
+      ? 'Google Drive'
+      : isPresentation
+        ? 'Presentation'
+        : 'Document'
+  )
   const excerpt = String(safe.preview || safe.text || '').replace(/\s+/g, ' ').trim()
 
   return {
