@@ -1810,9 +1810,9 @@ export default function Chat({ user, onUserChange, onToast }) {
       {deleteDialog && (
         <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => !threadActionPending && setDeleteDialog(null)}>
           <div className="thread-dialog delete-thread-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-chat-title" onMouseDown={(event) => event.stopPropagation()}>
-            <button className="thread-dialog-close" type="button" aria-label="Close delete dialog" disabled={threadActionPending} onClick={() => setDeleteDialog(null)}><X size={19} /></button>
+            <button className="thread-dialog-close" type="button" aria-label="Close delete dialog" disabled={threadActionPending} onClick={() => setDeleteDialog(null)}><X size={17} strokeWidth={1.7} /></button>
             <h2 id="delete-chat-title">Delete chat?</h2>
-            <p>This will permanently delete <strong>{deleteDialog.title}</strong>. This can’t be undone.</p>
+            <p>This will permanently delete {deleteDialog.title}. This can't be undone.</p>
             <div className="thread-dialog-actions">
               <button type="button" className="secondary" disabled={threadActionPending} onClick={() => setDeleteDialog(null)}>Cancel</button>
               <button type="button" className="danger" disabled={threadActionPending} onClick={() => void confirmThreadDelete()}>{threadActionPending ? 'Deleting…' : 'Delete chat'}</button>
