@@ -10,12 +10,13 @@ afterEach(() => {
 })
 
 describe('SidebarProjects', () => {
-  it('renders empty state create action when no projects exist', () => {
+  it('uses only the header plus button when no projects exist', () => {
     const onOpenCreateProject = vi.fn()
     render(<SidebarProjects projects={[]} onOpenCreateProject={onOpenCreateProject} />)
 
     expect(screen.getByText('Projects')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'New project' }))
+    expect(screen.queryByRole('button', { name: 'New project' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Create project' }))
     expect(onOpenCreateProject).toHaveBeenCalledTimes(1)
   })
 

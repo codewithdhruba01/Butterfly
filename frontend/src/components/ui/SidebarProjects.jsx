@@ -15,7 +15,6 @@ import {
   FlaskConical,
   Flower2,
   Folder,
-  FolderPlus,
   Globe,
   GraduationCap,
   Heart,
@@ -127,19 +126,9 @@ export default function SidebarProjects({
         </button>
       </div>
 
-      {!projectsCollapsed && (
+      {!projectsCollapsed && projects.length > 0 && (
         <div className="sidebar-projects-list">
-          {projects.length === 0 ? (
-            <button
-              type="button"
-              className="project-empty-create-btn"
-              onClick={() => onOpenCreateProject?.()}
-            >
-              <FolderPlus size={16} strokeWidth={1.85} aria-hidden="true" />
-              <span>New project</span>
-            </button>
-          ) : (
-            projects.map((project) => {
+          {projects.map((project) => {
               const projectThreads = threads.filter(
                 (thread) => threadProjectMap[thread.id] === project.id,
               )
@@ -222,8 +211,7 @@ export default function SidebarProjects({
                   )}
                 </div>
               )
-            })
-          )}
+          })}
         </div>
       )}
     </div>

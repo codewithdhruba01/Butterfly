@@ -17,12 +17,11 @@ describe('projectsStorage helpers', () => {
   it('creates, persists, assigns, and deletes projects without losing thread IDs', () => {
     const key = 'butterfly_projects_v1:alice'
     const proj1 = createProjectRecord({ name: 'AI Engineer', icon: 'folder', color: '#3b82f6' })
-    const proj2 = createProjectRecord({ name: 'Interview Prep', icon: 'terminal', color: '#4ade80', memoryMode: 'project' })
+    const proj2 = createProjectRecord({ name: 'Interview Prep', icon: 'terminal', color: '#4ade80' })
 
     expect(proj1?.name).toBe('AI Engineer')
     expect(proj1?.color).toBe('#3b82f6')
     expect(proj2?.icon).toBe('terminal')
-    expect(proj2?.memoryMode).toBe('project')
 
     let map = assignThreadToProject({}, 'thread-1', proj1.id)
     map = assignThreadToProject(map, 'thread-2', proj2.id)

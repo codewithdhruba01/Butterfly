@@ -4619,31 +4619,6 @@ button.chat-sidebar-section-title.sidebar-projects-toggle {
   gap: 2px;
 }
 
-.project-empty-create-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 8px 10px;
-  border: 1px dashed rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
-  background: transparent;
-  color: #a1a1aa;
-  font-size: 0.86rem;
-  font-weight: 500;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.project-empty-create-btn:hover,
-.project-empty-create-btn:focus-visible {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  outline: none;
-}
-
 .project-group {
   display: flex;
   flex-direction: column;
@@ -4658,13 +4633,8 @@ button.chat-sidebar-section-title.sidebar-projects-toggle {
   transition: background-color 140ms ease;
 }
 
-.project-folder-row:hover,
-.project-folder-row:focus-within {
+.project-folder-row:hover {
   background: #212124;
-}
-
-.project-folder-row.is-active {
-  background: #26262a;
 }
 
 .project-folder-btn {
@@ -4995,77 +4965,8 @@ button.chat-sidebar-section-title.sidebar-projects-toggle {
 .project-dialog-footer {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
-}
-
-.project-memory-wrap {
-  position: relative;
-}
-
-.project-memory-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #e4e4e7;
-  font-size: 0.88rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.project-memory-trigger:hover,
-.project-memory-trigger:focus-visible {
-  background: rgba(255, 255, 255, 0.08);
-  outline: none;
-}
-
-.project-memory-menu {
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 0;
-  z-index: 45;
-  width: 248px;
-  padding: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  background: #2b2b2f;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.project-memory-menu button {
-  width: 100%;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  cursor: pointer;
-}
-
-.project-memory-menu button strong {
-  color: #f4f4f5;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-.project-memory-menu button span {
-  color: #a1a1aa;
-  font-size: 0.74rem;
-}
-
-.project-memory-menu button:hover,
-.project-memory-menu button.is-selected {
-  background: rgba(255, 255, 255, 0.08);
 }
 
 .project-submit-btn {

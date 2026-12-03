@@ -1523,7 +1523,6 @@ export default function Chat({ user, onUserChange, onToast }) {
       name: project.name,
       icon: project.icon || 'folder',
       color: project.color || DEFAULT_PROJECT_COLOR,
-      memoryMode: project.memoryMode || 'default',
       instructions: project.instructions || '',
       ...pos,
     })
@@ -1535,21 +1534,20 @@ export default function Chat({ user, onUserChange, onToast }) {
     if (!name) return
     const icon = projectDialog?.icon || 'folder'
     const color = projectDialog?.color || DEFAULT_PROJECT_COLOR
-    const memoryMode = projectDialog?.memoryMode || 'default'
     const instructions = String(projectDialog?.instructions || '').trim()
 
     if (projectDialog?.mode === 'edit' && projectDialog.id) {
       updateProjectsState((prev) => ({
         ...prev,
         projects: prev.projects.map((p) => (
-          p.id === projectDialog.id ? { ...p, name, icon, color, memoryMode, instructions } : p
+          p.id === projectDialog.id ? { ...p, name, icon, color, instructions } : p
         )),
       }))
       setProjectDialog(null)
       return
     }
 
-    const created = createProjectRecord({ name, icon, color, memoryMode, instructions })
+    const created = createProjectRecord({ name, icon, color, instructions })
     if (!created) return
     updateProjectsState((prev) => ({
       ...prev,
@@ -1744,7 +1742,6 @@ export default function Chat({ user, onUserChange, onToast }) {
           name: '',
           icon: 'folder',
           color: DEFAULT_PROJECT_COLOR,
-          memoryMode: 'default',
           instructions: '',
         })}
         onOpenProjectMenu={openProjectMenu}
@@ -1757,7 +1754,6 @@ export default function Chat({ user, onUserChange, onToast }) {
           name: proj.name,
           icon: proj.icon || 'folder',
           color: proj.color || DEFAULT_PROJECT_COLOR,
-          memoryMode: proj.memoryMode || 'default',
           instructions: proj.instructions || '',
         })}
         onOpenDeleteProject={(proj) => setDeleteProjectDialog({ id: proj.id, name: proj.name })}
@@ -1889,7 +1885,6 @@ export default function Chat({ user, onUserChange, onToast }) {
                   name: '',
                   icon: 'folder',
                   color: DEFAULT_PROJECT_COLOR,
-                  memoryMode: 'default',
                   instructions: '',
                 })}
               >

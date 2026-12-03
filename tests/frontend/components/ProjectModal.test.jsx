@@ -16,7 +16,6 @@ function ModalHarness({ onSubmit }) {
     name: '',
     icon: 'folder',
     color: DEFAULT_PROJECT_COLOR,
-    memoryMode: 'default',
   })
   return (
     <ProjectModal
@@ -31,12 +30,13 @@ function ModalHarness({ onSubmit }) {
 }
 
 describe('ProjectModal', () => {
-  it('supports icon search, color swatch selection, memory mode, and project submission', () => {
+  it('supports icon search, color swatch selection, and project submission without memory option', () => {
     const onSubmit = vi.fn()
     render(<ModalHarness onSubmit={onSubmit} />)
 
     const submitBtn = screen.getByRole('button', { name: 'Create project' })
     expect(submitBtn.disabled).toBe(true)
+    expect(screen.queryByRole('button', { name: /Default memory/i })).toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: 'Choose project icon' }))
     const search = screen.getByPlaceholderText('Search icons')
@@ -51,10 +51,6 @@ describe('ProjectModal', () => {
 
     expect(screen.queryByPlaceholderText('Search icons')).toBeNull()
 
-    fireEvent.click(screen.getByRole('button', { name: /Default memory/i }))
-    fireEvent.click(screen.getByRole('menuitemradio', { name: /Project-only memory/i }))
-    expect(screen.getByRole('button', { name: /Project-only memory/i })).toBeTruthy()
-
     fireEvent.change(screen.getByPlaceholderText('Copenhagen Trip'), {
       target: { value: 'Copenhagen Trip' },
     })
@@ -66,7 +62,6 @@ describe('ProjectModal', () => {
         name: 'Copenhagen Trip',
         icon: 'travel',
         color: '#3b82f6',
-        memoryMode: 'project',
       }),
     )
   })

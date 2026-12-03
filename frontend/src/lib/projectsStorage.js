@@ -89,7 +89,6 @@ export function createProjectRecord({
   name,
   icon = 'folder',
   color = DEFAULT_PROJECT_COLOR,
-  memoryMode = 'default',
   instructions = '',
 }) {
   const cleanName = String(name || '').trim()
@@ -104,7 +103,6 @@ export function createProjectRecord({
     name: cleanName,
     icon: validIcon,
     color: validColor,
-    memoryMode: memoryMode === 'project' ? 'project' : 'default',
     instructions: String(instructions || '').trim(),
     createdAt: Date.now(),
   }
