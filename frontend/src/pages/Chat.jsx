@@ -58,15 +58,16 @@ import Sidebar from '../components/ui/Sidebar.jsx'
 import ChatSearchModal, { parseThreadTimestamp } from '../components/ChatSearchModal.jsx'
 import InlineCitation from '../components/InlineCitation.jsx'
 import MessageSources from '../components/MessageSources.jsx'
+import ProjectModal from '../components/ui/ProjectModal.jsx'
 import { ProjectIcon } from '../components/ui/SidebarProjects.jsx'
 import UserMessageMeta from '../components/ui/UserMessageMeta.jsx'
 import {
   assignThreadToProject,
   createProjectRecord,
+  DEFAULT_PROJECT_COLOR,
   deleteProjectFromState,
   getProjectsStorageKey,
   loadProjectsState,
-  PROJECT_ICON_OPTIONS,
   removeThreadAssignments,
   saveProjectsState,
 } from '../lib/projectsStorage.js'
@@ -1521,6 +1522,8 @@ export default function Chat({ user, onUserChange, onToast }) {
       id: project.id,
       name: project.name,
       icon: project.icon || 'folder',
+      color: project.color || DEFAULT_PROJECT_COLOR,
+      memoryMode: project.memoryMode || 'default',
       instructions: project.instructions || '',
       ...pos,
     })
@@ -1531,20 +1534,22 @@ export default function Chat({ user, onUserChange, onToast }) {
     const name = String(projectDialog?.name || '').trim()
     if (!name) return
     const icon = projectDialog?.icon || 'folder'
+    const color = projectDialog?.color || DEFAULT_PROJECT_COLOR
+    const memoryMode = projectDialog?.memoryMode || 'default'
     const instructions = String(projectDialog?.instructions || '').trim()
 
     if (projectDialog?.mode === 'edit' && projectDialog.id) {
       updateProjectsState((prev) => ({
         ...prev,
         projects: prev.projects.map((p) => (
-          p.id === projectDialog.id ? { ...p, name, icon, instructions } : p
+          p.id === projectDialog.id ? { ...p, name, icon, color, memoryMode, instructions } : p
         )),
       }))
       setProjectDialog(null)
       return
     }
 
-    const created = createProjectRecord({ name, icon, instructions })
+    const created = createProjectRecord({ name, icon, color, memoryMode, instructions })
     if (!created) return
     updateProjectsState((prev) => ({
       ...prev,
@@ -1734,7 +1739,14 @@ export default function Chat({ user, onUserChange, onToast }) {
         expandedProjectIds={expandedProjectIds}
         onSelectProject={selectProject}
         onNewChatInProject={startNewChatInProject}
-        onOpenCreateProject={() => setProjectDialog({ mode: 'create', name: '', icon: 'folder', instructions: '' })}
+        onOpenCreateProject={() => setProjectDialog({
+          mode: 'create',
+          name: '',
+          icon: 'folder',
+          color: DEFAULT_PROJECT_COLOR,
+          memoryMode: 'default',
+          instructions: '',
+        })}
         onOpenProjectMenu={openProjectMenu}
         projectMenu={projectMenu}
         setProjectMenu={setProjectMenu}
@@ -1744,6 +1756,8 @@ export default function Chat({ user, onUserChange, onToast }) {
           id: proj.id,
           name: proj.name,
           icon: proj.icon || 'folder',
+          color: proj.color || DEFAULT_PROJECT_COLOR,
+          memoryMode: proj.memoryMode || 'default',
           instructions: proj.instructions || '',
         })}
         onOpenDeleteProject={(proj) => setDeleteProjectDialog({ id: proj.id, name: proj.name })}
@@ -1811,53 +1825,12 @@ export default function Chat({ user, onUserChange, onToast }) {
         </div>
       )}
 
-      {projectDialog && (
-        <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => setProjectDialog(null)}>
-          <form className="thread-dialog project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" onSubmit={submitProjectDialog} onMouseDown={(event) => event.stopPropagation()}>
-            <button className="thread-dialog-close" type="button" aria-label="Close project dialog" onClick={() => setProjectDialog(null)}><X size={19} /></button>
-            <h2 id="project-dialog-title">{projectDialog.mode === 'edit' ? 'Edit project' : 'Create project'}</h2>
-            <p>Group related chats and keep your workspace organized by topic.</p>
-
-            <label className="project-field-label" htmlFor="project-name-input">Project name</label>
-            <input
-              id="project-name-input"
-              ref={projectInputRef}
-              value={projectDialog.name}
-              maxLength={60}
-              placeholder="e.g. AI Engineer, Interview Prep, Research"
-              onChange={(event) => setProjectDialog((current) => ({ ...current, name: event.target.value }))}
-            />
-
-            <span className="project-field-label">Icon</span>
-            <div className="project-icon-picker" role="radiogroup" aria-label="Project icon">
-              {PROJECT_ICON_OPTIONS.map((option) => {
-                const selected = (projectDialog.icon || 'folder') === option.id
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    aria-label={option.label}
-                    title={option.label}
-                    className={`project-icon-option ${selected ? 'is-selected' : ''}`}
-                    onClick={() => setProjectDialog((current) => ({ ...current, icon: option.id }))}
-                  >
-                    <ProjectIcon icon={option.id} size={17} />
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="thread-dialog-actions">
-              <button type="button" className="secondary" onClick={() => setProjectDialog(null)}>Cancel</button>
-              <button type="submit" className="primary" disabled={!String(projectDialog.name || '').trim()}>
-                {projectDialog.mode === 'edit' ? 'Save project' : 'Create project'}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
+      <ProjectModal
+        projectDialog={projectDialog}
+        setProjectDialog={setProjectDialog}
+        onSubmit={submitProjectDialog}
+        inputRef={projectInputRef}
+      />
 
       {deleteProjectDialog && (
         <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => setDeleteProjectDialog(null)}>
@@ -1890,7 +1863,7 @@ export default function Chat({ user, onUserChange, onToast }) {
                     className={`project-move-option ${isCurrent ? 'is-selected' : ''}`}
                     onClick={() => assignThreadProject(moveProjectDialog.threadId, project.id)}
                   >
-                    <ProjectIcon icon={project.icon} size={17} />
+                    <ProjectIcon icon={project.icon} color={project.color} size={17} />
                     <span>{project.name}</span>
                     {isCurrent && <Check size={15} className="project-move-check" />}
                   </button>
@@ -1911,7 +1884,14 @@ export default function Chat({ user, onUserChange, onToast }) {
               <button
                 type="button"
                 className="project-move-option is-create"
-                onClick={() => setProjectDialog({ mode: 'create', name: '', icon: 'folder', instructions: '' })}
+                onClick={() => setProjectDialog({
+                  mode: 'create',
+                  name: '',
+                  icon: 'folder',
+                  color: DEFAULT_PROJECT_COLOR,
+                  memoryMode: 'default',
+                  instructions: '',
+                })}
               >
                 <Plus size={16} />
                 <span>Create new project</span>
@@ -1951,7 +1931,7 @@ export default function Chat({ user, onUserChange, onToast }) {
                   <div className="chat-empty-state">
                     {activeProject && (
                       <div className="chat-empty-project-pill">
-                        <ProjectIcon icon={activeProject.icon} size={15} />
+                        <ProjectIcon icon={activeProject.icon} color={activeProject.color} size={15} />
                         <span>{activeProject.name}</span>
                         <button
                           type="button"

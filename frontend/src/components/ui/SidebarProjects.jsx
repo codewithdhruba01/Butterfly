@@ -1,33 +1,85 @@
 import React from 'react'
 import {
+  Asterisk,
+  BarChart2,
+  Blocks,
   BookOpen,
+  Braces,
+  Brain,
   Briefcase,
+  CakeSlice,
   ChevronDown,
-  Code2,
+  CircleDollarSign,
+  Compass,
+  Dumbbell,
+  FlaskConical,
+  Flower2,
   Folder,
   FolderPlus,
+  Globe,
+  GraduationCap,
+  Heart,
   MoreHorizontal,
+  Music,
+  NotebookText,
+  Palette,
+  PawPrint,
+  Pencil,
+  PenTool,
+  Plane,
   Plus,
+  Scale,
   Sparkles,
+  Sprout,
   SquareTerminal,
+  Stethoscope,
+  Wrench,
 } from 'lucide-react'
 
-export function ProjectIcon({ icon = 'folder', size = 17, className = '' }) {
-  switch (icon) {
-    case 'terminal':
-      return <SquareTerminal size={size} strokeWidth={1.85} className={className} aria-hidden="true" />
-    case 'code':
-      return <Code2 size={size} strokeWidth={1.85} className={className} aria-hidden="true" />
-    case 'book':
-      return <BookOpen size={size} strokeWidth={1.85} className={className} aria-hidden="true" />
-    case 'briefcase':
-      return <Briefcase size={size} strokeWidth={1.85} className={className} aria-hidden="true" />
-    case 'sparkles':
-      return <Sparkles size={size} strokeWidth={1.85} className={className} aria-hidden="true" />
-    case 'folder':
-    default:
-      return <Folder size={size} strokeWidth={1.85} className={className} aria-hidden="true" />
-  }
+const ICON_COMPONENTS = {
+  folder: Folder,
+  finance: CircleDollarSign,
+  book: BookOpen,
+  education: GraduationCap,
+  writing: Pencil,
+  design: PenTool,
+  code: Braces,
+  terminal: SquareTerminal,
+  music: Music,
+  food: CakeSlice,
+  blocks: Blocks,
+  palette: Palette,
+  health: Stethoscope,
+  star: Asterisk,
+  mindfulness: Flower2,
+  briefcase: Briefcase,
+  analytics: BarChart2,
+  compass: Compass,
+  fitness: Dumbbell,
+  notes: NotebookText,
+  legal: Scale,
+  globe: Globe,
+  travel: Plane,
+  tools: Wrench,
+  pets: PawPrint,
+  science: FlaskConical,
+  brain: Brain,
+  heart: Heart,
+  growth: Sprout,
+  sparkles: Sparkles,
+}
+
+export function ProjectIcon({ icon = 'folder', color, size = 17, className = '' }) {
+  const IconComp = ICON_COMPONENTS[icon] || Folder
+  return (
+    <IconComp
+      size={size}
+      strokeWidth={1.85}
+      className={className}
+      style={color ? { color } : undefined}
+      aria-hidden="true"
+    />
+  )
 }
 
 export default function SidebarProjects({
@@ -104,7 +156,12 @@ export default function SidebarProjects({
                       aria-expanded={projectThreads.length > 0 ? isExpanded : undefined}
                       title={project.name}
                     >
-                      <ProjectIcon icon={project.icon} size={17} className="project-folder-icon" />
+                      <ProjectIcon
+                        icon={project.icon}
+                        color={project.color}
+                        size={17}
+                        className="project-folder-icon"
+                      />
                       <span className="project-folder-name">{project.name}</span>
                     </button>
 
