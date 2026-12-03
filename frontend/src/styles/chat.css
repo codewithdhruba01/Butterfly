@@ -4126,65 +4126,66 @@ img.user-message-avatar-inner {
 
 .thread-dialog {
   position: relative;
-  width: min(460px, calc(100vw - 40px));
-  padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  border-radius: 20px;
-  background: #2b2b2d;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  width: min(440px, calc(100vw - 36px));
+  padding: 24px 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: #232322;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.62);
   color: #f4f4f5;
   animation: thread-dialog-enter 170ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .thread-dialog h2 {
-  margin: 0 38px 8px 0;
-  color: #f7f7f8;
-  font: 650 1.5rem/1.2 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: -0.02em;
+  margin: 0 34px 10px 0;
+  color: #f4f4f5;
+  font: 600 1.18rem/1.28 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .thread-dialog p {
-  margin: 0 0 22px;
-  color: #b7b7bb;
-  font: 400 0.96rem/1.55 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  color: #a6a6a8;
+  font: 400 0.94rem/1.5 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .thread-dialog p strong {
-  color: #e8e8ea;
-  font-weight: 500;
+  color: inherit;
+  font-weight: 400;
 }
 
 .thread-dialog input {
   width: 100%;
-  height: 50px;
+  height: 44px;
+  margin-top: 16px;
   padding: 0 14px;
-  border: 1px solid #4d8df7;
-  border-radius: 9px;
-  background: #303033;
-  color: #fff;
-  font: 400 1rem/1 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  outline: 2px solid transparent;
-  transition: border-color 140ms ease, outline-color 140ms ease;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #f4f4f5;
+  font: 400 0.94rem/1 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  outline: none;
+  transition: border-color 140ms ease, background-color 140ms ease;
 }
 
 .thread-dialog input:focus {
-  border-color: #66a1ff;
-  outline-color: rgba(59, 130, 246, 0.26);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .thread-dialog-close {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 32px;
-  height: 32px;
+  top: 18px;
+  right: 18px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border: 0;
   border-radius: 8px;
   display: grid;
   place-items: center;
   background: transparent;
-  color: #bdbdc1;
+  color: #b4b4b6;
   cursor: pointer;
 }
 
@@ -4196,43 +4197,58 @@ img.user-message-avatar-inner {
 }
 
 .thread-dialog-actions {
-  margin-top: 22px;
+  margin-top: 24px;
   display: flex;
   justify-content: flex-end;
   gap: 10px;
 }
 
 .thread-dialog-actions button {
-  min-width: 92px;
-  height: 42px;
+  min-width: auto;
+  height: 38px;
   padding: 0 18px;
-  border-radius: 999px;
-  font: 550 0.92rem/1 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border: 0;
+  border-radius: 9999px;
+  font: 500 0.89rem/1 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   cursor: pointer;
-  transition: filter 140ms ease, background 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
 }
 
 .thread-dialog-actions button.secondary {
-  border: 1px solid rgba(255, 255, 255, 0.19);
-  background: transparent;
-  color: #f1f1f2;
+  border: 0;
+  background: #3f3f3d;
+  color: #f4f4f5;
+}
+
+.thread-dialog-actions button.secondary:hover:not(:disabled),
+.thread-dialog-actions button.secondary:focus-visible:not(:disabled) {
+  background: #4b4b49;
+  outline: none;
 }
 
 .thread-dialog-actions button.primary {
-  border: 1px solid #f5f5f5;
-  background: #f5f5f5;
+  border: 0;
+  background: #f4f4f5;
   color: #171717;
+  font-weight: 600;
+}
+
+.thread-dialog-actions button.primary:hover:not(:disabled),
+.thread-dialog-actions button.primary:focus-visible:not(:disabled) {
+  background: #ffffff;
+  outline: none;
 }
 
 .thread-dialog-actions button.danger {
-  border: 1px solid transparent;
-  background: rgba(239, 68, 68, 0.16);
-  color: #ff6868;
+  border: 0;
+  background: #462a28;
+  color: #eb5753;
 }
 
-.thread-dialog-actions button:hover:not(:disabled),
-.thread-dialog-actions button:focus-visible:not(:disabled) {
-  filter: brightness(1.12);
+.thread-dialog-actions button.danger:hover:not(:disabled),
+.thread-dialog-actions button.danger:focus-visible:not(:disabled) {
+  background: #55322f;
+  color: #ff6964;
   outline: none;
 }
 
@@ -4240,84 +4256,6 @@ img.user-message-avatar-inner {
 .thread-dialog-close:disabled {
   opacity: 0.5;
   cursor: default;
-}
-
-.thread-dialog.delete-thread-dialog {
-  width: min(440px, calc(100vw - 36px));
-  padding: 24px 24px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 22px;
-  background: #232322;
-  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.62);
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-close {
-  top: 18px;
-  right: 18px;
-  width: 30px;
-  height: 30px;
-  color: #b4b4b6;
-}
-
-.thread-dialog.delete-thread-dialog h2 {
-  margin: 0 34px 10px 0;
-  color: #f4f4f5;
-  font-size: 1.18rem;
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.015em;
-}
-
-.thread-dialog.delete-thread-dialog p {
-  margin: 0;
-  color: #a6a6a8;
-  font-size: 0.94rem;
-  line-height: 1.5;
-}
-
-.thread-dialog.delete-thread-dialog p strong {
-  color: inherit;
-  font-weight: 400;
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-actions {
-  margin-top: 24px;
-  gap: 10px;
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button {
-  min-width: auto;
-  height: 38px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 9999px;
-  font-size: 0.89rem;
-  font-weight: 500;
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button.secondary {
-  border: 0;
-  background: #3f3f3d;
-  color: #f4f4f5;
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button.secondary:hover:not(:disabled),
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button.secondary:focus-visible:not(:disabled) {
-  background: #4b4b49;
-  filter: none;
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button.danger {
-  border: 0;
-  background: #462a28;
-  color: #eb5753;
-}
-
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button.danger:hover:not(:disabled),
-.thread-dialog.delete-thread-dialog .thread-dialog-actions button.danger:focus-visible:not(:disabled) {
-  background: #55322f;
-  color: #ff6964;
-  filter: none;
 }
 
 @keyframes thread-dialog-fade-in {
@@ -4344,17 +4282,8 @@ img.user-message-avatar-inner {
 
   .thread-dialog {
     width: 100%;
-    padding: 24px 20px 20px;
-    border-radius: 17px;
-  }
-
-  .thread-dialog.delete-thread-dialog {
     padding: 22px 20px 18px;
     border-radius: 18px;
-  }
-
-  .thread-dialog-actions button {
-    min-width: 86px;
   }
 }
 
@@ -5080,6 +5009,7 @@ button.chat-sidebar-section-title.sidebar-projects-toggle {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  margin-top: 16px;
   max-height: 280px;
   overflow-y: auto;
 }

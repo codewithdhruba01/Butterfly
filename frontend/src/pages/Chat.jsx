@@ -1789,7 +1789,7 @@ export default function Chat({ user, onUserChange, onToast }) {
       {renameDialog && (
         <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => !threadActionPending && setRenameDialog(null)}>
           <form className="thread-dialog" role="dialog" aria-modal="true" aria-labelledby="rename-chat-title" onSubmit={submitThreadRename} onMouseDown={(event) => event.stopPropagation()}>
-            <button className="thread-dialog-close" type="button" aria-label="Close rename dialog" disabled={threadActionPending} onClick={() => setRenameDialog(null)}><X size={19} /></button>
+            <button className="thread-dialog-close" type="button" aria-label="Close rename dialog" disabled={threadActionPending} onClick={() => setRenameDialog(null)}><X size={17} strokeWidth={1.7} /></button>
             <h2 id="rename-chat-title">Rename chat</h2>
             <p>Keep it short and recognizable.</p>
             <input
