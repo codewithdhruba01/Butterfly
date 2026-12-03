@@ -4066,7 +4066,7 @@ img.user-message-avatar-inner {
 .thread-options-menu {
   position: fixed;
   z-index: 140;
-  width: 152px;
+  width: 178px;
   padding: 6px;
   border: 1px solid rgba(255, 255, 255, 0.11);
   border-radius: 12px;
@@ -4566,6 +4566,337 @@ button.chat-sidebar-section-title.pinned-section-header:focus-visible .pinned-he
 .chat-sidebar .sidebar-threads-scroll .history-item .history-pin-btn:hover {
   background: rgba(255, 255, 255, 0.1) !important;
   color: #ffffff !important;
+}
+
+/* =========================================================
+   Projects Section in Sidebar (Matching Reference UI)
+   ========================================================= */
+
+.sidebar-projects-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+.sidebar-projects-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+button.chat-sidebar-section-title.sidebar-projects-toggle {
+  flex: 1;
+  width: auto !important;
+}
+
+.sidebar-projects-add-btn {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sidebar-projects-add-btn:hover,
+.sidebar-projects-add-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  outline: none;
+}
+
+.sidebar-projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-empty-create-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.project-empty-create-btn:hover,
+.project-empty-create-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  outline: none;
+}
+
+.project-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.project-folder-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+  transition: background-color 140ms ease;
+}
+
+.project-folder-row:hover,
+.project-folder-row:focus-within {
+  background: #212124;
+}
+
+.project-folder-row.is-active {
+  background: #26262a;
+}
+
+.project-folder-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #e4e4e7;
+  font-size: 0.89rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-folder-row.is-active .project-folder-btn {
+  color: #ffffff;
+}
+
+.project-folder-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+.project-folder-icon {
+  color: #c4c7c5;
+  flex-shrink: 0;
+}
+
+.project-folder-row.is-active .project-folder-icon {
+  color: #ffffff;
+}
+
+.project-folder-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.project-folder-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 4px;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.project-folder-row:hover .project-folder-actions,
+.project-folder-row:focus-within .project-folder-actions,
+.project-folder-row.is-active .project-folder-actions {
+  opacity: 1;
+}
+
+.project-action-icon-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #a1a1aa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.project-action-icon-btn:hover,
+.project-action-icon-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  outline: none;
+}
+
+.project-threads-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0 4px;
+}
+
+.chat-sidebar .sidebar-threads-scroll .history-item.project-thread-item .history-btn.project-thread-btn {
+  padding-left: 39px !important;
+  color: #d4d4d8 !important;
+  font-size: 0.855rem !important;
+}
+
+.chat-sidebar .sidebar-threads-scroll .history-item.project-thread-item.active .history-btn.project-thread-btn {
+  color: #ffffff !important;
+}
+
+/* Project Modals & Empty-State Indicator */
+.project-field-label {
+  display: block;
+  margin: 0 0 8px;
+  color: #d4d4d8;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.project-dialog input {
+  margin-bottom: 18px;
+}
+
+.project-icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-icon-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #222225;
+  color: #d4d4d8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.project-icon-option:hover,
+.project-icon-option:focus-visible {
+  background: #2f2f34;
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  outline: none;
+}
+
+.project-icon-option.is-selected {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #09090b;
+}
+
+.project-move-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.project-move-option {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #232326;
+  color: #e4e4e7;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-move-option span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.project-move-option:hover,
+.project-move-option:focus-visible {
+  background: #2d2d32;
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  outline: none;
+}
+
+.project-move-option.is-selected {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: #303036;
+  color: #ffffff;
+}
+
+.project-move-option.is-create {
+  border-style: dashed;
+  background: transparent;
+  color: #d4d4d8;
+}
+
+.project-move-option.is-remove {
+  color: #fca5a5;
+}
+
+.chat-empty-project-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px 10px 5px 12px;
+  border-radius: 9999px;
+  background: #232326;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.chat-empty-project-pill button {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a1a1aa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.chat-empty-project-pill button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
 }
 
 /* =========================================================

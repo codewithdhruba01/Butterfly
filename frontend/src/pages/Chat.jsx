@@ -58,7 +58,18 @@ import Sidebar from '../components/ui/Sidebar.jsx'
 import ChatSearchModal, { parseThreadTimestamp } from '../components/ChatSearchModal.jsx'
 import InlineCitation from '../components/InlineCitation.jsx'
 import MessageSources from '../components/MessageSources.jsx'
+import { ProjectIcon } from '../components/ui/SidebarProjects.jsx'
 import UserMessageMeta from '../components/ui/UserMessageMeta.jsx'
+import {
+  assignThreadToProject,
+  createProjectRecord,
+  deleteProjectFromState,
+  getProjectsStorageKey,
+  loadProjectsState,
+  PROJECT_ICON_OPTIONS,
+  removeThreadAssignments,
+  saveProjectsState,
+} from '../lib/projectsStorage.js'
 
 function isSimpleGreeting(value) {
   const normalized = String(value || '')
@@ -388,6 +399,28 @@ export default function Chat({ user, onUserChange, onToast }) {
       return next
     })
   }
+
+  const projectsStorageKey = getProjectsStorageKey(user)
+  const [projectsCollapsed, setProjectsCollapsed] = useState(false)
+  const [projectsState, setProjectsState] = useState(() => loadProjectsState(projectsStorageKey))
+  const [expandedProjectIds, setExpandedProjectIds] = useState(() => {
+    const initial = loadProjectsState(projectsStorageKey)
+    return new Set(initial.activeProjectId ? [initial.activeProjectId] : [])
+  })
+
+  useEffect(() => {
+    const loaded = loadProjectsState(projectsStorageKey)
+    setProjectsState(loaded)
+    setExpandedProjectIds(new Set(loaded.activeProjectId ? [loaded.activeProjectId] : []))
+  }, [projectsStorageKey])
+
+  const updateProjectsState = (updater) => {
+    setProjectsState((prev) => {
+      const next = typeof updater === 'function' ? updater(prev) : updater
+      saveProjectsState(projectsStorageKey, next)
+      return next
+    })
+  }
   const [threads, setThreads] = useState(() => {
     try {
       const cached = JSON.parse(localStorage.getItem(chatCacheKey) || '[]')
@@ -630,9 +663,13 @@ export default function Chat({ user, onUserChange, onToast }) {
   const [moreUploadsOpen, setMoreUploadsOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const [threadMenu, setThreadMenu] = useState(null)
+  const [projectMenu, setProjectMenu] = useState(null)
   const [searchModalOpen, setSearchModalOpen] = useState(false)
   const [renameDialog, setRenameDialog] = useState(null)
   const [deleteDialog, setDeleteDialog] = useState(null)
+  const [projectDialog, setProjectDialog] = useState(null)
+  const [deleteProjectDialog, setDeleteProjectDialog] = useState(null)
+  const [moveProjectDialog, setMoveProjectDialog] = useState(null)
   const [threadActionPending, setThreadActionPending] = useState(false)
   const [selectedSourceKeys, setSelectedSourceKeys] = useState(new Set())
   const [quickUrl, setQuickUrl] = useState('')
@@ -645,7 +682,9 @@ export default function Chat({ user, onUserChange, onToast }) {
   const chatScrollRef = useRef(null)
   const sourceDropdownRef = useRef(null)
   const threadMenuRef = useRef(null)
+  const projectMenuRef = useRef(null)
   const renameInputRef = useRef(null)
+  const projectInputRef = useRef(null)
   const [showScrollBottom, setShowScrollBottom] = useState(false)
 
   const handleChatScroll = () => {
@@ -694,6 +733,23 @@ export default function Chat({ user, onUserChange, onToast }) {
     () => threads.find((thread) => thread.id === activeThreadId) || null,
     [threads, activeThreadId],
   )
+
+  const activeProject = useMemo(
+    () => projectsState.projects.find((project) => project.id === projectsState.activeProjectId) || null,
+    [projectsState.projects, projectsState.activeProjectId],
+  )
+
+  useEffect(() => {
+    if (!activeThreadId) return
+    const assignedProjectId = projectsState.threadProjectMap[activeThreadId]
+    if (!assignedProjectId) return
+    setExpandedProjectIds((prev) => {
+      if (prev.has(assignedProjectId)) return prev
+      const next = new Set(prev)
+      next.add(assignedProjectId)
+      return next
+    })
+  }, [activeThreadId, projectsState.threadProjectMap])
 
   const messages = activeThread?.messages || []
   const rawFirstName = user?.name?.split(' ')?.[0] || user?.email?.split('@')?.[0] || 'there'
@@ -900,6 +956,47 @@ export default function Chat({ user, onUserChange, onToast }) {
       document.removeEventListener('keydown', closeOnEscape)
     }
   }, [renameDialog, threadActionPending])
+
+  useEffect(() => {
+    if (!projectMenu) return undefined
+    function closeProjectMenu(event) {
+      if (!projectMenuRef.current?.contains(event.target)) setProjectMenu(null)
+    }
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') setProjectMenu(null)
+    }
+    document.addEventListener('mousedown', closeProjectMenu)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('mousedown', closeProjectMenu)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [projectMenu])
+
+  useEffect(() => {
+    if (!projectDialog) return undefined
+    const timer = window.setTimeout(() => projectInputRef.current?.focus(), 0)
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') setProjectDialog(null)
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      window.clearTimeout(timer)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [projectDialog])
+
+  useEffect(() => {
+    if (!deleteProjectDialog && !moveProjectDialog) return undefined
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') {
+        setDeleteProjectDialog(null)
+        setMoveProjectDialog(null)
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [deleteProjectDialog, moveProjectDialog])
 
   useEffect(() => {
     if (!deleteDialog) return undefined
@@ -1114,6 +1211,19 @@ export default function Chat({ user, onUserChange, onToast }) {
       }
       setThreads((prev) => [targetThread, ...prev])
       setActiveThreadId(targetThreadId)
+      if (projectsState.activeProjectId) {
+        const currentProjectId = projectsState.activeProjectId
+        updateProjectsState((prev) => ({
+          ...prev,
+          threadProjectMap: assignThreadToProject(prev.threadProjectMap, targetThreadId, currentProjectId),
+        }))
+        setExpandedProjectIds((prev) => {
+          if (prev.has(currentProjectId)) return prev
+          const next = new Set(prev)
+          next.add(currentProjectId)
+          return next
+        })
+      }
       navigate(`/chat?thread=${encodeURIComponent(targetThreadId)}`)
 
       try {
@@ -1311,6 +1421,7 @@ export default function Chat({ user, onUserChange, onToast }) {
   function startNewChat() {
     abortRef.current?.abort()
     setActiveThreadId(null)
+    updateProjectsState((prev) => (prev.activeProjectId ? { ...prev, activeProjectId: null } : prev))
     setError('')
     setInput('')
     setSourceMenuOpen(false)
@@ -1319,12 +1430,170 @@ export default function Chat({ user, onUserChange, onToast }) {
     navigate('/chat')
   }
 
-  function openThread(threadId) {
+  function startNewChatInProject(projectId) {
+    if (!projectId) return
+    abortRef.current?.abort()
+    setActiveThreadId(null)
+    updateProjectsState((prev) => ({ ...prev, activeProjectId: projectId }))
+    setExpandedProjectIds((prev) => {
+      if (prev.has(projectId)) return prev
+      const next = new Set(prev)
+      next.add(projectId)
+      return next
+    })
+    setError('')
+    setInput('')
+    setSourceMenuOpen(false)
+    setSourceModalOpen(false)
+    setCompactSidebarOpen(false)
+    navigate('/chat')
+  }
+
+  function selectProject(projectId) {
+    if (!projectId) return
+    const alreadyActive = projectsState.activeProjectId === projectId
+    updateProjectsState((prev) => ({ ...prev, activeProjectId: projectId }))
+    setExpandedProjectIds((prev) => {
+      const next = new Set(prev)
+      if (alreadyActive && next.has(projectId)) {
+        next.delete(projectId)
+      } else {
+        next.add(projectId)
+      }
+      return next
+    })
+    if (appView !== 'chat') {
+      navigate('/chat')
+    }
+  }
+
+  function openThread(threadId, explicitProjectId) {
     if (!threadId) return
+    const resolvedProjectId = explicitProjectId !== undefined
+      ? explicitProjectId
+      : (projectsState.threadProjectMap[threadId] || null)
+    updateProjectsState((prev) => (
+      prev.activeProjectId === resolvedProjectId
+        ? prev
+        : { ...prev, activeProjectId: resolvedProjectId }
+    ))
     setActiveThreadId(threadId)
     setError('')
     setCompactSidebarOpen(false)
     navigate(`/chat?thread=${encodeURIComponent(threadId)}`)
+  }
+
+  function calcFloatingMenuPosition(targetEl, menuHeight = 172, menuWidth = 178) {
+    const rect = targetEl.getBoundingClientRect()
+    const top = rect.bottom + menuHeight + 8 > window.innerHeight
+      ? Math.max(8, rect.top - menuHeight - 4)
+      : rect.bottom + 4
+    return {
+      top,
+      left: Math.max(8, rect.right - menuWidth),
+    }
+  }
+
+  function openThreadMenu(event, thread) {
+    event.stopPropagation()
+    setProjectMenu(null)
+    if (threadMenu?.id === thread.id) {
+      setThreadMenu(null)
+      return
+    }
+    const pos = calcFloatingMenuPosition(event.currentTarget, 178, 178)
+    setThreadMenu({
+      id: thread.id,
+      title: thread.title || 'New Chat',
+      ...pos,
+    })
+  }
+
+  function openProjectMenu(event, project) {
+    event.stopPropagation()
+    setThreadMenu(null)
+    if (projectMenu?.id === project.id) {
+      setProjectMenu(null)
+      return
+    }
+    const pos = calcFloatingMenuPosition(event.currentTarget, 136, 178)
+    setProjectMenu({
+      id: project.id,
+      name: project.name,
+      icon: project.icon || 'folder',
+      instructions: project.instructions || '',
+      ...pos,
+    })
+  }
+
+  function submitProjectDialog(event) {
+    event.preventDefault()
+    const name = String(projectDialog?.name || '').trim()
+    if (!name) return
+    const icon = projectDialog?.icon || 'folder'
+    const instructions = String(projectDialog?.instructions || '').trim()
+
+    if (projectDialog?.mode === 'edit' && projectDialog.id) {
+      updateProjectsState((prev) => ({
+        ...prev,
+        projects: prev.projects.map((p) => (
+          p.id === projectDialog.id ? { ...p, name, icon, instructions } : p
+        )),
+      }))
+      setProjectDialog(null)
+      return
+    }
+
+    const created = createProjectRecord({ name, icon, instructions })
+    if (!created) return
+    updateProjectsState((prev) => ({
+      ...prev,
+      projects: [...prev.projects, created],
+      activeProjectId: created.id,
+    }))
+    setExpandedProjectIds((prev) => {
+      const next = new Set(prev)
+      next.add(created.id)
+      return next
+    })
+    if (moveProjectDialog?.threadId) {
+      updateProjectsState((prev) => ({
+        ...prev,
+        threadProjectMap: assignThreadToProject(prev.threadProjectMap, moveProjectDialog.threadId, created.id),
+      }))
+      setMoveProjectDialog(null)
+    }
+    setProjectDialog(null)
+  }
+
+  function confirmProjectDelete() {
+    if (!deleteProjectDialog?.id) return
+    updateProjectsState((prev) => deleteProjectFromState(prev, deleteProjectDialog.id))
+    setExpandedProjectIds((prev) => {
+      if (!prev.has(deleteProjectDialog.id)) return prev
+      const next = new Set(prev)
+      next.delete(deleteProjectDialog.id)
+      return next
+    })
+    setDeleteProjectDialog(null)
+  }
+
+  function assignThreadProject(threadId, projectId) {
+    if (!threadId) return
+    updateProjectsState((prev) => ({
+      ...prev,
+      threadProjectMap: assignThreadToProject(prev.threadProjectMap, threadId, projectId),
+      activeProjectId: projectId || null,
+    }))
+    if (projectId) {
+      setExpandedProjectIds((prev) => {
+        if (prev.has(projectId)) return prev
+        const next = new Set(prev)
+        next.add(projectId)
+        return next
+      })
+    }
+    setMoveProjectDialog(null)
   }
 
   function navigateFromSidebar(path) {
@@ -1338,25 +1607,6 @@ export default function Chat({ user, onUserChange, onToast }) {
       return
     }
     setSidebarCollapsed(true)
-  }
-
-  function openThreadMenu(event, thread) {
-    event.stopPropagation()
-    if (threadMenu?.id === thread.id) {
-      setThreadMenu(null)
-      return
-    }
-    const rect = event.currentTarget.getBoundingClientRect()
-    const menuHeight = 136
-    const top = rect.bottom + menuHeight + 8 > window.innerHeight
-      ? Math.max(8, rect.top - menuHeight - 4)
-      : rect.bottom + 4
-    setThreadMenu({
-      id: thread.id,
-      title: thread.title || 'New Chat',
-      top,
-      left: Math.max(8, rect.right - 156),
-    })
   }
 
   async function submitThreadRename(event) {
@@ -1404,6 +1654,10 @@ export default function Chat({ user, onUserChange, onToast }) {
       await deleteBackendThread(threadId)
       const remaining = threads.filter((thread) => thread.id !== threadId)
       setThreads(remaining)
+      updateProjectsState((prev) => ({
+        ...prev,
+        threadProjectMap: removeThreadAssignments(prev.threadProjectMap, [threadId]),
+      }))
       setPinnedThreadIds((prev) => {
         if (!prev.has(threadId)) return prev
         const next = new Set(prev)
@@ -1428,6 +1682,7 @@ export default function Chat({ user, onUserChange, onToast }) {
     try {
       await Promise.all(threads.map((thread) => deleteBackendThread(thread.id)))
       setThreads([])
+      updateProjectsState((prev) => ({ ...prev, threadProjectMap: {} }))
       setPinnedThreadIds(new Set())
       try {
         localStorage.removeItem(pinnedStorageKey)
@@ -1465,11 +1720,34 @@ export default function Chat({ user, onUserChange, onToast }) {
         appView={appView}
         activeThreadId={activeThreadId}
         activeThread={activeThread}
+        sortedThreads={sortedThreads}
         pinnedThreads={pinnedThreads}
         unpinnedThreads={unpinnedThreads}
         pinnedThreadIds={pinnedThreadIds}
         pinnedCollapsed={pinnedCollapsed}
         setPinnedCollapsed={setPinnedCollapsed}
+        projects={projectsState.projects}
+        threadProjectMap={projectsState.threadProjectMap}
+        activeProjectId={projectsState.activeProjectId}
+        projectsCollapsed={projectsCollapsed}
+        setProjectsCollapsed={setProjectsCollapsed}
+        expandedProjectIds={expandedProjectIds}
+        onSelectProject={selectProject}
+        onNewChatInProject={startNewChatInProject}
+        onOpenCreateProject={() => setProjectDialog({ mode: 'create', name: '', icon: 'folder', instructions: '' })}
+        onOpenProjectMenu={openProjectMenu}
+        projectMenu={projectMenu}
+        setProjectMenu={setProjectMenu}
+        projectMenuRef={projectMenuRef}
+        onOpenRenameProject={(proj) => setProjectDialog({
+          mode: 'edit',
+          id: proj.id,
+          name: proj.name,
+          icon: proj.icon || 'folder',
+          instructions: proj.instructions || '',
+        })}
+        onOpenDeleteProject={(proj) => setDeleteProjectDialog({ id: proj.id, name: proj.name })}
+        onOpenMoveToProject={(item) => setMoveProjectDialog({ threadId: item.id, title: item.title })}
         startNewChat={startNewChat}
         openThread={openThread}
         togglePinThread={togglePinThread}
@@ -1533,6 +1811,116 @@ export default function Chat({ user, onUserChange, onToast }) {
         </div>
       )}
 
+      {projectDialog && (
+        <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => setProjectDialog(null)}>
+          <form className="thread-dialog project-dialog" role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" onSubmit={submitProjectDialog} onMouseDown={(event) => event.stopPropagation()}>
+            <button className="thread-dialog-close" type="button" aria-label="Close project dialog" onClick={() => setProjectDialog(null)}><X size={19} /></button>
+            <h2 id="project-dialog-title">{projectDialog.mode === 'edit' ? 'Edit project' : 'Create project'}</h2>
+            <p>Group related chats and keep your workspace organized by topic.</p>
+
+            <label className="project-field-label" htmlFor="project-name-input">Project name</label>
+            <input
+              id="project-name-input"
+              ref={projectInputRef}
+              value={projectDialog.name}
+              maxLength={60}
+              placeholder="e.g. AI Engineer, Interview Prep, Research"
+              onChange={(event) => setProjectDialog((current) => ({ ...current, name: event.target.value }))}
+            />
+
+            <span className="project-field-label">Icon</span>
+            <div className="project-icon-picker" role="radiogroup" aria-label="Project icon">
+              {PROJECT_ICON_OPTIONS.map((option) => {
+                const selected = (projectDialog.icon || 'folder') === option.id
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    aria-label={option.label}
+                    title={option.label}
+                    className={`project-icon-option ${selected ? 'is-selected' : ''}`}
+                    onClick={() => setProjectDialog((current) => ({ ...current, icon: option.id }))}
+                  >
+                    <ProjectIcon icon={option.id} size={17} />
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="thread-dialog-actions">
+              <button type="button" className="secondary" onClick={() => setProjectDialog(null)}>Cancel</button>
+              <button type="submit" className="primary" disabled={!String(projectDialog.name || '').trim()}>
+                {projectDialog.mode === 'edit' ? 'Save project' : 'Create project'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {deleteProjectDialog && (
+        <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => setDeleteProjectDialog(null)}>
+          <div className="thread-dialog delete-thread-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-project-title" onMouseDown={(event) => event.stopPropagation()}>
+            <button className="thread-dialog-close" type="button" aria-label="Close delete project dialog" onClick={() => setDeleteProjectDialog(null)}><X size={19} /></button>
+            <h2 id="delete-project-title">Delete project?</h2>
+            <p><strong>{deleteProjectDialog.name}</strong> will be removed, and any chats inside will move back to All chats.</p>
+            <div className="thread-dialog-actions">
+              <button type="button" className="secondary" onClick={() => setDeleteProjectDialog(null)}>Cancel</button>
+              <button type="button" className="danger" onClick={confirmProjectDelete}>Delete project</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {moveProjectDialog && (
+        <div className="thread-dialog-backdrop" role="presentation" onMouseDown={() => setMoveProjectDialog(null)}>
+          <div className="thread-dialog project-move-dialog" role="dialog" aria-modal="true" aria-labelledby="move-project-title" onMouseDown={(event) => event.stopPropagation()}>
+            <button className="thread-dialog-close" type="button" aria-label="Close move dialog" onClick={() => setMoveProjectDialog(null)}><X size={19} /></button>
+            <h2 id="move-project-title">Move chat to project</h2>
+            <p>Choose a project folder for <strong>{moveProjectDialog.title}</strong>.</p>
+
+            <div className="project-move-list">
+              {projectsState.projects.map((project) => {
+                const isCurrent = projectsState.threadProjectMap[moveProjectDialog.threadId] === project.id
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    className={`project-move-option ${isCurrent ? 'is-selected' : ''}`}
+                    onClick={() => assignThreadProject(moveProjectDialog.threadId, project.id)}
+                  >
+                    <ProjectIcon icon={project.icon} size={17} />
+                    <span>{project.name}</span>
+                    {isCurrent && <Check size={15} className="project-move-check" />}
+                  </button>
+                )
+              })}
+
+              {projectsState.threadProjectMap[moveProjectDialog.threadId] && (
+                <button
+                  type="button"
+                  className="project-move-option is-remove"
+                  onClick={() => assignThreadProject(moveProjectDialog.threadId, null)}
+                >
+                  <X size={16} />
+                  <span>Remove from project</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                className="project-move-option is-create"
+                onClick={() => setProjectDialog({ mode: 'create', name: '', icon: 'folder', instructions: '' })}
+              >
+                <Plus size={16} />
+                <span>Create new project</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <section className={`chat-canvas ${appView !== 'chat' ? 'utility-view' : ''} ${appView === 'chat' && messages.length === 0 ? 'is-empty' : ''}`}>
 
         {appView === 'data' && (
@@ -1561,6 +1949,19 @@ export default function Chat({ user, onUserChange, onToast }) {
               <div className="message-stack">
                 {!messages.length && !loading && (
                   <div className="chat-empty-state">
+                    {activeProject && (
+                      <div className="chat-empty-project-pill">
+                        <ProjectIcon icon={activeProject.icon} size={15} />
+                        <span>{activeProject.name}</span>
+                        <button
+                          type="button"
+                          aria-label={`Exit ${activeProject.name} project`}
+                          onClick={() => updateProjectsState((prev) => ({ ...prev, activeProjectId: null }))}
+                        >
+                          <X size={13} />
+                        </button>
+                      </div>
+                    )}
                     <h1>How can I help, {firstName}?</h1>
                   </div>
                 )}

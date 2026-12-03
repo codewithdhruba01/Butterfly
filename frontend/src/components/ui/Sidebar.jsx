@@ -5,9 +5,11 @@ import {
   ChevronRight,
   CircleHelp,
   Filter,
+  FolderInput,
   Info,
   LogOut,
   MessageSquareHeart,
+  MessageSquarePlus,
   MoreHorizontal,
   Pencil,
   Pin,
@@ -20,6 +22,7 @@ import PluginsIcon from '../icons/Plugins.jsx'
 import SearchIcon from '../icons/Search.jsx'
 import SidebarIcon from '../icons/Sidebar.jsx'
 import WrittingIcon from '../icons/Writting.jsx'
+import SidebarProjects from './SidebarProjects.jsx'
 import UserAvatar from './UserAvatar.jsx'
 
 export default function Sidebar({
@@ -30,11 +33,28 @@ export default function Sidebar({
   appView,
   activeThreadId,
   activeThread,
+  sortedThreads = [],
   pinnedThreads = [],
   unpinnedThreads = [],
   pinnedThreadIds = new Set(),
   pinnedCollapsed,
   setPinnedCollapsed,
+  projects = [],
+  threadProjectMap = {},
+  activeProjectId = null,
+  projectsCollapsed = false,
+  setProjectsCollapsed,
+  expandedProjectIds = new Set(),
+  onSelectProject,
+  onNewChatInProject,
+  onOpenCreateProject,
+  onOpenProjectMenu,
+  projectMenu,
+  setProjectMenu,
+  projectMenuRef,
+  onOpenRenameProject,
+  onOpenDeleteProject,
+  onOpenMoveToProject,
   startNewChat,
   openThread,
   togglePinThread,
@@ -267,6 +287,25 @@ export default function Sidebar({
               </div>
             )}
 
+            <SidebarProjects
+              projects={projects}
+              threads={sortedThreads}
+              threadProjectMap={threadProjectMap}
+              activeProjectId={activeProjectId}
+              activeThreadId={activeThread?.id}
+              projectsCollapsed={projectsCollapsed}
+              setProjectsCollapsed={setProjectsCollapsed}
+              expandedProjectIds={expandedProjectIds}
+              onSelectProject={onSelectProject}
+              onNewChatInProject={onNewChatInProject}
+              onOpenCreateProject={onOpenCreateProject}
+              onOpenProjectMenu={onOpenProjectMenu}
+              projectMenu={projectMenu}
+              openThread={openThread}
+              openThreadMenu={openThreadMenu}
+              threadMenu={threadMenu}
+            />
+
             <div className="chat-sidebar-section-title all-chats-section-title">
               <span>{t('yourChats') || 'All'}</span>
               <button
@@ -280,7 +319,9 @@ export default function Sidebar({
               </button>
             </div>
 
-            {unpinnedThreads.map((thread) => (
+            {unpinnedThreads
+              .filter((thread) => !threadProjectMap[thread.id])
+              .map((thread) => (
               <div key={thread.id} className={`history-item ${thread.id === activeThread?.id ? 'active' : ''}`}>
                 <button
                   className={`history-btn ${thread.id === activeThread?.id ? 'active' : ''}`}
@@ -379,6 +420,16 @@ export default function Sidebar({
             type="button"
             role="menuitem"
             onClick={() => {
+              onOpenMoveToProject?.(threadMenu)
+              setThreadMenu(null)
+            }}
+          >
+            <FolderInput size={16} /> Move to project
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
               setRenameDialog({ id: threadMenu.id, title: threadMenu.title })
               setThreadMenu(null)
             }}
@@ -395,6 +446,49 @@ export default function Sidebar({
             }}
           >
             <Trash2 size={16} /> Delete
+          </button>
+        </div>
+      )}
+
+      {/* Project Options Menu Popover */}
+      {projectMenu && (
+        <div
+          ref={projectMenuRef}
+          className="thread-options-menu"
+          role="menu"
+          aria-label={`Project options for ${projectMenu.name}`}
+          style={{ top: projectMenu.top, left: projectMenu.left }}
+        >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              onNewChatInProject?.(projectMenu.id)
+              setProjectMenu?.(null)
+            }}
+          >
+            <MessageSquarePlus size={16} /> New chat
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              onOpenRenameProject?.(projectMenu)
+              setProjectMenu?.(null)
+            }}
+          >
+            <Pencil size={16} /> Edit project
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="danger"
+            onClick={() => {
+              onOpenDeleteProject?.(projectMenu)
+              setProjectMenu?.(null)
+            }}
+          >
+            <Trash2 size={16} /> Delete project
           </button>
         </div>
       )}
