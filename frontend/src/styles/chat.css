@@ -1618,7 +1618,6 @@
 
 .history-item.active .history-btn {
   color: #ffffff !important;
-  font-weight: 500 !important;
 }
 
 .history-delete-btn {
@@ -4009,7 +4008,13 @@ img.user-message-avatar-inner {
 /* Conversation actions */
 .chat-sidebar .sidebar-threads-scroll .history-item .history-btn,
 .chat-sidebar .sidebar-threads-scroll .history-item .history-btn:hover,
+.chat-sidebar .sidebar-threads-scroll .history-item .history-btn:active,
 .chat-sidebar .sidebar-threads-scroll .history-item .history-btn.active {
+  min-width: 0 !important;
+  font-weight: 400 !important;
+  letter-spacing: normal !important;
+  transform: none !important;
+  transition: color 140ms ease !important;
   background: transparent !important;
   border-color: transparent !important;
   border-radius: 0 !important;
