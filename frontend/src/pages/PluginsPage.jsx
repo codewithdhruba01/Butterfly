@@ -216,7 +216,7 @@ const FEATURED_TILE_IDS = [
   'database-studio',
   'figma-connect',
   'google-workspace',
-  'code-sandbox',
+  'google-sheets',
   'canva-assistant',
 ]
 
@@ -438,20 +438,20 @@ export default function PluginsPage({ onToast }) {
         <section className="plugins-featured-banner" aria-label="Featured plugin">
           <div className="plugins-featured-stage">
             <div className="plugins-featured-tiles">
-              {featuredTiles.map((tile, index) => {
+              {featuredTiles.map((tile) => {
                 const TileIcon = tile.icon
                 const isSelected = tile.id === featuredPlugin.id
                 return (
                   <button
                     key={tile.id}
                     type="button"
-                    className={`plugins-featured-tile tile-pos-${index} ${isSelected ? 'is-selected' : ''}`}
+                    className={`plugins-featured-tile ${isSelected ? 'is-selected' : ''}`}
                     style={!tile.bareIcon && tile.iconColor ? { color: tile.iconColor } : undefined}
                     onClick={() => setActiveFeaturedId(tile.id)}
                     aria-label={`Preview featured plugin ${tile.name}`}
                     aria-pressed={isSelected}
                   >
-                    <TileIcon width={26} height={26} aria-hidden="true" />
+                    <TileIcon width={34} height={34} aria-hidden="true" />
                   </button>
                 )
               })}

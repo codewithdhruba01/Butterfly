@@ -39,9 +39,9 @@ describe('PluginsPage', () => {
       expect(screen.getByText(label)).toBeTruthy()
     }
 
-    fireEvent.click(screen.getByRole('button', { name: 'Preview featured plugin Code Sandbox' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Preview featured plugin Google Sheets' }))
     const featuredRegion = screen.getByRole('region', { name: 'Featured plugin' })
-    expect(within(featuredRegion).getByRole('button', { name: 'Uninstall Code Sandbox' })).toBeTruthy()
+    expect(within(featuredRegion).getByRole('button', { name: 'Install Google Sheets' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'Install Google Docs' }))
     expect(onToast).toHaveBeenCalledWith({
