@@ -13,14 +13,12 @@ import Canva from '../components/icons/Canva.jsx'
 import Codesandbox from '../components/icons/Codesandbox.jsx'
 import Figma from '../components/icons/Figma.jsx'
 import GoogleDrive from '../components/icons/GoogleDrive.jsx'
+import GoogleSheets from '../components/icons/GoogleSheets.jsx'
+import GoogleSlides from '../components/icons/GoogleSlides.jsx'
+import GoogleCalendar from '../components/icons/GoogleCalendar.jsx'
+import Gmail from '../components/icons/Gmail.jsx'
 import MySQL from '../components/icons/MySQL.jsx'
-import {
-  GmailIcon,
-  GoogleCalendarIcon,
-  GoogleDocsIcon,
-  GoogleSheetsIcon,
-  GoogleSlidesIcon,
-} from '../components/icons/GoogleWorkspaceIcons.jsx'
+import { GoogleDocsIcon } from '../components/icons/GoogleWorkspaceIcons.jsx'
 import '../styles/plugins.css'
 
 const PLUGIN_SECTIONS = [
@@ -59,7 +57,7 @@ const AVAILABLE_PLUGINS = [
     id: 'google-sheets',
     name: 'Google Sheets',
     category: 'workspace',
-    icon: GoogleSheetsIcon,
+    icon: GoogleSheets,
     bareIcon: true,
     author: 'Google',
     description: 'Read, write, and format spreadsheets.',
@@ -72,7 +70,7 @@ const AVAILABLE_PLUGINS = [
     id: 'google-slides',
     name: 'Google Slides',
     category: 'workspace',
-    icon: GoogleSlidesIcon,
+    icon: GoogleSlides,
     bareIcon: true,
     author: 'Google',
     description: 'Read, edit, and export presentations.',
@@ -98,7 +96,7 @@ const AVAILABLE_PLUGINS = [
     id: 'google-calendar',
     name: 'Google Calendar',
     category: 'workspace',
-    icon: GoogleCalendarIcon,
+    icon: GoogleCalendar,
     bareIcon: true,
     author: 'Google',
     description: 'Check availability, schedule events, and RSVP.',
@@ -111,7 +109,7 @@ const AVAILABLE_PLUGINS = [
     id: 'gmail',
     name: 'Gmail',
     category: 'workspace',
-    icon: GmailIcon,
+    icon: Gmail,
     bareIcon: true,
     author: 'Google',
     description: 'Search, read, draft, and send emails in Gmail.',
