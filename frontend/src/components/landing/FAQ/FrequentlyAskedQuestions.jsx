@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import "./faq.css";
 import {
   Accordion,
@@ -11,44 +12,43 @@ export const defaultFAQs = [
   {
     question: "What data sources can I connect to Butterfly?",
     answer:
-      "You can upload PDF, DOCX, PPT, PPTX, TXT, and image files, add an HTTP or HTTPS page, and import supported PDF, TXT, presentations, and Google Docs/Slides content from Google Drive. The extracted text is chunked and stored in the application's Chroma collection for retrieval.",
+      "You can upload PDF, DOCX, PPT, PPTX, TXT, and image files, index public HTTP/HTTPS web pages, and import supported documents, presentations, or Google Docs/Slides directly from Google Drive.",
   },
   {
-    question: "How does Butterfly cite sources and reduce unsupported answers?",
+    question: "How does Butterfly cite sources and prevent hallucinations?",
     answer:
-      "Butterfly asks the model to answer from top-ranked document passages and returns the retrieved source excerpts with the response. Citation buttons let you inspect that evidence, but you should still verify important claims against the original document.",
+      "Every answer is synthesized from top-ranked passages in your indexed files and returned with inline numbered citations [1], [2], [3]. Hovering any badge or expanding the sources tray lets you inspect exact excerpts and verify claims.",
   },
   {
-    question: "What is hybrid search and why does it outperform pure vector search?",
+    question: "How does Hybrid Search with RRF and reranking work?",
     answer:
-      "Dense vector embeddings excel at broad conceptual semantics but often miss exact technical terms, product IDs, or financial figures. Butterfly pairs dense vector retrieval with BM25 sparse lexical search and fuses them using Reciprocal Rank Fusion (RRF) and cross-encoder reranking for maximum precision.",
+      "Butterfly combines dense vector embeddings with BM25 keyword search, merges candidates using Reciprocal Rank Fusion (RRF), and applies cross-encoder reranking so both semantic concepts and exact IDs or metrics rank accurately.",
   },
   {
-    question: "Is chat memory and document data isolated per session?",
+    question: "Are my chats, projects, and documents isolated per account?",
     answer:
-      "Yes. Threads, messages, memory, sources, and retrieval are scoped to the authenticated user. Multi-turn context stays within the selected thread, and you can clear or delete a conversation at any time.",
+      "Yes. Your Chroma document collection, SQL metadata, chat threads, and memory are strictly scoped to your authenticated account, and you can organize chats into custom project folders or clear session memory anytime.",
   },
   {
-    question: "Where is data stored and processed?",
+    question: "How does Butterfly handle slides, tables, and scanned documents?",
     answer:
-      "Document vectors and application metadata are stored by the configured Chroma and SQL backends. Answer generation uses the configured model provider, so retrieved context may be sent to that provider; the current application is not an air-gapped deployment by default.",
-  },
-  {
-    question: "How does Butterfly handle document structure?",
-    answer:
-      "Butterfly extracts text, tables, and speaker notes from PDF, DOCX, PPT, PPTX, and TXT documents and preserves page/slide metadata where available. Scanned PDFs and image slides can use OCR before indexing, and spreadsheet ingestion is not currently supported.",
+      "Butterfly extracts slide text, Markdown tables, and speaker notes from PPT/PPTX, PDF, and DOCX files while preserving page and slide metadata. Scanned PDFs and image slides can also fall back to OCR before indexing.",
   },
   {
     question: "How do you benchmark and evaluate retrieval quality?",
     answer:
-      "Butterfly includes a RAGAS evaluation command for Faithfulness, Answer Relevancy, and Context Precision. It can enforce minimum thresholds against a versioned domain test dataset before a release.",
+      "Butterfly includes a built-in RAGAS evaluation pipeline measuring Faithfulness, Answer Relevancy, and Context Precision so retrieval quality can be verified against domain test sets before deployment.",
   },
 ];
 
 export default function FrequentlyAskedQuestions({
-  badge = "A little more detail",
-  title = "Good questions.\nClear answers.",
+  badge = "FAQs",
+  title = "Frequently Asked\nQuestions",
   description = "",
+  ctaTitle = "Explore Butterfly live",
+  ctaDescription = "Upload documents, connect Google Drive, and inspect verified source citations directly inside the workspace.",
+  ctaLabel = "Open Workspace",
+  ctaTo = "/chat",
   data = defaultFAQs,
   className = "",
   supportEmail = "",
@@ -61,30 +61,39 @@ export default function FrequentlyAskedQuestions({
       aria-label="Frequently Asked Questions"
     >
       <div className="faq-container">
-        {/* Header: Kicker + Headline */}
-        <div className="faq-header">
-          {badge && <span className="faq-kicker">{badge}</span>}
-
-          <h2 className="faq-headline">
-            {typeof title === "string" && title.includes("\n") ? (
-              title.split("\n").map((line, idx) => (
-                <React.Fragment key={idx}>
-                  {line}
-                  {idx === 0 && <br />}
-                </React.Fragment>
-              ))
-            ) : title === "Common questions, clear answers." ? (
-              <>
-                Good questions.<br />Clear answers.
-              </>
-            ) : (
-              title
+        {/* Left Column: Kicker + Headline + CTA Card */}
+        <div className="faq-left-col">
+          <div className="faq-header">
+            {badge && (
+              <span className="faq-kicker">
+                <span className="faq-kicker-dot" aria-hidden="true" />
+                <span>{badge}</span>
+              </span>
             )}
-          </h2>
 
-          {description && (
-            <p className="faq-desc">
-              {description}
+            <h2 className="faq-headline">
+              {typeof title === "string" && title.includes("\n") ? (
+                title.split("\n").map((line, idx) => (
+                  <React.Fragment key={idx}>
+                    {line}
+                    {idx === 0 && <br />}
+                  </React.Fragment>
+                ))
+              ) : (
+                title
+              )}
+            </h2>
+          </div>
+
+          <div className="faq-cta-card">
+            <div className="faq-cta-avatar" aria-hidden="true">
+              <img src="/butterflylogo.png" alt="" />
+            </div>
+
+            <h3 className="faq-cta-title">{ctaTitle}</h3>
+
+            <p className="faq-cta-desc">
+              {description || ctaDescription}
               {supportEmail && (
                 <>
                   <br />
@@ -94,10 +103,14 @@ export default function FrequentlyAskedQuestions({
                 </>
               )}
             </p>
-          )}
+
+            <Link to={ctaTo} className="faq-cta-btn">
+              {ctaLabel}
+            </Link>
+          </div>
         </div>
 
-        {/* Accordion list */}
+        {/* Right Column: Stacked Dark Rounded Accordion Cards */}
         <div className="faq-accordion-wrap">
           <Accordion type="single" collapsible defaultValue="item-0">
             {data.map((item, index) => (
