@@ -2,7 +2,9 @@
 /* The editorial serif belongs only to the primary headings on the homepage.
    Product UI, legal pages, cards, modals, and chat keep the interface font. */
 .hero-section h1,
-.services-section .services-title{font-family:'Redaction 35',Georgia,"Times New Roman",Times,serif!important}
+.services-section .services-title,
+.feature-showcase-section .feature-stage-title,
+.context-section .context-title{font-family:'Redaction 35',Georgia,"Times New Roman",Times,serif!important}
 .bento-section .section-head-dark>h2{font-family:var(--heading-font)!important}
 
 .faq-root-section .faq-headline,
