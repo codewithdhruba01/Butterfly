@@ -1,7 +1,5 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { HugeiconsIcon } from '@hugeicons/react'
-import { LayoutAlignRightIcon } from '@hugeicons/core-free-icons'
 import {
   ArrowDown,
   ArrowUp,
@@ -14,9 +12,11 @@ import {
   FolderSync,
   Globe,
   Maximize2,
+  Menu,
   Mic,
   Minimize2,
   MoreHorizontal,
+  MoreVertical,
   Paperclip,
   Plus,
   RefreshCw,
@@ -26,6 +26,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
+import WrittingIcon from '../components/icons/Writting.jsx'
 import {
   createBackendThread,
   deleteBackendThread,
@@ -682,11 +683,30 @@ export default function Chat({ user, onUserChange, onToast }) {
   const bottomRef = useRef(null)
   const chatScrollRef = useRef(null)
   const sourceDropdownRef = useRef(null)
+  const topSourceDropdownRef = useRef(null)
   const threadMenuRef = useRef(null)
   const projectMenuRef = useRef(null)
   const renameInputRef = useRef(null)
   const projectInputRef = useRef(null)
   const [showScrollBottom, setShowScrollBottom] = useState(false)
+  const [isCompactViewport, setIsCompactViewport] = useState(() => (
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 920px)').matches
+      : false
+  ))
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return undefined
+    const mediaQuery = window.matchMedia('(max-width: 920px)')
+    const syncViewport = (event) => setIsCompactViewport(event.matches)
+    setIsCompactViewport(mediaQuery.matches)
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', syncViewport)
+      return () => mediaQuery.removeEventListener('change', syncViewport)
+    }
+    mediaQuery.addListener?.(syncViewport)
+    return () => mediaQuery.removeListener?.(syncViewport)
+  }, [])
 
   const handleChatScroll = () => {
     const el = chatScrollRef.current
@@ -697,7 +717,7 @@ export default function Chat({ user, onUserChange, onToast }) {
   }
 
   const scrollToBottom = () => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    bottomRef.current?.scrollIntoView?.({ behavior: 'smooth' })
   }
 
   const appView = location.pathname.endsWith('/data')
@@ -872,7 +892,7 @@ export default function Chat({ user, onUserChange, onToast }) {
   }, [activeThreadId])
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
+    bottomRef.current?.scrollIntoView?.({ behavior: 'smooth' })
     handleChatScroll()
   }, [messages, loading])
 
@@ -896,7 +916,9 @@ export default function Chat({ user, onUserChange, onToast }) {
 
   useEffect(() => {
     function handleClickOutside(event) {
-      if (sourceDropdownRef.current && !sourceDropdownRef.current.contains(event.target)) {
+      const clickedInsideComposer = sourceDropdownRef.current?.contains(event.target)
+      const clickedInsideHeader = topSourceDropdownRef.current?.contains(event.target)
+      if (!clickedInsideComposer && !clickedInsideHeader) {
         setSourceMenuOpen(false)
       }
     }
@@ -1698,22 +1720,168 @@ export default function Chat({ user, onUserChange, onToast }) {
     }
   }
 
+  const renderSourcesSelector = (compactMode = false) => {
+    const showPopover = sourceMenuOpen && (compactMode ? isCompactViewport : !isCompactViewport)
+    return (
+      <div
+        className={compactMode ? 'source-dropdown chat-mobile-source-dropdown' : 'source-dropdown'}
+        ref={compactMode ? topSourceDropdownRef : sourceDropdownRef}
+      >
+        <button
+          type="button"
+          className={compactMode ? 'source-dropdown-btn chat-mobile-source-btn' : 'source-dropdown-btn'}
+          onClick={() => {
+            setSourceMenuOpen((prev) => !prev)
+            if (!sourceMenuOpen) void refreshIndexedSources()
+          }}
+          title="Sources selector"
+          aria-expanded={sourceMenuOpen}
+        >
+          <span>
+            {selectedSourceKeys.size > 0
+              ? `${selectedSourceKeys.size} Sources`
+              : (t('sources') || 'Sources')}
+          </span>
+          <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
+        </button>
+        {showPopover && (
+          <div className="source-dropdown-menu" aria-busy={sourcesBusy} role="dialog" aria-label="Sources selector">
+            <div className="source-gemini-header">
+              <span className="source-gemini-count">
+                {selectedSourceKeys.size > 0
+                  ? `${selectedSourceKeys.size} of ${indexedSources.length} selected`
+                  : `${indexedSources.length} sources available`}
+              </span>
+              <div className="source-gemini-header-actions">
+                {indexedSources.length > 0 && (
+                  <button
+                    type="button"
+                    className="source-gemini-header-link"
+                    disabled={sourcesUnindexing}
+                    onClick={() => {
+                      if (selectedSourceKeys.size === indexedSources.length) {
+                        setSelectedSourceKeys(new Set())
+                      } else {
+                        setSelectedSourceKeys(new Set(indexedSources.map((s) => s.key)))
+                      }
+                    }}
+                  >
+                    {selectedSourceKeys.size === indexedSources.length ? 'Clear' : 'Select all'}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="source-gemini-refresh-btn"
+                  onClick={refreshIndexedSources}
+                  disabled={sourcesBusy}
+                  title={sourcesUnindexing ? 'Unindexing sources…' : 'Refresh sources'}
+                  aria-label={sourcesUnindexing ? 'Unindexing sources' : 'Refresh sources'}
+                >
+                  <RefreshCw size={12} className={sourcesBusy ? 'spin' : ''} />
+                </button>
+              </div>
+            </div>
+
+            <div className="source-gemini-divider" />
+
+            <div className="source-gemini-list">
+              {/* "All sources" Option */}
+              <button
+                type="button"
+                className={`source-gemini-item ${selectedSourceKeys.size === 0 ? 'is-selected' : ''}`}
+                onClick={() => setSelectedSourceKeys(new Set())}
+              >
+                <span className="source-item-check-slot">
+                  {selectedSourceKeys.size === 0 && <Check size={17} strokeWidth={2.4} />}
+                </span>
+                <span className="source-item-text">
+                  <span className="source-item-title">All sources</span>
+                  <span className="source-item-sub">Search across all indexed data</span>
+                </span>
+                {selectedSourceKeys.size === 0 && (
+                  <span className="source-item-badge">Active</span>
+                )}
+              </button>
+
+              {/* Individual Sources */}
+              {indexedSources.length === 0 && (
+                <div className="source-empty-msg">
+                  <strong>No sources indexed</strong>
+                  <span>Upload files or links to start grounding</span>
+                </div>
+              )}
+
+              {indexedSources.map((source) => {
+                const isSelected = selectedSourceKeys.has(source.key)
+                return (
+                  <button
+                    key={source.key}
+                    type="button"
+                    className={`source-gemini-item ${isSelected ? 'is-selected' : ''}`}
+                    disabled={sourcesUnindexing}
+                    onClick={() => toggleSourceSelection(source.key)}
+                  >
+                    <span className="source-item-check-slot">
+                      {isSelected && <Check size={17} strokeWidth={2.4} />}
+                    </span>
+                    <span className="source-item-text">
+                      <span className="source-item-title">{source.source}</span>
+                      <span className="source-item-sub">{formatSourceSubtitle(source.type)}</span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            {selectedSourceKeys.size > 0 && (
+              <>
+                <div className="source-gemini-divider" />
+                <button
+                  type="button"
+                  className="source-gemini-item is-danger"
+                  onClick={unindexSelectedSources}
+                  disabled={sourcesBusy}
+                >
+                  <span className="source-item-check-slot">
+                    <Trash2 size={16} />
+                  </span>
+                  <span className="source-item-text">
+                    <span className="source-item-title">
+                      {sourcesUnindexing ? 'Unindexing…' : `Unindex selected (${selectedSourceKeys.size})`}
+                    </span>
+                    <span className="source-item-sub">Remove from search index</span>
+                  </span>
+                </button>
+              </>
+            )}
+
+            <div className="source-gemini-divider" />
+
+            <button
+              type="button"
+              className="source-gemini-item is-nav"
+              onClick={() => {
+                setSourceMenuOpen(false)
+                navigate('/chat/data')
+              }}
+            >
+              <span className="source-item-check-slot">
+                <Database size={16} />
+              </span>
+              <span className="source-item-text">
+                <span className="source-item-title">Data Center</span>
+                <span className="source-item-sub">Manage & sync sources</span>
+              </span>
+              <ChevronRight size={16} className="source-item-arrow" />
+            </button>
+          </div>
+        )}
+      </div>
+    )
+  }
+
   return (
     <section className={`chat-page ${sidebarCollapsed ? 'collapsed' : ''}`}>
-      <button
-        className={`compact-sidebar-open-btn ${compactSidebarOpen ? 'is-hidden' : ''}`}
-        type="button"
-        onClick={() => {
-          setSidebarCollapsed(false)
-          setCompactSidebarOpen(true)
-        }}
-        aria-label="Open sidebar"
-        aria-expanded={compactSidebarOpen}
-        aria-controls="chat-navigation-sidebar"
-        title="Open sidebar"
-      >
-        <HugeiconsIcon icon={LayoutAlignRightIcon} size={20} />
-      </button>
 
       <Sidebar
         sidebarCollapsed={sidebarCollapsed}
@@ -1897,6 +2065,69 @@ export default function Chat({ user, onUserChange, onToast }) {
       )}
 
       <section className={`chat-canvas ${appView !== 'chat' ? 'utility-view' : ''} ${appView === 'chat' && messages.length === 0 ? 'is-empty' : ''}`}>
+        <header className="chat-mobile-topbar">
+          <div className="chat-mobile-topbar-left">
+            <button
+              className={`compact-sidebar-open-btn ${compactSidebarOpen ? 'is-hidden' : ''}`}
+              type="button"
+              onClick={() => {
+                setSidebarCollapsed(false)
+                setCompactSidebarOpen(true)
+              }}
+              aria-label="Open sidebar"
+              aria-expanded={compactSidebarOpen}
+              aria-controls="chat-navigation-sidebar"
+              title="Open sidebar"
+            >
+              <Menu size={20} strokeWidth={1.8} />
+            </button>
+
+            {appView === 'chat' ? (
+              <div className="chat-mobile-brand-source">
+                <span className="chat-mobile-brand-name">Butterfly</span>
+                {renderSourcesSelector(true)}
+              </div>
+            ) : (
+              <span className="chat-mobile-view-title">
+                {appView === 'data' ? 'Data Center' : (t('plugins') || 'Plugins')}
+              </span>
+            )}
+          </div>
+
+          <div className="chat-mobile-topbar-right">
+            <button
+              type="button"
+              className="chat-mobile-icon-btn"
+              onClick={startNewChat}
+              aria-label={t('newChat') || 'New chat'}
+              title={t('newChat') || 'New chat'}
+            >
+              <WrittingIcon size={18} />
+            </button>
+            {appView === 'chat' && messages.length > 0 && activeThread ? (
+              <button
+                type="button"
+                className="chat-mobile-icon-btn"
+                onClick={(event) => openThreadMenu(event, activeThread)}
+                aria-label={`Options for ${activeThread.title || 'New Chat'}`}
+                aria-expanded={threadMenu?.id === activeThread.id}
+                title="Chat options"
+              >
+                <MoreVertical size={18} />
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="chat-mobile-avatar-btn"
+                onClick={() => openSettingsModal('general')}
+                aria-label="Open settings"
+                title={user?.name || displayName}
+              >
+                <UserAvatar user={user} displayName={displayName} maxInitials={2} className="chat-mobile-avatar-inner" />
+              </button>
+            )}
+          </div>
+        </header>
 
         {appView === 'data' && (
           <div className="embedded-data-center">
@@ -1924,6 +2155,7 @@ export default function Chat({ user, onUserChange, onToast }) {
               <div className="message-stack">
                 {!messages.length && !loading && (
                   <div className="chat-empty-state">
+                    <img src="/butterflylogo.png" alt="" className="chat-empty-logo" aria-hidden="true" />
                     {activeProject && (
                       <div className="chat-empty-project-pill">
                         <ProjectIcon icon={activeProject.icon} color={activeProject.color} size={15} />
@@ -2165,158 +2397,7 @@ export default function Chat({ user, onUserChange, onToast }) {
                   )}
                 </div>
                 <div className="chat-input-right-tools">
-                  <div className="source-dropdown" ref={sourceDropdownRef}>
-                    <button
-                      type="button"
-                      className="source-dropdown-btn"
-                      onClick={() => {
-                        setSourceMenuOpen((prev) => !prev)
-                        if (!sourceMenuOpen) void refreshIndexedSources()
-                      }}
-                      title="Sources selector"
-                      aria-expanded={sourceMenuOpen}
-                    >
-                      <span>
-                        {selectedSourceKeys.size > 0
-                          ? `${selectedSourceKeys.size} Sources`
-                          : (t('sources') || 'Sources')}
-                      </span>
-                      <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
-                    </button>
-                    {sourceMenuOpen && (
-                      <div className="source-dropdown-menu" aria-busy={sourcesBusy} role="dialog" aria-label="Sources selector">
-                        <div className="source-gemini-header">
-                          <span className="source-gemini-count">
-                            {selectedSourceKeys.size > 0
-                              ? `${selectedSourceKeys.size} of ${indexedSources.length} selected`
-                              : `${indexedSources.length} sources available`}
-                          </span>
-                          <div className="source-gemini-header-actions">
-                            {indexedSources.length > 0 && (
-                              <button
-                                type="button"
-                                className="source-gemini-header-link"
-                                disabled={sourcesUnindexing}
-                                onClick={() => {
-                                  if (selectedSourceKeys.size === indexedSources.length) {
-                                    setSelectedSourceKeys(new Set())
-                                  } else {
-                                    setSelectedSourceKeys(new Set(indexedSources.map((s) => s.key)))
-                                  }
-                                }}
-                              >
-                                {selectedSourceKeys.size === indexedSources.length ? 'Clear' : 'Select all'}
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              className="source-gemini-refresh-btn"
-                              onClick={refreshIndexedSources}
-                              disabled={sourcesBusy}
-                              title={sourcesUnindexing ? 'Unindexing sources…' : 'Refresh sources'}
-                              aria-label={sourcesUnindexing ? 'Unindexing sources' : 'Refresh sources'}
-                            >
-                              <RefreshCw size={12} className={sourcesBusy ? 'spin' : ''} />
-                            </button>
-                          </div>
-                        </div>
-
-                        <div className="source-gemini-divider" />
-
-                        <div className="source-gemini-list">
-                          {/* "All sources" Option (matches "Auto / Adapts to your needs") */}
-                          <button
-                            type="button"
-                            className={`source-gemini-item ${selectedSourceKeys.size === 0 ? 'is-selected' : ''}`}
-                            onClick={() => setSelectedSourceKeys(new Set())}
-                          >
-                            <span className="source-item-check-slot">
-                              {selectedSourceKeys.size === 0 && <Check size={17} strokeWidth={2.4} />}
-                            </span>
-                            <span className="source-item-text">
-                              <span className="source-item-title">All sources</span>
-                              <span className="source-item-sub">Search across all indexed data</span>
-                            </span>
-                            {selectedSourceKeys.size === 0 && (
-                              <span className="source-item-badge">Active</span>
-                            )}
-                          </button>
-
-                          {/* Individual Sources */}
-                          {indexedSources.length === 0 && (
-                            <div className="source-empty-msg">
-                              <strong>No sources indexed</strong>
-                              <span>Upload files or links to start grounding</span>
-                            </div>
-                          )}
-
-                          {indexedSources.map((source) => {
-                            const isSelected = selectedSourceKeys.has(source.key)
-                            return (
-                              <button
-                                key={source.key}
-                                type="button"
-                                className={`source-gemini-item ${isSelected ? 'is-selected' : ''}`}
-                                disabled={sourcesUnindexing}
-                                onClick={() => toggleSourceSelection(source.key)}
-                              >
-                                <span className="source-item-check-slot">
-                                  {isSelected && <Check size={17} strokeWidth={2.4} />}
-                                </span>
-                                <span className="source-item-text">
-                                  <span className="source-item-title">{source.source}</span>
-                                  <span className="source-item-sub">{formatSourceSubtitle(source.type)}</span>
-                                </span>
-                              </button>
-                            )
-                          })}
-                        </div>
-
-                        {selectedSourceKeys.size > 0 && (
-                          <>
-                            <div className="source-gemini-divider" />
-                            <button
-                              type="button"
-                              className="source-gemini-item is-danger"
-                              onClick={unindexSelectedSources}
-                              disabled={sourcesBusy}
-                            >
-                              <span className="source-item-check-slot">
-                                <Trash2 size={16} />
-                              </span>
-                              <span className="source-item-text">
-                                <span className="source-item-title">
-                                  {sourcesUnindexing ? 'Unindexing…' : `Unindex selected (${selectedSourceKeys.size})`}
-                                </span>
-                                <span className="source-item-sub">Remove from search index</span>
-                              </span>
-                            </button>
-                          </>
-                        )}
-
-                        <div className="source-gemini-divider" />
-
-                        {/* Data Center Nav (matches "Thinking level ▸") */}
-                        <button
-                          type="button"
-                          className="source-gemini-item is-nav"
-                          onClick={() => {
-                            setSourceMenuOpen(false)
-                            navigate('/chat/data')
-                          }}
-                        >
-                          <span className="source-item-check-slot">
-                            <Database size={16} />
-                          </span>
-                          <span className="source-item-text">
-                            <span className="source-item-title">Data Center</span>
-                            <span className="source-item-sub">Manage & sync sources</span>
-                          </span>
-                          <ChevronRight size={16} className="source-item-arrow" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
+                  {renderSourcesSelector(false)}
 
                   <button
                     type="button"
