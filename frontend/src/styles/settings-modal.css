@@ -1153,60 +1153,400 @@
   flex-wrap: wrap;
 }
 
-/* Responsive */
-@media (max-width: 680px) {
-  .account-details-grid {
-    grid-template-columns: 1fr;
+/* Responsive Tablet & Mobile */
+@media (max-width: 760px) {
+  .settings-modal-backdrop,
+  .chatgpt-settings-backdrop {
+    padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom));
   }
-  .account-hero-top {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .account-service-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .about-specs-grid {
-    grid-template-columns: 1fr;
-  }
-  .about-hero-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-  .about-card-row {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+
   .settings-modal-dialog,
   .chatgpt-settings-dialog {
     flex-direction: column;
-    height: 90vh;
-    max-height: 90vh;
-    border-radius: 18px !important;
-    padding: 6px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95), inset 0 0 0 5px #171717, inset 0 0 0 6px #28282c !important;
+    max-width: 100%;
+    height: min(88dvh, 720px);
+    max-height: calc(100dvh - 20px);
+    border-radius: 16px !important;
+    padding: 4px;
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.95),
+      inset 0 0 0 3px #171717,
+      inset 0 0 0 4px #28282c !important;
   }
+
   .settings-modal-sidebar,
   .chatgpt-settings-sidebar {
     width: 100%;
-    min-width: 100%;
+    min-width: 0;
+    flex-shrink: 0;
     border-right: none;
     border-bottom: 1px solid #28282c;
-    border-radius: 12px 12px 0 0;
-    padding: 0.75rem;
+    border-radius: 11px 11px 0 0;
+    padding: 10px 10px 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
   }
-  .settings-modal-content,
-  .chatgpt-settings-content {
-    border-radius: 0 0 12px 12px;
+
+  .settings-search-wrap,
+  .chatgpt-search-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    margin-bottom: 0;
   }
+
+  .settings-sidebar-top,
+  .chatgpt-sidebar-top {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+  }
+
+  .settings-close-btn,
+  .chatgpt-close-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .settings-search-input,
+  .chatgpt-search-input {
+    height: 34px;
+    padding: 6px 10px 6px 32px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
   .settings-nav-list,
   .chatgpt-nav-list {
+    grid-column: 1 / -1;
+    grid-row: 2;
     flex-direction: row;
     overflow-x: auto;
-    padding-bottom: 4px;
+    gap: 6px;
+    padding: 0 0 2px;
   }
+
   .settings-nav-item,
   .chatgpt-nav-item {
+    width: auto;
+    flex: 0 0 auto;
     white-space: nowrap;
+    padding: 6px 11px;
+    gap: 6px;
+    font-size: 12px;
+    border-radius: 9999px;
+  }
+
+  .settings-nav-item svg,
+  .chatgpt-nav-item svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .settings-product-version {
+    display: none;
+  }
+
+  .settings-modal-content,
+  .chatgpt-settings-content {
+    min-height: 0;
+    border-radius: 0 0 11px 11px;
+  }
+
+  .settings-content-header,
+  .chatgpt-content-header {
+    padding: 10px 14px 8px;
+  }
+
+  .settings-content-header h2,
+  .chatgpt-content-header h2 {
+    font-size: 1rem !important;
+  }
+
+  .settings-content-scroll,
+  .chatgpt-content-scroll {
+    padding: 12px 14px 18px;
+    gap: 12px;
+  }
+
+  /* Compact inner cards matching mobile density */
+  .settings-banner-card,
+  .chatgpt-banner-card,
+  .data-control-card,
+  .about-hero-card,
+  .about-card-row,
+  .account-hero-card {
+    border-radius: 13px !important;
+    box-shadow:
+      inset 0 0 0 3px #171717,
+      inset 0 0 0 4px #28282c !important;
+    padding: 12px 13px !important;
+    gap: 10px !important;
+  }
+
+  .settings-banner-icon,
+  .chatgpt-banner-icon,
+  .data-control-icon-box,
+  .about-hero-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .settings-banner-icon svg,
+  .data-control-icon-box svg,
+  .about-hero-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .settings-banner-text h4,
+  .chatgpt-banner-text h4,
+  .data-control-title-group h4,
+  .about-card-info h4 {
+    font-size: 13.5px !important;
+    margin-bottom: 2px;
+  }
+
+  .settings-banner-text p,
+  .chatgpt-banner-text p,
+  .data-control-title-group p,
+  .about-card-info p,
+  .about-hero-description {
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+  }
+
+  .settings-banner-text p,
+  .chatgpt-banner-text p {
+    margin-bottom: 8px;
+  }
+
+  .settings-banner-action-btn,
+  .chatgpt-banner-action-btn,
+  .settings-btn-primary,
+  .chatgpt-btn-primary,
+  .settings-btn-secondary,
+  .chatgpt-btn-secondary,
+  .settings-btn-danger,
+  .chatgpt-btn-danger {
+    padding: 6px 13px;
+    font-size: 12px;
+  }
+
+  .settings-row-item,
+  .chatgpt-row {
+    padding: 10px 0;
+    gap: 12px;
+  }
+
+  .settings-row-info,
+  .chatgpt-row-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .settings-row-title,
+  .chatgpt-row-title {
+    font-size: 13px;
+  }
+
+  .settings-row-desc,
+  .chatgpt-row-desc {
+    font-size: 11.5px;
+    line-height: 1.38;
+  }
+
+  .settings-select,
+  .chatgpt-select {
+    font-size: 12px;
+    padding: 6px 24px 6px 10px;
+    max-width: 148px;
+  }
+
+  .account-hero-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .account-avatar-wrapper {
+    width: 46px;
+    height: 46px;
+  }
+
+  .account-avatar-img {
+    font-size: 17px;
+  }
+
+  .account-user-name {
+    font-size: 15px;
+  }
+
+  .account-user-email {
+    font-size: 12px;
+  }
+
+  .account-badges-group {
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .account-pill-chip,
+  .account-badge-verified {
+    font-size: 10.5px;
+    padding: 2px 7px;
+  }
+
+  .account-details-grid {
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .account-detail-cell {
+    padding: 8px 10px;
+    border-radius: 9px;
+  }
+
+  .account-detail-label {
+    font-size: 10px;
+  }
+
+  .account-detail-value {
+    font-size: 12px;
+  }
+
+  .account-security-item {
+    padding: 9px 10px;
+    gap: 9px;
+  }
+
+  .account-security-item-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+  }
+
+  .account-security-item-text h5 {
+    font-size: 12.5px;
+  }
+
+  .account-security-item-text p {
+    font-size: 11.5px;
+  }
+
+  .account-service-row {
+    padding: 10px 11px;
+    gap: 10px;
+  }
+
+  .account-service-info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .account-service-name {
+    font-size: 13px;
+  }
+
+  .account-service-desc {
+    font-size: 11.5px;
+  }
+
+  .about-hero-header,
+  .data-control-header,
+  .about-card-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .about-hero-title-group h3 {
+    font-size: 1.02rem;
+  }
+
+  .about-hero-title-group p {
+    font-size: 11.5px;
+  }
+
+  .about-specs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .about-spec-card {
+    border-radius: 12px !important;
+    box-shadow:
+      inset 0 0 0 2px #171717,
+      inset 0 0 0 3px #28282c !important;
+    padding: 10px 11px;
+    gap: 5px;
+  }
+
+  .about-spec-icon-box {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+  }
+
+  .about-spec-icon-box svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .about-spec-tag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .about-spec-card h4 {
+    font-size: 12.5px;
+  }
+
+  .about-spec-card p {
+    font-size: 11px;
+  }
+
+  .data-specs-pill-row,
+  .about-pills-row {
+    gap: 5px;
+    padding-top: 6px;
+  }
+
+  .data-spec-chip,
+  .about-pill {
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+
+  .settings-shortcut-grid,
+  .chatgpt-shortcut-grid {
+    gap: 6px 10px;
+  }
+
+  .settings-shortcut-label,
+  .chatgpt-shortcut-label {
+    font-size: 12px;
+  }
+
+  .settings-kbd,
+  .chatgpt-kbd {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .account-details-grid,
+  .about-specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-row-item,
+  .chatgpt-row {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 }
