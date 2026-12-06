@@ -40,6 +40,7 @@ describe('account page modes', () => {
 
     expect(screen.getByRole('heading', { name: 'Sign Up Account' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Butterfly' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Butterfly home' }).getAttribute('href')).toBe('/')
     expect(screen.getByTestId('location').textContent).toBe('/login?mode=signup')
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Log in' })[0])

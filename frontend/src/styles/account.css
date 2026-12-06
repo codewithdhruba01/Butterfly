@@ -2,6 +2,7 @@
    Butterfly Authentication Page (Login & Signup)
    Design matching high-fidelity dark purple-mesh onboarding theme
    ============================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&display=swap');
 
 .account-page {
   box-sizing: border-box;
@@ -12,9 +13,14 @@
   min-height: 100svh;
   padding: 16px;
   overflow-x: hidden;
-  background: #000000;
+  background: #131314;
   color: #ffffff;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Geist', 'Geist Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.account-page button,
+.account-page input {
+  font-family: inherit;
 }
 
 /* ─── Left Visual / Onboarding Card ─── */
@@ -24,10 +30,10 @@
   min-height: calc(100vh - 32px);
   min-height: calc(100svh - 32px);
   border-radius: 28px;
-  background: #08070d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0e0e0e;
+  border: none;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: none;
 }
 
 .account-visual-glow {
@@ -67,7 +73,7 @@
   align-items: center;
   gap: 8px;
   color: #ffffff;
-  font-family: 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: inherit;
   font-size: 19px;
   font-weight: 600;
   text-decoration: none;
@@ -77,7 +83,7 @@
 }
 
 .account-brand span {
-  font-family: 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: inherit;
   font-weight: 600;
 }
 
@@ -103,7 +109,7 @@
 }
 
 .account-visual-desc {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: inherit;
   color: #94949e;
   font-size: 14.5px;
   line-height: 1.5;
@@ -174,6 +180,7 @@
 
 /* ─── Right Form Panel ─── */
 .account-form-panel {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -181,11 +188,22 @@
   align-items: center;
   min-height: calc(100vh - 32px);
   min-height: calc(100svh - 32px);
+  min-height: calc(100dvh - 32px);
   padding: 24px clamp(20px, 4vw, 48px);
-  background: #000000;
+  background: #131314;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+}
+
+.account-mobile-glow,
+.account-mobile-header {
+  display: none;
 }
 
 .account-form-wrap {
+  position: relative;
+  z-index: 1;
   width: min(100%, 420px);
   margin: auto;
   display: flex;
@@ -220,9 +238,10 @@
 /* ─── Social Row (Google & Github) ─── */
 .account-social-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 12px;
-  margin-bottom: 20px;
+  width: min(100%, 330px);
+  margin: 0 auto 20px;
 }
 
 .account-social-btn {
@@ -231,8 +250,8 @@
   justify-content: center;
   gap: 9px;
   height: 44px;
-  background: #141416;
-  border: 1px solid #27272a;
+  background: #1c1c1f;
+  border: 1px solid #2c2d33;
   border-radius: 12px;
   color: #e4e4e7;
   font-size: 13.5px;
@@ -242,7 +261,7 @@
 }
 
 .account-social-btn:hover:not(:disabled) {
-  background: #1e1e22;
+  background: #242429;
   border-color: #3f3f46;
 }
 
@@ -301,8 +320,8 @@
   box-sizing: border-box;
   width: 100%;
   height: 48px;
-  background: #141417;
-  border: 1px solid #27272a;
+  background: #1c1c1f;
+  border: 1px solid #2c2d33;
   border-radius: 12px;
   color: #ffffff;
   padding: 0 16px;
@@ -313,13 +332,13 @@
 }
 
 .account-form input:not([type='checkbox']):not([type='radio'])::placeholder {
-  color: #5e5e68;
+  color: #6b6b76;
   opacity: 1;
 }
 
 .account-form input:not([type='checkbox']):not([type='radio']):focus {
   border-color: #8b5cf6;
-  background: #18181c;
+  background: #222227;
   box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
 }
 
@@ -336,15 +355,17 @@
 
 .account-password-field button {
   position: absolute;
-  right: 10px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
   background: transparent;
   border: 0;
   color: #71717a;
   cursor: pointer;
   display: grid;
   place-items: center;
-  padding: 4px;
-  border-radius: 6px;
+  padding: 0;
+  border-radius: 8px;
   transition: color 0.15s;
 }
 
@@ -489,9 +510,10 @@
 /* ─── Responsive Media Queries ─── */
 @media (max-width: 900px) {
   .account-page {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
     padding: 0;
+    background: #131314;
   }
 
   .account-visual-card {
@@ -501,24 +523,109 @@
   .account-form-panel {
     min-height: 100vh;
     min-height: 100svh;
-    padding: 32px 20px;
+    min-height: 100dvh;
+    background: #131314;
+    padding: max(28px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+  }
+
+  .account-mobile-glow {
+    display: block;
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(140vw, 560px);
+    height: 300px;
+    background: radial-gradient(
+      ellipse at 50% 25%,
+      rgba(168, 85, 247, 0.48) 0%,
+      rgba(126, 34, 206, 0.25) 42%,
+      rgba(19, 19, 20, 0) 76%
+    );
+    pointer-events: none;
+    filter: blur(24px);
+    z-index: 0;
+  }
+
+  .account-mobile-header {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .account-mobile-brand {
+    margin-bottom: 0;
+    font-size: 17.5px;
+  }
+
+  .account-mobile-brand .account-brand-logo {
+    height: 24px;
   }
 
   .account-form-wrap {
-    width: min(100%, 380px);
+    width: min(100%, 400px);
   }
 }
 
-@media (max-width: 480px) {
-  .account-names-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .account-form-panel {
+    padding: max(22px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  }
+
+  .account-card-header {
+    margin-bottom: 20px;
   }
 
   .account-card-header h1 {
-    font-size: 24px;
+    font-size: clamp(23px, 6.4vw, 27px);
+  }
+
+  .account-subtitle {
+    font-size: 13px;
   }
 
   .account-social-row {
-    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: min(100%, 310px);
+    margin: 0 auto 16px;
+  }
+
+  .account-social-btn {
+    height: 44px;
+    font-size: 13.5px;
+  }
+
+  .account-divider {
+    margin: 16px 0;
+  }
+
+  .account-form {
+    gap: 13px;
+  }
+
+  /* 16px prevents iOS Safari auto-zoom when tapping inputs */
+  .account-form input:not([type='checkbox']):not([type='radio']) {
+    height: 46px;
+    font-size: 16px;
+    padding: 0 14px;
+  }
+
+  .account-footer {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 520px) {
+  .account-names-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .account-social-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

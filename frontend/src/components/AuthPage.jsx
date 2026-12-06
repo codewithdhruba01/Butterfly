@@ -115,7 +115,15 @@ export default function AuthPage({ onUserChange, onToast }) {
 
       {/* Right form panel */}
       <section className="account-form-panel" aria-labelledby="account-title">
+        <div className="account-mobile-glow" aria-hidden="true" />
         <div className="account-form-wrap">
+          <div className="account-mobile-header">
+            <Link to="/" className="account-brand account-mobile-brand" aria-label="Butterfly home">
+              <img src="/butterflylogo.png" alt="Butterfly logo" className="account-brand-logo" />
+              <span>Butterfly.ai</span>
+            </Link>
+          </div>
+
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               className="account-mode-content"
