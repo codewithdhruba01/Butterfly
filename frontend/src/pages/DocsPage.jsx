@@ -2,15 +2,16 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
   ChevronDown,
   Copy,
-  Edit3,
-  ExternalLink,
-  MessageSquare,
   Share2,
 } from 'lucide-react'
+import { GithubIcon } from '../components/icons/GithubIcon'
+import IssueIcon from '../components/icons/issue'
+import PenIcon from '../components/icons/pen'
 
 // Import MDX documentation files as raw text
 import introDoc from '../content/docs/introduction.mdx?raw'
@@ -67,18 +68,72 @@ function slugify(text) {
     .replace(/\s+/g, '-')
 }
 
+function cleanHeadingText(raw) {
+  return String(raw || '')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/(\*\*|__)(.*?)\1/g, '$2')
+    .replace(/(\*|_)(.*?)\1/g, '$2')
+    .replace(/\s+#*$/, '')
+    .trim()
+}
+
 function extractHeadings(markdownText) {
-  const lines = markdownText.split('\n')
+  const lines = String(markdownText || '').split(/\r?\n/)
   const headings = []
+  let inFence = false
+  let fenceMarker = ''
+
   for (const line of lines) {
-    const match = line.match(/^##\s+(.+)$/)
+    const trimmed = line.trim()
+    const fenceMatch = trimmed.match(/^(`{3,}|~{3,})/)
+    if (fenceMatch) {
+      const marker = fenceMatch[1][0]
+      if (!inFence) {
+        inFence = true
+        fenceMarker = marker
+      } else if (marker === fenceMarker && /^(`{3,}|~{3,})\s*$/.test(trimmed)) {
+        inFence = false
+        fenceMarker = ''
+      }
+      continue
+    }
+    if (inFence) continue
+
+    const match = trimmed.match(/^##\s+(.+)$/)
     if (match) {
-      const text = match[1].trim()
+      const text = cleanHeadingText(match[1])
+      if (!text) continue
       const slug = slugify(text)
-      headings.push({ text, slug })
+      headings.push({ text, slug, level: 2 })
     }
   }
   return headings
+}
+
+function DocsTocList({ headings, activeHeading, onSelect }) {
+  return (
+    <ul className="docs-toc-list">
+      {headings.map((heading, idx) => {
+        const isActive = activeHeading === heading.slug
+        return (
+          <li key={`${heading.slug}-${idx}`}>
+            <a
+              href={`#${heading.slug}`}
+              onClick={(e) => {
+                e.preventDefault()
+                onSelect(heading.slug)
+              }}
+              className={`docs-toc-link level-${heading.level} ${isActive ? 'active' : ''}`}
+            >
+              {heading.text}
+            </a>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 function DocsCodeBlock({ children, ...props }) {
@@ -117,6 +172,7 @@ export default function DocsPage() {
   const rawDocId = searchParams.get('doc') || 'introduction'
   const currentDocId = DOC_ALIASES[rawDocId] || rawDocId
   const [copied, setCopied] = useState(false)
+  const [mobileTocOpen, setMobileTocOpen] = useState(false)
 
   const activeDoc = useMemo(() => {
     return DOCS.find((d) => d.id === currentDocId) || DOCS[0]
@@ -132,27 +188,33 @@ export default function DocsPage() {
   })
 
   useEffect(() => {
+    setMobileTocOpen(false)
     if (headings.length > 0) {
       setActiveHeading(headings[0].slug)
+    } else {
+      setActiveHeading('')
     }
   }, [activeDoc.id, headings])
 
-  // ScrollSpy listener so that scrolling through content dynamically updates active heading in TOC
+  // ScrollSpy listener so scrolling content dynamically updates active heading in On This Page
   useEffect(() => {
     if (typeof window === 'undefined' || !headings.length) return
 
     const container = document.querySelector('.docs-col-center')
-    if (!container) return
 
     const handleScroll = () => {
-      const scrollPosition = container.scrollTop + 140
+      const usesContainerScroll =
+        container && container.scrollHeight > container.clientHeight + 2
+      const threshold = usesContainerScroll
+        ? container.getBoundingClientRect().top + 140
+        : 150
+
       let currentSlug = headings[0]?.slug || ''
 
       for (const heading of headings) {
         const el = document.getElementById(heading.slug)
         if (el) {
-          const top = el.offsetTop
-          if (top <= scrollPosition) {
+          if (el.getBoundingClientRect().top <= threshold) {
             currentSlug = heading.slug
           } else {
             break
@@ -162,8 +224,12 @@ export default function DocsPage() {
       setActiveHeading(currentSlug)
     }
 
-    container.addEventListener('scroll', handleScroll, { passive: true })
-    return () => container.removeEventListener('scroll', handleScroll)
+    container?.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      container?.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [headings])
 
   const handleCopyPage = async () => {
@@ -186,16 +252,26 @@ export default function DocsPage() {
     }
   }
 
-  const handleNextDoc = () => {
-    const currentIndex = DOCS.findIndex((d) => d.id === activeDoc.id)
-    if (currentIndex >= 0 && currentIndex < DOCS.length - 1) {
-      const nextDoc = DOCS[currentIndex + 1]
-      setSearchParams({ doc: nextDoc.id })
-    }
+  const currentDocIndex = useMemo(
+    () => DOCS.findIndex((d) => d.id === activeDoc.id),
+    [activeDoc.id],
+  )
+  const prevDoc = currentDocIndex > 0 ? DOCS[currentDocIndex - 1] : null
+  const nextDoc = currentDocIndex >= 0 && currentDocIndex < DOCS.length - 1 ? DOCS[currentDocIndex + 1] : null
+
+  const navigateToDoc = (doc) => {
+    if (!doc) return
+    setSearchParams({ doc: doc.id })
+    document.querySelector('.docs-col-center')?.scrollTo?.({ top: 0, behavior: 'smooth' })
+    window.scrollTo?.({ top: 0, behavior: 'smooth' })
   }
+
+  const handlePrevDoc = () => navigateToDoc(prevDoc)
+  const handleNextDoc = () => navigateToDoc(nextDoc)
 
   const scrollToHeading = (slug) => {
     setActiveHeading(slug)
+    setMobileTocOpen(false)
     const element = document.getElementById(slug)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
@@ -269,8 +345,20 @@ export default function DocsPage() {
                   <button
                     type="button"
                     className="docs-icon-btn"
+                    onClick={handlePrevDoc}
+                    disabled={!prevDoc}
+                    title={prevDoc ? `Previous: ${prevDoc.title}` : 'Previous section'}
+                    aria-label="Previous section"
+                  >
+                    <ArrowLeft size={13} />
+                  </button>
+
+                  <button
+                    type="button"
+                    className="docs-icon-btn"
                     onClick={handleNextDoc}
-                    title="Next section"
+                    disabled={!nextDoc}
+                    title={nextDoc ? `Next: ${nextDoc.title}` : 'Next section'}
                     aria-label="Next section"
                   >
                     <ArrowRight size={13} />
@@ -280,6 +368,35 @@ export default function DocsPage() {
 
               {activeDoc.subtitle && (
                 <p className="docs-lead-text">{activeDoc.subtitle}</p>
+              )}
+
+              {headings.length > 0 && (
+                <div className="docs-mobile-toc">
+                  <button
+                    type="button"
+                    className={`docs-mobile-toc-trigger ${mobileTocOpen ? 'open' : ''}`}
+                    onClick={() => setMobileTocOpen((prev) => !prev)}
+                    aria-expanded={mobileTocOpen}
+                    aria-controls="docs-mobile-toc-panel"
+                  >
+                    <span>On This Page</span>
+                    <ChevronDown size={14} className="docs-mobile-toc-chevron" />
+                  </button>
+
+                  {mobileTocOpen && (
+                    <nav
+                      id="docs-mobile-toc-panel"
+                      className="docs-mobile-toc-panel"
+                      aria-label="On this page headings"
+                    >
+                      <DocsTocList
+                        headings={headings}
+                        activeHeading={activeHeading}
+                        onSelect={scrollToHeading}
+                      />
+                    </nav>
+                  )}
+                </div>
               )}
             </header>
 
@@ -305,6 +422,15 @@ export default function DocsPage() {
                       </h3>
                     )
                   },
+                  h4: ({ children, ...props }) => {
+                    const text = getNodeText(children)
+                    const id = slugify(text)
+                    return (
+                      <h4 id={id} {...props}>
+                        {children}
+                      </h4>
+                    )
+                  },
                   pre: DocsCodeBlock,
                 }}
               >
@@ -321,25 +447,11 @@ export default function DocsPage() {
           {headings.length > 0 && (
             <>
               <div className="docs-toc-heading">On This Page</div>
-              <ul className="docs-toc-list">
-                {headings.map((heading) => {
-                  const isActive = activeHeading === heading.slug
-                  return (
-                    <li key={heading.slug}>
-                      <a
-                        href={`#${heading.slug}`}
-                        onClick={(e) => {
-                          e.preventDefault()
-                          scrollToHeading(heading.slug)
-                        }}
-                        className={`docs-toc-link ${isActive ? 'active' : ''}`}
-                      >
-                        {heading.text}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
+              <DocsTocList
+                headings={headings}
+                activeHeading={activeHeading}
+                onSelect={scrollToHeading}
+              />
               <div className="docs-toc-divider" />
             </>
           )}
@@ -351,7 +463,7 @@ export default function DocsPage() {
               rel="noreferrer"
               className="docs-community-link"
             >
-              <Edit3 size={14} />
+              <PenIcon size={15} className="docs-community-aligned-icon" />
               <span>Edit this page</span>
             </a>
             <a
@@ -360,7 +472,7 @@ export default function DocsPage() {
               rel="noreferrer"
               className="docs-community-link"
             >
-              <ExternalLink size={14} />
+              <GithubIcon size={17} className="docs-community-github-icon" />
               <span>GitHub Repository</span>
             </a>
             <a
@@ -369,7 +481,7 @@ export default function DocsPage() {
               rel="noreferrer"
               className="docs-community-link"
             >
-              <MessageSquare size={14} />
+              <IssueIcon size={15} className="docs-community-aligned-icon" />
               <span>Report an issue</span>
             </a>
           </div>
