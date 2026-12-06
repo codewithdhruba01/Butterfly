@@ -19,7 +19,7 @@
   width: min(1480px, 100%);
   min-height: clamp(560px, 55vw, 680px);
   border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: none;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
@@ -27,7 +27,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #090909;
+  background: #131314;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
 }
 
@@ -63,7 +63,7 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: #141416;
+  background: #1c1c1f;
   border: none;
   display: flex;
   align-items: center;
@@ -103,7 +103,7 @@
   max-width: 410px;
   height: 48px;
   margin: 0 auto clamp(32px, 4vw, 44px);
-  background: #121214;
+  background: #1c1c1f;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   padding: 4px 5px 4px 18px;
