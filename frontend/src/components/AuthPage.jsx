@@ -272,14 +272,14 @@ export default function AuthPage({ onUserChange, onToast }) {
               </p>
             </motion.div>
           </AnimatePresence>
-
-          <footer className="account-footer">
-            <span>© 2026 Butterfly</span>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-            <Link to="/cookies">Cookies</Link>
-          </footer>
         </div>
+
+        <footer className="account-footer">
+          <span>© 2026 Butterfly</span>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/cookies">Cookies</Link>
+        </footer>
       </section>
     </main>
   )
