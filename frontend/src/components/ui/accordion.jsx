@@ -92,10 +92,13 @@ export function AccordionTrigger({ children, className = "" }) {
       <div className={`faq-icon-box ${isOpen ? "is-open" : ""}`.trim()}>
         <motion.span
           className="faq-icon-symbol"
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ duration: 0.22, ease: "easeInOut" }}
+          animate={{ rotate: isOpen ? 180 : 0 }}
+          transition={{ duration: 0.2, ease: "easeInOut" }}
+          aria-hidden="true"
         >
-          +
+          <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor">
+            <path d="M2.5 4.25L6 7.75L9.5 4.25H2.5Z" />
+          </svg>
         </motion.span>
       </div>
     </button>

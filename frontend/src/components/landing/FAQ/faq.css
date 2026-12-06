@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FAQ Section Styles — Split Dark Layout & Stacked Accordion Cards
+   FAQ Section Styles — Centered Minimalist Hairline Accordion
    ========================================================================== */
 
 .faq-root-section {
@@ -7,149 +7,35 @@
   max-width: 100%;
   margin: 0;
   background: #131314;
-  padding: clamp(56px, 7vw, 92px) clamp(20px, 4vw, 48px) clamp(40px, 5vw, 68px);
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 4vw, 48px) clamp(40px, 5vw, 60px);
   border-top: none;
   border-bottom: none;
   box-sizing: border-box;
 }
 
 .faq-container {
-  width: min(1120px, 100%);
+  width: min(640px, 100%);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(290px, 0.84fr) minmax(0, 1.35fr);
-  gap: clamp(28px, 4.5vw, 54px);
-  align-items: start;
-}
-
-/* Left Column: Header + Dark Action Card */
-.faq-left-col {
   display: flex;
   flex-direction: column;
+  align-items: stretch;
 }
 
 .faq-header {
-  margin-bottom: 24px;
-  text-align: left;
-}
-
-.faq-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: #e4e4e7;
-  margin-bottom: 12px;
-}
-
-.faq-kicker-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #22c3ff;
-  box-shadow: 0 0 8px rgba(34, 195, 255, 0.6);
-  flex-shrink: 0;
+  margin-bottom: clamp(28px, 4vw, 44px);
+  text-align: center;
 }
 
 .faq-headline {
-  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  font-size: clamp(2.1rem, 3.8vw, 2.85rem) !important;
+  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(1.85rem, 3.4vw, 2.45rem) !important;
   font-weight: 600 !important;
-  line-height: 1.08 !important;
-  letter-spacing: -0.03em !important;
-  color: #ffffff !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em !important;
+  color: #f4f4f5 !important;
   margin: 0;
 }
 
-/* Left Highlight CTA Card */
-.faq-cta-card {
-  position: relative;
-  padding: 26px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background:
-    radial-gradient(ellipse 75% 58% at 18% 12%, rgba(14, 165, 233, 0.14) 0%, transparent 66%),
-    #191a1d;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  box-sizing: border-box;
-}
-
-.faq-cta-avatar {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 26px rgba(14, 165, 233, 0.22);
-  margin-bottom: 18px;
-}
-
-.faq-cta-avatar img {
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
-  display: block;
-}
-
-.faq-cta-title {
-  margin: 0 0 8px;
-  font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', 'Inter', sans-serif;
-  font-size: 1.42rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-}
-
-.faq-cta-desc {
-  margin: 0 0 22px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #9ca3af;
-}
-
-.faq-email-link {
-  color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  display: inline-block;
-  margin-top: 8px;
-}
-
-.faq-email-link:hover {
-  opacity: 0.8;
-}
-
-.faq-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: auto;
-  height: 42px;
-  padding: 0 22px;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
-  color: #ffffff;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-  box-sizing: border-box;
-}
-
-.faq-cta-btn:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 3px;
-}
-
-/* Right Column: Stacked Rounded Dark Cards */
 .faq-accordion-wrap {
   width: 100%;
 }
@@ -157,24 +43,20 @@
 .faq-accordion-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   width: 100%;
-  border-top: none;
 }
 
 .faq-accordion-item {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  background:
-    radial-gradient(ellipse 42% 100% at 90% 50%, rgba(14, 165, 233, 0.055) 0%, transparent 72%),
-    #191a1d;
-  padding: 0 22px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
   overflow: hidden;
-  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
-.faq-accordion-item:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+.faq-accordion-item:last-child {
+  border-bottom: 0;
 }
 
 .faq-trigger-btn {
@@ -200,96 +82,82 @@
 
 .faq-question-text {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 1.02rem;
-  font-weight: 500;
-  color: #f4f4f5;
-  line-height: 1.42;
+  font-size: 0.96rem;
+  font-weight: 450;
+  color: #e4e4e7;
+  line-height: 1.45;
   margin: 0;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
+  transition: color 150ms ease;
 }
 
-/* Minimal '+' toggle icon (rotates 45deg to 'x' when open) */
+.faq-trigger-btn:hover .faq-question-text,
+.faq-trigger-btn[aria-expanded="true"] .faq-question-text {
+  color: #ffffff;
+}
+
 .faq-icon-box {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  min-width: 24px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
   background: transparent;
-  color: #9ca3af;
+  color: #8e8e95;
   transition: color 150ms ease;
 }
 
 .faq-trigger-btn:hover .faq-icon-box,
 .faq-icon-box.is-open {
-  color: #ffffff;
+  color: #e4e4e7;
 }
 
 .faq-icon-symbol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 22px;
-  font-weight: 300;
   line-height: 1;
   user-select: none;
 }
 
-/* Accordion expanded content */
 .faq-content-box {
   overflow: hidden;
 }
 
 .faq-answer-inner {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   line-height: 1.62;
   color: #9ca3af;
   padding: 0 28px 20px 0;
   margin: 0;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-
-@media (max-width: 880px) {
-  .faq-container {
-    grid-template-columns: 1fr;
-    gap: 28px;
+@media (max-width: 620px) {
+  .faq-root-section {
+    padding: 24px 18px 36px;
   }
 
   .faq-header {
-    margin-bottom: 18px;
-  }
-}
-
-@media (max-width: 600px) {
-  .faq-root-section {
-    padding: 44px 18px 32px;
+    margin-bottom: 24px;
   }
 
-  .faq-cta-card {
-    padding: 22px;
-  }
-
-  .faq-accordion-item {
-    padding: 0 18px;
-    border-radius: 14px;
+  .faq-headline {
+    font-size: 1.65rem !important;
   }
 
   .faq-trigger-btn {
-    padding: 18px 0;
+    padding: 17px 0;
+    gap: 12px;
   }
 
   .faq-question-text {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
   }
 
   .faq-answer-inner {
-    padding-right: 12px;
-    font-size: 0.89rem;
+    padding: 0 8px 18px 0;
+    font-size: 0.86rem;
   }
 }

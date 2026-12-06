@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import "./faq.css";
 import {
   Accordion,
@@ -42,16 +41,9 @@ export const defaultFAQs = [
 ];
 
 export default function FrequentlyAskedQuestions({
-  badge = "FAQs",
-  title = "Frequently Asked\nQuestions",
-  description = "",
-  ctaTitle = "Explore Butterfly live",
-  ctaDescription = "Upload documents, connect Google Drive, and inspect verified source citations directly inside the workspace.",
-  ctaLabel = "Open Workspace",
-  ctaTo = "/chat",
+  title = "Questions, answered",
   data = defaultFAQs,
   className = "",
-  supportEmail = "",
 }) {
   return (
     <section
@@ -61,58 +53,12 @@ export default function FrequentlyAskedQuestions({
       aria-label="Frequently Asked Questions"
     >
       <div className="faq-container">
-        {/* Left Column: Kicker + Headline + CTA Card */}
-        <div className="faq-left-col">
-          <div className="faq-header">
-            {badge && (
-              <span className="faq-kicker">
-                <span className="faq-kicker-dot" aria-hidden="true" />
-                <span>{badge}</span>
-              </span>
-            )}
-
-            <h2 className="faq-headline">
-              {typeof title === "string" && title.includes("\n") ? (
-                title.split("\n").map((line, idx) => (
-                  <React.Fragment key={idx}>
-                    {line}
-                    {idx === 0 && <br />}
-                  </React.Fragment>
-                ))
-              ) : (
-                title
-              )}
-            </h2>
-          </div>
-
-          <div className="faq-cta-card">
-            <div className="faq-cta-avatar" aria-hidden="true">
-              <img src="/butterflylogo.png" alt="" />
-            </div>
-
-            <h3 className="faq-cta-title">{ctaTitle}</h3>
-
-            <p className="faq-cta-desc">
-              {description || ctaDescription}
-              {supportEmail && (
-                <>
-                  <br />
-                  <a href={`mailto:${supportEmail}`} className="faq-email-link">
-                    {supportEmail}
-                  </a>
-                </>
-              )}
-            </p>
-
-            <Link to={ctaTo} className="faq-cta-btn">
-              {ctaLabel}
-            </Link>
-          </div>
+        <div className="faq-header">
+          <h2 className="faq-headline">{title}</h2>
         </div>
 
-        {/* Right Column: Stacked Dark Rounded Accordion Cards */}
         <div className="faq-accordion-wrap">
-          <Accordion type="single" collapsible defaultValue="item-0">
+          <Accordion type="single" collapsible defaultValue={null}>
             {data.map((item, index) => (
               <AccordionItem key={`faq-${index}`} value={`item-${index}`}>
                 <AccordionTrigger>{item.question}</AccordionTrigger>

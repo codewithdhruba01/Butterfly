@@ -7,7 +7,7 @@
   max-width: 100%;
   margin: 0;
   background-color: #131314;
-  padding: clamp(24px, 3vw, 36px) clamp(20px, 4vw, 48px) clamp(64px, 8vw, 104px);
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 4vw, 48px) clamp(24px, 3vw, 36px);
   position: relative;
   overflow: hidden;
   color: #ffffff;
@@ -469,7 +469,7 @@
 
 @media (max-width: 560px) {
   .context-section {
-    padding: 24px 16px 56px;
+    padding: 24px 16px 24px;
   }
 
   .context-cards-grid {
