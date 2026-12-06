@@ -3,6 +3,8 @@
 **Your Knowledge. Your AI. Your Answers.**
 An intelligent AI workspace that transforms your documents, websites, and connected knowledge sources into meaningful conversations with traceable, source-backed answers.
 
+![Butterfly.ai Homepage & Workspace Preview](frontend/public/assets/home.png)
+
 ## 1. Introduction
 
 **Butterfly** is an open-source, production-oriented AI knowledge workspace built around Retrieval-Augmented Generation (RAG).
@@ -47,6 +49,8 @@ The system retrieves relevant content, ranks the evidence, and generates a conte
 ---
 
 ## 2. Key Features
+
+![Butterfly.ai Key Features & RAG Pipeline](frontend/public/assets/feature.png)
 
 ### Knowledge Management
 
