@@ -63,14 +63,28 @@ const QUEUE_ITEMS = [
     meta: '14 chunks · top match',
     badge: '0.96',
     initials: ['VE', 'BM'],
-    tone: 'indigo',
+    thumb: 'doc',
+  },
+  {
+    title: 'Image & Pixel Verify',
+    meta: '300 DPI OCR & region check',
+    badge: 'px · OK',
+    initials: ['PX', 'VS'],
+    thumb: 'image',
   },
   {
     title: 'Drive Sync Archive',
     meta: 'OCR & PDF vectors',
     badge: '768d',
     initials: ['[1]', '[2]', '[3]'],
-    tone: 'blue',
+    thumb: 'doc',
+  },
+  {
+    title: 'Citation Grounding',
+    meta: 'Faithfulness & source check',
+    badge: '99.2%',
+    initials: ['RF', 'OK'],
+    thumb: 'verify',
   },
 ]
 
@@ -190,7 +204,7 @@ function CitationQueueVisual() {
     <div className="bento-stage bento-stage-ember" aria-hidden="true">
       <div className="queue-top-bar">
         <span>Verification queue</span>
-        <span>4 cited</span>
+        <span>6 checks</span>
       </div>
 
       <div className="queue-meter-card">
@@ -224,11 +238,26 @@ function CitationQueueVisual() {
       <div className="queue-stack-list">
         {QUEUE_ITEMS.map((item) => (
           <div key={item.title} className="queue-item-card">
-            <div className="queue-doc-thumb">
-              <span />
-              <span />
-              <span />
-              <span className="short" />
+            <div className={`queue-doc-thumb is-${item.thumb}`}>
+              {item.thumb === 'image' ? (
+                <>
+                  <span className="thumb-sun" />
+                  <span className="thumb-hill" />
+                </>
+              ) : item.thumb === 'verify' ? (
+                <>
+                  <span className="thumb-badge-dot" />
+                  <span />
+                  <span className="short" />
+                </>
+              ) : (
+                <>
+                  <span />
+                  <span />
+                  <span />
+                  <span className="short" />
+                </>
+              )}
             </div>
             <div className="queue-item-body">
               <div className="queue-item-top">
@@ -250,7 +279,7 @@ function CitationQueueVisual() {
 
       <div className="queue-ready-card">
         <strong>Grounded answer is ready</strong>
-        <span>3 of 3 citations verified</span>
+        <span>4 of 4 checks verified</span>
         <div className="queue-progress-track">
           <div className="queue-progress-fill" />
         </div>

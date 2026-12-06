@@ -31,6 +31,8 @@ describe('ServicesSection bento grid', () => {
     expect(screen.getByText('Recent sources')).toBeTruthy()
     expect(screen.getByText('retrieval/pipeline.json')).toBeTruthy()
     expect(document.querySelectorAll('.upload-fan-card').length).toBe(4)
+    expect(screen.getByText('Image & Pixel Verify')).toBeTruthy()
+    expect(screen.getByText('Citation Grounding')).toBeTruthy()
     expect(screen.getByText('Grounded answer is ready')).toBeTruthy()
   })
 })
