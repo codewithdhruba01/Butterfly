@@ -1,772 +1,667 @@
 /* ==========================================================================
-   SERVICES SECTION STYLES (Compact & No Hover Effects)
+   SERVICES SECTION — ASYMMETRIC BENTO LAYOUT
+   Matches the Butterfly #131314 dark section rhythm with rich frosted visual mockups.
    ========================================================================== */
 
 .services-section {
   position: relative;
   width: 100%;
   background: #131314;
-  padding: clamp(48px, 6vw, 80px) 20px clamp(48px, 5vw, 64px);
-  border-top: none;
-  border-bottom: none;
+  padding: clamp(56px, 7vw, 92px) 24px clamp(52px, 6vw, 80px);
   box-sizing: border-box;
   overflow: hidden;
 }
 
 .services-container {
-  max-width: 980px;
-  margin: 0 auto;
   width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
-/* Header */
 .services-header {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto clamp(36px, 5vw, 48px);
+  text-align: left;
+  margin: 0 0 clamp(26px, 3.2vw, 38px);
 }
-
 
 .services-title {
   color: #ffffff;
   font-family: 'Redaction 35', Georgia, 'Times New Roman', serif;
-  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  font-size: clamp(1.95rem, 3.8vw, 3rem);
   font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  margin: 0 0 14px;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  margin: 0;
 }
 
-.services-subtitle {
-  color: #a1a1aa;
-  font-size: clamp(0.92rem, 1.3vw, 1rem);
-  line-height: 1.6;
-  margin: 0 auto;
-  max-width: 600px;
-}
-
-/* 4-Card Compact Grid */
-.services-grid {
+/* Asymmetric 2-Column Bento Grid */
+.services-bento-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.54fr) minmax(0, 1fr);
   gap: 18px;
+  align-items: stretch;
 }
 
-/* Service Card Container — Double Border Design matching Connect Google Drive */
-.service-card {
-  position: relative;
+.services-bento-left,
+.services-bento-right {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.bento-service-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   border-radius: 20px;
-  border: 1px solid #2c2d33;
-  background-color: #0E0E0E;
-  background-image: none;
-  box-shadow:
-    0 18px 45px -12px rgba(0, 0, 0, 0.75),
-    inset 0 0 0 6px #171717,
-    inset 0 0 0 7px #28282c;
-  padding: 22px 22px 18px;
+  background: #17171a;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 12px 22px;
+  box-sizing: border-box;
   overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 20px 48px -18px rgba(0, 0, 0, 0.72);
 }
 
-.service-card:hover {
-  border-color: #2c2d33;
-  box-shadow:
-    0 22px 50px -10px rgba(0, 0, 0, 0.85),
-    inset 0 0 0 6px #171717,
-    inset 0 0 0 7px #28282c;
+.bento-service-card-tall {
+  flex: 1 1 auto;
+  height: 100%;
 }
 
-.service-card-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
+.bento-card-copy {
+  padding: 18px 10px 0;
 }
 
-.service-number {
-  font-size: 0.7rem;
-  font-weight: 750;
-  color: #ff9838;
-  background: rgba(255, 152, 56, 0.1);
-  border: 1px solid rgba(255, 152, 56, 0.25);
-  border-radius: 6px;
-  padding: 2px 7px;
-  letter-spacing: 0.05em;
-}
-
-.service-tag {
-  font-size: 0.65rem;
-  font-weight: 650;
-  color: #71717a;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.service-card-title {
-  color: #ffffff;
-  font-size: clamp(1.12rem, 1.5vw, 1.28rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+.bento-card-copy h3 {
   margin: 0 0 6px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.08rem, 1.45vw, 1.24rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f4f4f5;
+  line-height: 1.25;
 }
 
-.service-card-desc {
-  color: #a1a1aa;
-  font-size: 0.84rem;
+.bento-card-copy p {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.87rem;
   line-height: 1.5;
-  margin: 0 0 16px;
+  color: #9ca3af;
 }
 
-/* Visual Canvas Container inside Card */
-.service-canvas-container {
+/* Shared Stage Container */
+.bento-stage {
   position: relative;
-  width: 100%;
   border-radius: 14px;
-  background: rgba(8, 8, 11, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.07);
   overflow: hidden;
   box-sizing: border-box;
 }
 
 /* ==========================================================================
-   CARD 2: INDEXING DIAGRAM (Exact match with user sketch, compact)
+   CARD 1 (TOP LEFT): RECENT INDEXED SOURCES TABLE STAGE
    ========================================================================== */
 
-.indexing-canvas-wrap {
-  position: relative;
+.bento-stage-ocean {
+  background:
+    radial-gradient(circle at 85% 22%, rgba(214, 219, 224, 0.72) 0%, transparent 48%),
+    linear-gradient(135deg, #1b5c74 0%, #3a768a 42%, #7ea0ac 74%, #c7cdd1 100%);
+  padding: 16px 26px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bento-stage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.bento-table-sheet {
+  background: #ffffff;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 12px 32px rgba(10, 25, 36, 0.22);
+  padding: 16px 18px 8px;
+  color: #18181b;
+}
+
+.bento-table-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.bento-table-top h4 {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #111827;
+  line-height: 1.25;
+}
+
+.bento-table-top span {
+  font-size: 0.7rem;
+  color: #71717a;
+}
+
+.bento-view-all-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid #e4e4e7;
+  background: #fafafa;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #27272a !important;
+  white-space: nowrap;
+}
+
+.bento-table-wrap {
   width: 100%;
-  height: 195px;
+  overflow: hidden;
+}
+
+.bento-sources-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.bento-sources-table th {
+  padding: 0 6px 8px;
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: #71717a;
+  border-bottom: 1px solid #f0f0f2;
+}
+
+.bento-sources-table th:first-child,
+.bento-sources-table td:first-child {
+  padding-left: 0;
+}
+
+.bento-sources-table th:last-child,
+.bento-sources-table td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.bento-sources-table td {
+  padding: 8px 6px;
+  font-size: 0.74rem;
+  color: #18181b;
+  border-bottom: 1px solid #f4f4f5;
+  vertical-align: middle;
+}
+
+.bento-sources-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.bento-sources-table .col-id {
+  color: #52525b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table-doc-name {
+  font-weight: 500;
+  color: #18181b;
+  line-height: 1.25;
+}
+
+.table-doc-origin {
+  font-size: 0.64rem;
+  color: #8c8c94;
+  margin-top: 1px;
+}
+
+.bento-sources-table .col-chunks,
+.bento-sources-table .col-match {
+  font-variant-numeric: tabular-nums;
+  color: #27272a;
+}
+
+.table-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-status-pill.tone-ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.table-status-pill.tone-pending {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.table-status-pill.tone-synced {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.table-status-pill.tone-cached {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+/* ==========================================================================
+   CARD 2 (BOTTOM LEFT): HYBRID RETRIEVAL CONFIG DIFF STAGE
+   ========================================================================== */
+
+.bento-stage-sage {
+  background:
+    radial-gradient(circle at 18% 72%, rgba(214, 224, 212, 0.72) 0%, transparent 52%),
+    radial-gradient(circle at 86% 24%, rgba(169, 198, 178, 0.78) 0%, transparent 50%),
+    linear-gradient(135deg, #c2cec3 0%, #6f957a 50%, #4b7459 100%);
+  padding: 26px 28px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 196px;
+}
+
+.bento-diff-card {
+  width: min(390px, 100%);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px rgba(15, 36, 22, 0.18);
   overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
-.diagram-grid-backdrop {
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 18px 18px;
-  opacity: 0.5;
-  pointer-events: none;
+.bento-diff-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f2;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #18181b;
 }
 
-.diagram-ambient-glow {
-  position: absolute;
-  width: 180px;
-  height: 110px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 152, 56, 0.1) 0%, transparent 70%);
-  filter: blur(35px);
-  pointer-events: none;
+.bento-diff-code {
+  padding: 8px 0 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.65;
 }
 
-/* SVG Line Layer */
-.indexing-svg-layer {
-  position: absolute;
-  inset: 0;
+.diff-line {
+  display: grid;
+  grid-template-columns: 28px 16px minmax(0, 1fr);
+  align-items: center;
+  padding: 1px 14px;
+  color: #27272a;
+}
+
+.diff-line.is-removed {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.diff-line.is-added {
+  background: rgba(34, 197, 94, 0.11);
+}
+
+.diff-ln {
+  color: #a1a1aa;
+  font-size: 0.68rem;
+  user-select: none;
+}
+
+.diff-marker {
+  color: #71717a;
+  font-weight: 600;
+}
+
+.diff-line.is-removed .diff-marker {
+  color: #dc2626;
+}
+
+.diff-line.is-added .diff-marker {
+  color: #16a34a;
+}
+
+.diff-line code {
+  font-family: inherit;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   CARD 3 (RIGHT TALL): CITATION VERIFICATION QUEUE STAGE
+   ========================================================================== */
+
+.bento-stage-ember {
+  flex: 1 1 auto;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(246, 238, 228, 0.94) 0%, rgba(246, 212, 180, 0.65) 45%, transparent 74%),
+    linear-gradient(170deg, #b90c00 0%, #eb4305 32%, #f18330 62%, #d84304 100%);
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.queue-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0 2px 4px;
+}
+
+.queue-meter-card,
+.queue-item-card,
+.queue-ready-card {
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 22px rgba(96, 24, 0, 0.14);
+  color: #18181b;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.queue-ruler-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  color: #71717a;
+  margin-bottom: 5px;
+}
+
+.queue-ruler-bars {
+  display: grid;
+  grid-template-columns: repeat(42, minmax(0, 1fr));
+  gap: 2px;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.ruler-tick {
+  display: block;
   width: 100%;
   height: 100%;
-  pointer-events: none;
-  z-index: 1;
+  border-radius: 1px;
 }
 
-.diagram-dashed-line {
-  stroke: rgba(255, 255, 255, 0.22);
-  stroke-width: 1.6;
-  stroke-dasharray: 5 4;
-  animation: svg-dash-flow 2s linear infinite;
+.ruler-tick.is-gold {
+  background: #f5b942;
 }
 
-.diagram-solid-line {
-  stroke: rgba(255, 255, 255, 0.38);
-  stroke-width: 2;
+.ruler-tick.is-dark {
+  background: #3f3f46;
 }
 
-.diagram-ray-line {
-  stroke: rgba(255, 152, 56, 0.18);
-  stroke-width: 1;
-  stroke-dasharray: 4 4;
-  animation: svg-dash-flow 3s linear infinite reverse;
+.ruler-tick.is-dim {
+  background: #e4e4e7;
 }
 
-@keyframes svg-dash-flow {
-  from { stroke-dashoffset: 20; }
-  to { stroke-dashoffset: 0; }
-}
-
-/* Center Hub */
-.diagram-center-hub {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-}
-
-.center-hub-pulse {
-  position: absolute;
-  inset: -5px;
-  border-radius: 999px;
-  background: rgba(255, 152, 56, 0.12);
-  filter: blur(6px);
-  animation: hub-pulse 2.8s ease-in-out infinite;
-}
-
-@keyframes hub-pulse {
-  0%, 100% { opacity: 0.5; transform: scale(0.96); }
-  50% { opacity: 1; transform: scale(1.06); }
-}
-
-.center-hub-badge {
-  position: relative;
+.queue-featured-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: space-between;
   gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #1f1f27 0%, #121217 100%);
-  border: 1.5px solid rgba(255, 152, 56, 0.38);
-  box-shadow:
-    0 8px 20px -3px rgba(0, 0, 0, 0.6),
-    0 0 14px rgba(255, 152, 56, 0.2);
 }
 
-.center-hub-icon-wrap {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: rgba(255, 152, 56, 0.15);
-  border: 1px solid rgba(255, 152, 56, 0.3);
-  display: grid;
-  place-items: center;
-  color: #ff9838;
-}
-
-.center-hub-icon-wrap svg {
-  width: 12px;
-  height: 12px;
-}
-
-.center-hub-text-wrap {
-  display: flex;
-  flex-direction: column;
-}
-
-.center-hub-title {
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-}
-
-.center-hub-sub {
-  color: #a1a1aa;
-  font-size: 0.58rem;
-  font-weight: 500;
-  margin-top: 1px;
-}
-
-/* 6 Perimeter Nodes (Static, No Hover) */
-.diagram-node {
-  position: absolute;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-}
-
-.node-top-left    { top: 19%; left: 14%; }
-.node-top-mid     { top: 19%; left: 50%; }
-.node-top-right   { top: 19%; left: 86%; }
-.node-bottom-left { top: 81%; left: 14%; }
-.node-bottom-mid  { top: 81%; left: 50%; }
-.node-bottom-right{ top: 81%; left: 86%; }
-
-.diagram-node-inner {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 9px;
-  border-radius: 8px;
-  background: #15151b;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-  /* Strictly NO hover effect */
-}
-
-.diagram-node-icon {
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-  flex-shrink: 0;
-  display: inline-block;
-}
-
-.diagram-node-label {
-  color: #e4e4e7;
-  font-size: 0.64rem;
+.queue-featured-row strong,
+.queue-item-top strong,
+.queue-ready-card strong {
+  display: block;
+  font-size: 0.84rem;
   font-weight: 600;
-  white-space: nowrap;
+  color: #18181b;
+  line-height: 1.25;
 }
 
-/* ==========================================================================
-   CARD 1: INGESTION VISUAL (Compact)
-   ========================================================================== */
-
-.ingestion-canvas-wrap {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 195px;
-  justify-content: space-between;
-  box-sizing: border-box;
+.queue-featured-row span,
+.queue-item-meta,
+.queue-ready-card > span {
+  display: block;
+  font-size: 0.68rem;
+  color: #71717a;
+  margin-top: 2px;
 }
 
-.ingestion-stream-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.stream-badge {
+.queue-badge-review {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #d4d4d8;
-  font-size: 0.64rem;
-  font-weight: 600;
-}
-
-.stream-badge svg { color: #ff9838; }
-
-.stream-rate {
-  color: #71717a;
-  font-size: 0.65rem;
-  font-weight: 550;
-}
-
-.ingestion-pipeline {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-}
-
-.ingestion-sources-list {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-.ingest-file-chip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 4px 8px;
-  border-radius: 7px;
-  background: #141419;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 0.68rem;
-}
-
-.ingest-file-chip.active {
-  border-color: rgba(34, 197, 94, 0.28);
-  background: rgba(34, 197, 94, 0.04);
-}
-
-.chip-icon {
-  width: 12px;
-  height: 12px;
-  object-fit: contain;
-}
-
-.chip-icon.drive { width: 12px; height: 12px; }
-.chip-icon.web { color: #38bdf8; }
-
-.chip-name {
-  flex: 1;
-  color: #e4e4e7;
-  font-weight: 550;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.chip-status {
-  color: #4ade80;
-  font-size: 0.58rem;
-  font-weight: 600;
-}
-
-.ingestion-process-arrow {
-  color: #52525b;
-  display: grid;
-  place-items: center;
-}
-
-.ingestion-output-card {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 8px;
-  border-radius: 8px;
-  background: #111115;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.output-stage {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  padding: 3px 5px;
-  border-radius: 5px;
-  font-size: 0.64rem;
-  color: #a1a1aa;
-}
-
-.output-stage.active {
-  background: rgba(255, 255, 255, 0.04);
-  color: #ffffff;
-}
-
-.stage-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #22c55e;
-}
-
-.stage-dot.pulsing {
-  background: #ff9838;
-  box-shadow: 0 0 5px rgba(255, 152, 56, 0.6);
-  animation: live-pulse 2s infinite;
-}
-
-.stage-label { flex: 1; }
-.stage-check { color: #22c55e; font-weight: 700; font-size: 0.62rem; }
-.stage-tag {
-  color: #ff9838;
-  font-size: 0.58rem;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.ingestion-footer-metrics {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #71717a;
-  font-size: 0.64rem;
-}
-
-.green { color: #22c55e; }
-
-/* ==========================================================================
-   CARD 3: RETRIEVAL VISUAL (Compact)
-   ========================================================================== */
-
-.retrieval-canvas-wrap {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  height: 195px;
-  justify-content: space-between;
-  box-sizing: border-box;
-}
-
-.retrieval-query-bar {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 10px;
-  border-radius: 8px;
-  background: #131318;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-.query-icon { color: #71717a; }
-
-.query-text {
-  flex: 1;
-  color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.query-badge {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #a1a1aa;
-  font-size: 0.58rem;
-  font-weight: 600;
-}
-
-.retrieval-dual-stream {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 8px;
-}
-
-.retrieval-branch {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 6px 8px;
-  border-radius: 7px;
-  background: #121217;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-}
-
-.branch-header {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.branch-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-
-.branch-dot.dense { background: #38bdf8; box-shadow: 0 0 5px rgba(56, 189, 248, 0.4); }
-.branch-dot.sparse { background: #a855f7; box-shadow: 0 0 5px rgba(168, 85, 247, 0.4); }
-
-.branch-name {
-  color: #f4f4f5;
-  font-size: 0.68rem;
-  font-weight: 650;
-}
-
-.branch-detail {
-  color: #71717a;
-  font-size: 0.58rem;
-}
-
-.branch-score {
-  color: #a1a1aa;
-  font-size: 0.6rem;
-  font-weight: 600;
-  margin-top: 1px;
-}
-
-.retrieval-fusion-node {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  align-items: center;
-}
-
-.fusion-pill {
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(255, 152, 56, 0.12);
-  border: 1px solid rgba(255, 152, 56, 0.28);
-  color: #ff9838;
-  font-size: 0.58rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.rerank-pill {
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  color: #d4d4d8;
-  font-size: 0.58rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.retrieval-ranked-list {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.ranked-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 4px 8px;
+  padding: 2px 8px;
   border-radius: 6px;
-  background: #15151a;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.rank-num {
-  color: #ff9838;
-  font-size: 0.65rem;
-  font-weight: 750;
-}
-
-.rank-title {
-  flex: 1;
-  color: #f4f4f5;
-  font-size: 0.66rem;
-  font-weight: 550;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: #fef3c7;
+  color: #b45309 !important;
+  font-size: 0.64rem !important;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.rank-score {
-  color: #22c55e;
-  font-size: 0.62rem;
-  font-weight: 650;
+.queue-avatar-chips,
+.queue-mini-badges {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
 }
 
-/* ==========================================================================
-   CARD 4: SYNTHESIS VISUAL (Compact)
-   ========================================================================== */
+.queue-avatar-chips span,
+.mini-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  margin-top: 0 !important;
+}
 
-.synthesis-canvas-wrap {
-  padding: 14px 16px;
+.chip-sky,
+.mini-badge.tone-0 {
+  background: #dbeafe;
+  color: #1d4ed8 !important;
+}
+
+.chip-amber,
+.mini-badge.tone-1 {
+  background: #fef3c7;
+  color: #b45309 !important;
+}
+
+.mini-badge.tone-2 {
+  background: #dcfce7;
+  color: #15803d !important;
+}
+
+.queue-stack-list {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  height: 195px;
-  justify-content: space-between;
+  gap: 8px;
+}
+
+.queue-item-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+}
+
+.queue-doc-thumb {
+  width: 44px;
+  height: 52px;
+  border-radius: 7px;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
   box-sizing: border-box;
 }
 
-.synthesis-mock-response {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #121217;
-  border: 1px solid rgba(255, 255, 255, 0.07);
+.queue-doc-thumb span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: #d4d4d8;
 }
 
-.synthesis-header {
+.queue-doc-thumb span.short {
+  width: 65%;
+}
+
+.queue-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.queue-item-top {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.synthesis-avatar {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: #1c1c23;
-  display: grid;
-  place-items: center;
+.queue-version-pill {
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: #52525b;
+  background: #f4f4f5;
+  border: 1px solid #e4e4e7;
+  border-radius: 5px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+
+.queue-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  margin: 10px 0 12px;
   overflow: hidden;
 }
 
-.synthesis-avatar img {
-  width: 12px;
-  height: 12px;
-  object-fit: contain;
+.queue-progress-fill {
+  width: 78%;
+  height: 100%;
+  border-radius: inherit;
+  background: #22a06b;
 }
 
-.synthesis-agent-title {
+.queue-ready-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.queue-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: #18181b;
   color: #ffffff;
-  font-size: 0.7rem;
-  font-weight: 650;
-  flex: 1;
-}
-
-.synthesis-latency {
-  color: #71717a;
-  font-size: 0.64rem;
-}
-
-.synthesis-body-text {
-  color: #d4d4d8;
   font-size: 0.72rem;
-  line-height: 1.45;
-  margin: 0;
+  font-weight: 600;
 }
 
-.synthesis-cite-badge {
-  display: inline-flex;
-  padding: 0 3px;
-  border-radius: 3px;
-  background: #1c1c23;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #ff9838;
-  font-size: 0.64rem;
-  font-weight: 750;
+.queue-btn-ghost {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #3f3f46;
 }
 
-.synthesis-sources-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 1px;
-}
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
 
-.synthesis-source-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: #16161c;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  color: #a1a1aa;
-  font-size: 0.62rem;
-}
-
-.synthesis-trust-footer {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #71717a;
-  font-size: 0.64rem;
-}
-
-.trust-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* Responsive */
-@media (max-width: 800px) {
-  .services-grid {
+@media (max-width: 960px) {
+  .services-bento-grid {
     grid-template-columns: 1fr;
     gap: 16px;
   }
 
+  .services-bento-left {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 620px) {
   .services-section {
-    padding: 56px 16px;
+    padding: 48px 16px 40px;
   }
 
-  .service-card {
-    padding: 18px 16px;
+  .services-header {
+    margin-bottom: 22px;
   }
 
-  .indexing-canvas-wrap {
-    height: 185px;
+  .services-title {
+    font-size: clamp(1.62rem, 6.8vw, 2.05rem);
   }
 
-  .node-top-left    { left: 18%; }
-  .node-top-right   { left: 82%; }
-  .node-bottom-left { left: 18%; }
-  .node-bottom-right{ left: 82%; }
+  .bento-service-card {
+    border-radius: 16px;
+    padding: 10px 10px 18px;
+  }
+
+  .bento-card-copy {
+    padding: 14px 8px 0;
+  }
+
+  .bento-card-copy p {
+    font-size: 0.82rem;
+  }
+
+  .bento-stage-ocean {
+    padding: 14px 12px 0;
+  }
+
+  .bento-table-sheet {
+    padding: 12px 12px 6px;
+  }
+
+  .bento-stage-sage {
+    padding: 20px 14px;
+    min-height: 166px;
+  }
+
+  .bento-stage-ember {
+    padding: 14px 12px 16px;
+  }
+
+  .bento-sources-table .col-chunks {
+    display: none;
+  }
+
+  .bento-sources-table td,
+  .bento-sources-table th {
+    font-size: 0.7rem;
+    padding: 7px 4px;
+  }
 }
