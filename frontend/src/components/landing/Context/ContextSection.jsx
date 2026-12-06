@@ -83,29 +83,31 @@ export default function ContextSection() {
           <div className="context-cards-grid">
             {/* Card 1: Butterfly Chat */}
             <div className="context-win-card context-card-chat">
-              <div className="context-win-bar">
-                <div className="context-win-dots">
-                  <span />
-                  <span />
-                  <span />
+              <div className="context-win-surface context-surface-ocean">
+                <div className="context-win-bar">
+                  <div className="context-win-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <span className="context-win-title">Butterfly chat</span>
                 </div>
-                <span className="context-win-title">Butterfly chat</span>
-              </div>
 
-              <div className="context-card-chat-body">
-                <div className="context-chat-glow" />
-                <div className="context-chat-prompt-box">
-                  <p className="context-chat-placeholder">
-                    What can Butterfly find today?
-                  </p>
-                  <div className="context-chat-prompt-footer">
-                    <div className="context-chat-mini-icons">
-                      <SlidersHorizontal size={13} strokeWidth={1.8} />
-                      <FileText size={13} strokeWidth={1.8} />
+                <div className="context-card-chat-body">
+                  <div className="context-chat-glow" />
+                  <div className="context-chat-prompt-box">
+                    <p className="context-chat-placeholder">
+                      What can Butterfly find today?
+                    </p>
+                    <div className="context-chat-prompt-footer">
+                      <div className="context-chat-mini-icons">
+                        <SlidersHorizontal size={13} strokeWidth={1.8} />
+                        <FileText size={13} strokeWidth={1.8} />
+                      </div>
+                      <span className="context-send-square">
+                        <ArrowUp size={12} strokeWidth={2.4} />
+                      </span>
                     </div>
-                    <span className="context-send-square">
-                      <ArrowUp size={12} strokeWidth={2.4} />
-                    </span>
                   </div>
                 </div>
               </div>
@@ -113,166 +115,172 @@ export default function ContextSection() {
 
             {/* Card 2: RAG Pipeline Architecture */}
             <div className="context-win-card context-card-terminal">
-              <div className="context-win-bar">
-                <div className="context-win-dots">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="context-win-title">rag — pipeline</span>
-              </div>
-
-              <div className="context-card-rag-body">
-                {/* Stage 1: Query + 500t Chunks */}
-                <div className="context-rag-node is-entry">
-                  <span className="context-rag-dot" />
-                  <span>Query &amp; 500t Chunks</span>
-                </div>
-
-                {/* Split Connector: 1 -> 2 */}
-                <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
-                  <path d="M110 0 V7 H54 V18 M110 7 H166 V18" />
-                </svg>
-
-                {/* Stage 2: Parallel Hybrid Retrieval */}
-                <div className="context-rag-split">
-                  <div className="context-rag-node is-branch">
-                    <strong>ChromaDB</strong>
-                    <span>Dense Vector</span>
+              <div className="context-win-surface context-surface-ember">
+                <div className="context-win-bar">
+                  <div className="context-win-dots">
+                    <span />
+                    <span />
+                    <span />
                   </div>
-                  <div className="context-rag-node is-branch">
-                    <strong>BM25</strong>
-                    <span>Keyword</span>
+                  <span className="context-win-title">rag — pipeline</span>
+                </div>
+
+                <div className="context-card-rag-body">
+                  {/* Stage 1: Query + 500t Chunks */}
+                  <div className="context-rag-node is-entry">
+                    <span className="context-rag-dot" />
+                    <span>Query &amp; 500t Chunks</span>
                   </div>
-                </div>
 
-                {/* Merge Connector: 2 -> 1 */}
-                <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
-                  <path d="M54 0 V10 H166 V0 M110 10 V18" />
-                </svg>
+                  {/* Split Connector: 1 -> 2 */}
+                  <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
+                    <path d="M110 0 V7 H54 V18 M110 7 H166 V18" />
+                  </svg>
 
-                {/* Stage 3: RRF Fusion + Cross-Encoder Rerank */}
-                <div className="context-rag-node is-rerank">
-                  <span>RRF (k=60)</span>
-                  <span className="context-rag-arrow">→</span>
-                  <span>Cross-Encoder</span>
-                </div>
+                  {/* Stage 2: Parallel Hybrid Retrieval */}
+                  <div className="context-rag-split">
+                    <div className="context-rag-node is-branch">
+                      <strong>ChromaDB</strong>
+                      <span>Dense Vector</span>
+                    </div>
+                    <div className="context-rag-node is-branch">
+                      <strong>BM25</strong>
+                      <span>Keyword</span>
+                    </div>
+                  </div>
 
-                {/* Connector: Rerank -> Output */}
-                <svg className="context-rag-connector is-short" viewBox="0 0 220 12" preserveAspectRatio="none">
-                  <path d="M110 0 V12" />
-                </svg>
+                  {/* Merge Connector: 2 -> 1 */}
+                  <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
+                    <path d="M54 0 V10 H166 V0 M110 10 V18" />
+                  </svg>
 
-                {/* Stage 4: Context + LLM + Citations (SSE) */}
-                <div className="context-rag-output">
-                  <span className="context-rag-output-text">LLM + Citations</span>
-                  <span className="context-rag-sse-badge">SSE</span>
+                  {/* Stage 3: RRF Fusion + Cross-Encoder Rerank */}
+                  <div className="context-rag-node is-rerank">
+                    <span>RRF (k=60)</span>
+                    <span className="context-rag-arrow">→</span>
+                    <span>Cross-Encoder</span>
+                  </div>
+
+                  {/* Connector: Rerank -> Output */}
+                  <svg className="context-rag-connector is-short" viewBox="0 0 220 12" preserveAspectRatio="none">
+                    <path d="M110 0 V12" />
+                  </svg>
+
+                  {/* Stage 4: Context + LLM + Citations (SSE) */}
+                  <div className="context-rag-output">
+                    <span className="context-rag-output-text">LLM + Citations</span>
+                    <span className="context-rag-sse-badge">SSE</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Card 3: Knowledge Base — Database Retrieval Flow */}
             <div className="context-win-card context-card-kb">
-              <div className="context-win-bar">
-                <div className="context-win-dots">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="context-win-title">Knowledge Base</span>
-              </div>
-
-              <div className="context-card-kb-body">
-                {/* Step 1: Tenant-Scoped Filter */}
-                <div className="context-kb-scope-pill">
-                  <span className="context-kb-lock-dot" />
-                  <span>where: &#123; user_id &#125;</span>
-                </div>
-
-                {/* Split Connector -> SQL DB & ChromaDB */}
-                <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
-                  <path d="M110 0 V7 H54 V18 M110 7 H166 V18" />
-                </svg>
-
-                {/* Step 2: Dual Database Query */}
-                <div className="context-rag-split">
-                  <div className="context-rag-node is-branch">
-                    <strong>SQL DB</strong>
-                    <span>Source Meta</span>
+              <div className="context-win-surface context-surface-sage">
+                <div className="context-win-bar">
+                  <div className="context-win-dots">
+                    <span />
+                    <span />
+                    <span />
                   </div>
-                  <div className="context-rag-node is-branch">
-                    <strong>ChromaDB</strong>
-                    <span>384d Vectors</span>
-                  </div>
+                  <span className="context-win-title">Knowledge Base</span>
                 </div>
 
-                {/* Merge Connector -> Verified Rows */}
-                <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
-                  <path d="M54 0 V10 H166 V0 M110 10 V18" />
-                </svg>
+                <div className="context-card-kb-body">
+                  {/* Step 1: Tenant-Scoped Filter */}
+                  <div className="context-kb-scope-pill">
+                    <span className="context-kb-lock-dot" />
+                    <span>where: &#123; user_id &#125;</span>
+                  </div>
 
-                {/* Step 3: Tenant Check + Top-K Output */}
-                <div className="context-rag-output">
-                  <span className="context-rag-output-text">Top-K Docs + Meta</span>
-                  <span className="context-kb-scope-badge">SCOPED</span>
+                  {/* Split Connector -> SQL DB & ChromaDB */}
+                  <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
+                    <path d="M110 0 V7 H54 V18 M110 7 H166 V18" />
+                  </svg>
+
+                  {/* Step 2: Dual Database Query */}
+                  <div className="context-rag-split">
+                    <div className="context-rag-node is-branch">
+                      <strong>SQL DB</strong>
+                      <span>Source Meta</span>
+                    </div>
+                    <div className="context-rag-node is-branch">
+                      <strong>ChromaDB</strong>
+                      <span>384d Vectors</span>
+                    </div>
+                  </div>
+
+                  {/* Merge Connector -> Verified Rows */}
+                  <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
+                    <path d="M54 0 V10 H166 V0 M110 10 V18" />
+                  </svg>
+
+                  {/* Step 3: Tenant Check + Top-K Output */}
+                  <div className="context-rag-output">
+                    <span className="context-rag-output-text">Top-K Docs + Meta</span>
+                    <span className="context-kb-scope-badge">SCOPED</span>
+                  </div>
                 </div>
               </div>
             </div>
 
             {/* Card 4: Live Web & MCP Search Retrieval Flow */}
             <div className="context-win-card context-card-web">
-              <div className="context-win-bar">
-                <div className="context-win-dots">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="context-win-title">Live Web &amp; AI</span>
-              </div>
-
-              <div className="context-card-rag-body">
-                {/* Step 1: MCP Search Tool Call */}
-                <div className="context-kb-scope-pill">
-                  <span className="context-rag-dot" />
-                  <span>MCP: web_search</span>
-                </div>
-
-                {/* Split Connector -> DuckDuckGo & Tavily */}
-                <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
-                  <path d="M110 0 V7 H54 V18 M110 7 H166 V18" />
-                </svg>
-
-                {/* Step 2: Search Providers */}
-                <div className="context-rag-split">
-                  <div className="context-rag-node is-branch">
-                    <strong>DuckDuckGo</strong>
-                    <span>HTML / DDGS</span>
+              <div className="context-win-surface context-surface-dusk">
+                <div className="context-win-bar">
+                  <div className="context-win-dots">
+                    <span />
+                    <span />
+                    <span />
                   </div>
-                  <div className="context-rag-node is-branch">
-                    <strong>Tavily</strong>
-                    <span>API Fallback</span>
+                  <span className="context-win-title">Live Web &amp; AI</span>
+                </div>
+
+                <div className="context-card-rag-body">
+                  {/* Step 1: MCP Search Tool Call */}
+                  <div className="context-kb-scope-pill">
+                    <span className="context-rag-dot" />
+                    <span>MCP: web_search</span>
                   </div>
-                </div>
 
-                {/* Merge Connector -> Snippet Parser */}
-                <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
-                  <path d="M54 0 V10 H166 V0 M110 10 V18" />
-                </svg>
+                  {/* Split Connector -> DuckDuckGo & Tavily */}
+                  <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
+                    <path d="M110 0 V7 H54 V18 M110 7 H166 V18" />
+                  </svg>
 
-                {/* Step 3: Clean Snippets & URLs */}
-                <div className="context-rag-node is-rerank">
-                  <span>Extract URLs &amp; Snippets</span>
-                </div>
+                  {/* Step 2: Search Providers */}
+                  <div className="context-rag-split">
+                    <div className="context-rag-node is-branch">
+                      <strong>DuckDuckGo</strong>
+                      <span>HTML / DDGS</span>
+                    </div>
+                    <div className="context-rag-node is-branch">
+                      <strong>Tavily</strong>
+                      <span>API Fallback</span>
+                    </div>
+                  </div>
 
-                {/* Connector -> Output */}
-                <svg className="context-rag-connector is-short" viewBox="0 0 220 12" preserveAspectRatio="none">
-                  <path d="M110 0 V12" />
-                </svg>
+                  {/* Merge Connector -> Snippet Parser */}
+                  <svg className="context-rag-connector" viewBox="0 0 220 18" preserveAspectRatio="none">
+                    <path d="M54 0 V10 H166 V0 M110 10 V18" />
+                  </svg>
 
-                {/* Step 4: Grounded Web Output */}
-                <div className="context-rag-output">
-                  <span className="context-rag-output-text">Live Web Context</span>
-                  <span className="context-kb-scope-badge">MCP</span>
+                  {/* Step 3: Clean Snippets & URLs */}
+                  <div className="context-rag-node is-rerank">
+                    <span>Extract URLs &amp; Snippets</span>
+                  </div>
+
+                  {/* Connector -> Output */}
+                  <svg className="context-rag-connector is-short" viewBox="0 0 220 12" preserveAspectRatio="none">
+                    <path d="M110 0 V12" />
+                  </svg>
+
+                  {/* Step 4: Grounded Web Output */}
+                  <div className="context-rag-output">
+                    <span className="context-rag-output-text">Live Web Context</span>
+                    <span className="context-kb-scope-badge">MCP</span>
+                  </div>
                 </div>
               </div>
             </div>
