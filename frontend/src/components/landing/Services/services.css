@@ -14,7 +14,7 @@
 
 .services-container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -47,6 +47,18 @@
   flex-direction: column;
   gap: 18px;
   min-width: 0;
+}
+
+.services-bento-bottom-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.services-bento-bottom-row .bento-service-card {
+  height: 100%;
 }
 
 .bento-service-card {
@@ -270,15 +282,15 @@
     radial-gradient(circle at 18% 72%, rgba(214, 224, 212, 0.72) 0%, transparent 52%),
     radial-gradient(circle at 86% 24%, rgba(169, 198, 178, 0.78) 0%, transparent 50%),
     linear-gradient(135deg, #c2cec3 0%, #6f957a 50%, #4b7459 100%);
-  padding: 26px 28px;
+  padding: 20px 16px;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 196px;
+  min-height: 182px;
 }
 
 .bento-diff-card {
-  width: min(390px, 100%);
+  width: min(320px, 100%);
   background: #ffffff;
   border-radius: 12px;
   box-shadow: 0 14px 30px rgba(15, 36, 22, 0.18);
@@ -289,27 +301,27 @@
 .bento-diff-header {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 7px;
+  padding: 9px 12px;
   border-bottom: 1px solid #f0f0f2;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.76rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: #18181b;
 }
 
 .bento-diff-code {
-  padding: 8px 0 10px;
+  padding: 7px 0 9px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
-  line-height: 1.65;
+  font-size: 0.68rem;
+  line-height: 1.6;
 }
 
 .diff-line {
   display: grid;
-  grid-template-columns: 28px 16px minmax(0, 1fr);
+  grid-template-columns: 22px 14px minmax(0, 1fr);
   align-items: center;
-  padding: 1px 14px;
+  padding: 1px 10px;
   color: #27272a;
 }
 
@@ -345,6 +357,117 @@
   white-space: pre;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   CARD 2B (BOTTOM MID-LEFT): UPLOAD DOCUMENTS FANNED STACK STAGE
+   ========================================================================== */
+
+.bento-stage-docs {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.045) 0%, transparent 66%),
+    #141416;
+  padding: 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 182px;
+}
+
+.upload-fan-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.upload-fan-card {
+  position: relative;
+  width: 72px;
+  height: 94px;
+  border-radius: 12px;
+  background: #252527;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: -3px 10px 22px rgba(0, 0, 0, 0.45);
+  padding: 9px 9px 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  flex-shrink: 0;
+}
+
+.upload-fan-card + .upload-fan-card {
+  margin-left: -10px;
+}
+
+.upload-fan-card.slot-far-left {
+  transform: rotate(-7deg) translateY(7px);
+  z-index: 1;
+}
+
+.upload-fan-card.slot-mid-left {
+  transform: rotate(-2.5deg) translateY(0);
+  z-index: 2;
+}
+
+.upload-fan-card.slot-mid-right {
+  transform: rotate(2.5deg) translateY(1px);
+  z-index: 3;
+}
+
+.upload-fan-card.slot-far-right {
+  transform: rotate(7deg) translateY(7px);
+  z-index: 4;
+}
+
+.upload-fan-ext {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #323236;
+  color: #e4e4e7;
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.upload-fan-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 4px 0;
+}
+
+.upload-fan-lines span {
+  display: block;
+  height: 3.5px;
+  border-radius: 999px;
+  background: #3a3a3f;
+}
+
+.upload-fan-lines .line-wide {
+  width: 90%;
+}
+
+.upload-fan-lines .line-mid {
+  width: 64%;
+}
+
+.upload-fan-lines .line-short {
+  width: 78%;
+}
+
+.upload-fan-size {
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  letter-spacing: -0.01em;
 }
 
 /* ==========================================================================
@@ -607,12 +730,17 @@
     gap: 16px;
   }
 
-  .services-bento-left {
+  .services-bento-left,
+  .services-bento-bottom-row {
     gap: 16px;
   }
 }
 
 @media (max-width: 620px) {
+  .services-bento-bottom-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
   .services-section {
     padding: 48px 16px 40px;
   }
@@ -647,8 +775,13 @@
   }
 
   .bento-stage-sage {
-    padding: 20px 14px;
-    min-height: 166px;
+    padding: 18px 14px;
+    min-height: 164px;
+  }
+
+  .bento-stage-docs {
+    padding: 18px 12px;
+    min-height: 164px;
   }
 
   .bento-stage-ember {

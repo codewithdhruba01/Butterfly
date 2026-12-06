@@ -10,7 +10,7 @@ describe('ServicesSection bento grid', () => {
     vi.unstubAllGlobals()
   })
 
-  it('renders Butterfly editorial heading and three project bento cards', () => {
+  it('renders Butterfly editorial heading and four project bento cards', () => {
     class Observer {
       observe() {}
       unobserve() {}
@@ -25,10 +25,12 @@ describe('ServicesSection bento grid', () => {
     ).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Query every indexed source' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Hybrid search that never drifts' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Upload any document' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Every citation in one queue' })).toBeTruthy()
 
     expect(screen.getByText('Recent sources')).toBeTruthy()
     expect(screen.getByText('retrieval/pipeline.json')).toBeTruthy()
+    expect(document.querySelectorAll('.upload-fan-card').length).toBe(4)
     expect(screen.getByText('Grounded answer is ready')).toBeTruthy()
   })
 })

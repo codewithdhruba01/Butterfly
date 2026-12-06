@@ -50,6 +50,13 @@ const INDEXED_SOURCES = [
   },
 ]
 
+const UPLOAD_DOCS = [
+  { ext: 'DOCX', size: '3.2 MB', slot: 'far-left' },
+  { ext: 'PNG', size: '4.1 MB', slot: 'mid-left' },
+  { ext: 'PDF', size: '2.6 MB', slot: 'mid-right' },
+  { ext: 'PPTX', size: '1.8 MB', slot: 'far-right' },
+]
+
 const QUEUE_ITEMS = [
   {
     title: 'Release_Runbook.md',
@@ -153,6 +160,26 @@ function PipelineDiffVisual() {
             <code>&#125;,</code>
           </div>
         </div>
+      </div>
+    </div>
+  )
+}
+
+function UploadDocumentsVisual() {
+  return (
+    <div className="bento-stage bento-stage-docs" aria-hidden="true">
+      <div className="upload-fan-group">
+        {UPLOAD_DOCS.map((doc) => (
+          <div key={doc.ext} className={`upload-fan-card slot-${doc.slot}`}>
+            <span className="upload-fan-ext">{doc.ext}</span>
+            <div className="upload-fan-lines">
+              <span className="line-wide" />
+              <span className="line-mid" />
+              <span className="line-short" />
+            </div>
+            <span className="upload-fan-size">{doc.size}</span>
+          </div>
+        ))}
       </div>
     </div>
   )
@@ -271,15 +298,27 @@ export default function ServicesSection() {
               </div>
             </motion.article>
 
-            <motion.article className="bento-service-card" {...cardMotion(0.08)}>
-              <PipelineDiffVisual />
-              <div className="bento-card-copy">
-                <h3>Hybrid search that never drifts</h3>
-                <p>
-                  Pair dense semantic embeddings with sparse BM25 matching and Reciprocal Rank Fusion in a unified retrieval pipeline.
-                </p>
-              </div>
-            </motion.article>
+            <div className="services-bento-bottom-row">
+              <motion.article className="bento-service-card" {...cardMotion(0.08)}>
+                <PipelineDiffVisual />
+                <div className="bento-card-copy">
+                  <h3>Hybrid search that never drifts</h3>
+                  <p>
+                    Pair dense semantic embeddings with sparse BM25 matching and Reciprocal Rank Fusion.
+                  </p>
+                </div>
+              </motion.article>
+
+              <motion.article className="bento-service-card" {...cardMotion(0.12)}>
+                <UploadDocumentsVisual />
+                <div className="bento-card-copy">
+                  <h3>Upload any document</h3>
+                  <p>
+                    Drop PDF, DOCX, PPTX, or images directly for OCR, chunking, and private indexing.
+                  </p>
+                </div>
+              </motion.article>
+            </div>
           </div>
 
           <div className="services-bento-right">
