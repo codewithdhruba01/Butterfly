@@ -43,12 +43,19 @@ export default function HeroSection() {
               Engineered for speed, precision, and absolute clarity.
             </p>
             <div className="hero-actions">
-              <Link to="/data" className="btn-primary-solid">
-                Get Started <ArrowRight size={15} />
-              </Link>
-              <Link to="/docs" className="btn-glass">
-                View Documentation
-              </Link>
+              <div className="hero-action-halo">
+                <Link to="/data" className="hero-pill-btn is-primary">
+                  <span>Get Started</span>
+                  <span className="hero-pill-arrow" aria-hidden="true">
+                    <ArrowRight size={15} strokeWidth={2} />
+                  </span>
+                </Link>
+              </div>
+              <div className="hero-action-halo">
+                <Link to="/docs" className="hero-pill-btn is-secondary">
+                  <span>View Documentation</span>
+                </Link>
+              </div>
             </div>
           </div>
 

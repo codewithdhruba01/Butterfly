@@ -207,11 +207,10 @@
   user-select: none;
   white-space: nowrap;
   box-sizing: border-box;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .rare-login-btn:hover {
-  transform: translateY(-1px);
   background: rgba(28, 28, 31, 0.96);
   color: #ffffff;
 }
@@ -236,11 +235,10 @@
   user-select: none;
   white-space: nowrap;
   box-sizing: border-box;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .rare-get-started-btn:hover {
-  transform: translateY(-1px);
   background: #f0f0f0;
 }
 
@@ -262,11 +260,10 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-sizing: border-box;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: background 0.2s ease;
 }
 
 .rare-mobile-btn:hover {
-  transform: translateY(-1px);
   background: rgba(28, 28, 31, 0.96);
 }
 
@@ -399,11 +396,11 @@
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .navbar-button:hover {
-  transform: translateY(-1px);
+  transform: none;
 }
 
 .navbar-button.secondary {
