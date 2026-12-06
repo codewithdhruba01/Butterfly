@@ -326,10 +326,11 @@ export default function DocsPage() {
                     className={`docs-toolbar-btn ${copied ? 'copied' : ''}`}
                     onClick={handleCopyPage}
                     title="Copy markdown of this page"
+                    aria-label={copied ? 'Copied page' : 'Copy Page'}
                   >
                     {copied ? <Check size={13} /> : <Copy size={13} />}
-                    <span>{copied ? 'Copied' : 'Copy Page'}</span>
-                    <ChevronDown size={12} className="opacity-60" />
+                    <span className="docs-toolbar-label">{copied ? 'Copied' : 'Copy Page'}</span>
+                    <ChevronDown size={12} className="docs-toolbar-chevron opacity-60" />
                   </button>
 
                   <button

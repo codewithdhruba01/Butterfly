@@ -650,6 +650,10 @@
     display: none;
   }
 
+  .docs-mobile-toc {
+    display: none;
+  }
+
   .docs-col-center {
     height: auto;
     overflow-y: visible !important;
@@ -678,8 +682,15 @@
   }
 
   .docs-toolbar-btn {
+    width: 32px;
     height: 32px;
-    padding: 0 11px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .docs-toolbar-label,
+  .docs-toolbar-chevron {
+    display: none;
   }
 
   .docs-icon-btn {
