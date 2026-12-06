@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Integration CTA Section — Bright Painterly Sky & Meadow Canvas
-   Flush full-bleed scenic banner leading directly into the white Footer.
+   Integration CTA Section — Dark Scenic Landscape Canvas (#131314 Theme)
+   Seamless horizon banner blending with Butterfly's dark sections and Footer.
    ========================================================================== */
 
 .integration-cta-section {
   position: relative;
   width: 100%;
   max-width: 100%;
-  min-height: clamp(440px, 46vw, 560px);
+  min-height: clamp(430px, 45vw, 540px);
   margin: 0;
   padding: 0;
-  background: #ffffff;
+  background: #131314;
   border-top: none !important;
   border-bottom: none !important;
   box-sizing: border-box;
@@ -31,27 +31,27 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 72%;
+  object-position: 62% 70%;
   display: block;
   transform: scale(1.03);
-  filter: saturate(1.12) brightness(1.04) contrast(0.96);
+  filter: saturate(0.92) brightness(0.68) contrast(1.06);
 }
 
-/* Bright upper-left airy sky fade for crisp dark copy legibility */
+/* Dark #131314 atmospheric dissolve keeping left copy ultra-crisp */
 .integration-cta-mist {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 68% 64% at 14% 22%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.9) 46%, rgba(250, 253, 255, 0.45) 72%, transparent 95%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.48) 28%, rgba(255, 255, 255, 0) 64%);
+    radial-gradient(ellipse 68% 68% at 15% 28%, #131314 0%, rgba(19, 19, 20, 0.94) 44%, rgba(19, 19, 20, 0.62) 72%, rgba(19, 19, 20, 0.25) 100%),
+    linear-gradient(180deg, #131314 0%, rgba(19, 19, 20, 0.22) 32%, rgba(19, 19, 20, 0.45) 75%, #131314 100%);
 }
 
-/* Subtle warm golden sunlight wash over right & lower meadow edge */
+/* Subtle warm amber + sky tint harmonizing with Services & Context gradients */
 .integration-cta-sun-wash {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 76% 42%, rgba(253, 224, 71, 0.24) 0%, rgba(251, 191, 36, 0.08) 40%, transparent 68%);
+    radial-gradient(circle at 78% 45%, rgba(245, 130, 56, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 72%);
 }
 
 .integration-cta-container {
@@ -78,7 +78,7 @@
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #18181b;
+  color: #ffffff;
 }
 
 .integration-cta-subtitle {
@@ -87,19 +87,19 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(0.88rem, 1.25vw, 0.96rem);
   line-height: 1.55;
-  color: #52525b;
+  color: #a1a1aa;
 }
 
-/* Outer frosted glass halo + inner crisp white pill matching reference */
+/* Outer translucent glass halo + inner crisp white pill matching dark theme */
 .integration-cta-action-wrap {
   display: inline-flex;
-  padding: 6px;
+  padding: 5px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.52);
+  background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .integration-cta-pill-btn {
@@ -110,42 +110,41 @@
   padding: 11px 22px;
   border-radius: 9999px;
   background: #ffffff;
-  color: #18181b;
+  color: #131314;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.01em;
   text-decoration: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .integration-cta-pill-btn:hover {
-  background: #fafafa;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+  background: #f4f4f5;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
 }
 
 .integration-cta-pill-btn:focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
 @media (max-width: 760px) {
   .integration-cta-section {
-    min-height: 410px;
+    min-height: 390px;
   }
 
   .integration-cta-mist {
     background:
-      radial-gradient(ellipse 95% 75% at 24% 26%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 52%, rgba(250, 253, 255, 0.56) 76%, transparent 96%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.55) 42%, rgba(255, 255, 255, 0.05) 75%);
+      radial-gradient(ellipse 95% 75% at 24% 26%, #131314 0%, rgba(19, 19, 20, 0.94) 52%, rgba(19, 19, 20, 0.68) 76%, rgba(19, 19, 20, 0.35) 100%),
+      linear-gradient(180deg, #131314 0%, rgba(19, 19, 20, 0.35) 42%, #131314 100%);
   }
 }
 
 @media (max-width: 560px) {
   .integration-cta-section {
-    min-height: 360px;
+    min-height: 340px;
   }
 
   .integration-cta-container {

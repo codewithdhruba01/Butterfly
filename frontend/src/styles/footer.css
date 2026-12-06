@@ -1,15 +1,15 @@
 /* ==========================================================================
-   Site Footer — Clean 4-Column Light Minimal Layout
+   Site Footer — Clean 4-Column Dark Minimal Layout (#131314 Website Match)
    ========================================================================== */
 
 .site-footer {
   width: 100%;
-  background: #ffffff;
-  color: #18181b;
+  background: #131314;
+  color: #f4f4f5;
   padding: clamp(48px, 6vw, 72px) clamp(20px, 4vw, 48px) clamp(28px, 3.5vw, 40px);
   box-sizing: border-box;
   margin-top: auto;
-  border-top: none !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
@@ -53,7 +53,7 @@
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.025em;
-  color: #18181b;
+  color: #ffffff;
 }
 
 .footer-brand-tagline {
@@ -61,7 +61,7 @@
   max-width: 270px;
   font-size: 0.86rem;
   line-height: 1.55;
-  color: #6b7280;
+  color: #9ca3af;
 }
 
 /* Column 2 & 3: Navigation Lists */
@@ -79,7 +79,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #9ca3af;
+  color: #71717a;
 }
 
 .footer-nav-list {
@@ -94,19 +94,19 @@
 .footer-nav-link {
   font-size: 0.87rem;
   font-weight: 450;
-  color: #4b5563;
+  color: #a1a1aa;
   text-decoration: none;
   transition: color 150ms ease;
 }
 
 .footer-nav-link:hover {
-  color: #111827;
+  color: #ffffff;
 }
 
 .footer-nav-link:focus-visible,
 .footer-social-circle:focus-visible,
 .footer-brand-link:focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -123,9 +123,9 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 1px solid #e4e4e7;
-  background: #ffffff;
-  color: #52525b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #17171a;
+  color: #a1a1aa;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -134,9 +134,9 @@
 }
 
 .footer-social-circle:hover {
-  border-color: #a1a1aa;
-  color: #18181b;
-  background: #fafafa;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  background: #1e1e22;
 }
 
 .footer-subscribe-form {
@@ -145,8 +145,8 @@
   width: 100%;
   max-width: 300px;
   height: 44px;
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
+  background: #17171a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 9999px;
   padding: 3px 4px 3px 16px;
   box-sizing: border-box;
@@ -154,8 +154,8 @@
 }
 
 .footer-subscribe-form:focus-within {
-  border-color: #a1a1aa;
-  box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.06);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
 }
 
 .footer-subscribe-input {
@@ -164,14 +164,14 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #18181b;
+  color: #ffffff;
   font-family: inherit;
   font-size: 0.84rem;
   padding: 0;
 }
 
 .footer-subscribe-input::placeholder {
-  color: #9ca3af;
+  color: #71717a;
 }
 
 .footer-subscribe-btn {
@@ -180,18 +180,18 @@
   padding: 0 18px;
   border: 0;
   border-radius: 9999px;
-  background: #18181b;
-  color: #ffffff;
+  background: #ffffff;
+  color: #131314;
   font-family: inherit;
   font-size: 0.82rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 150ms ease;
 }
 
 .footer-subscribe-btn:hover {
-  background: #27272a;
+  background: #e4e4e7;
 }
 
 /* Copyright Row */

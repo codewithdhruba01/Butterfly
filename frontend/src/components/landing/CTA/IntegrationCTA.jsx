@@ -7,7 +7,7 @@ export default function IntegrationCTA() {
   return (
     <section
       className="cta-section integration-cta-section"
-      data-nav-theme="light"
+      data-nav-theme="dark"
       aria-labelledby="integration-cta-title"
     >
       <div className="integration-cta-backdrop" aria-hidden="true">

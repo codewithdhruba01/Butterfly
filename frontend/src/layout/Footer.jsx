@@ -16,7 +16,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="site-footer" data-nav-theme="light">
+    <footer className="site-footer" data-nav-theme="dark">
       <div className="footer-inner">
         <div className="footer-grid">
           {/* Column 1: Brand + Tagline */}

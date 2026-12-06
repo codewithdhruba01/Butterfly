@@ -11,13 +11,14 @@ afterEach(() => {
 })
 
 describe('IntegrationCTA and Footer redesign', () => {
-  it('renders scenic light CTA banner linking to Workspace', () => {
-    render(
+  it('renders dark scenic CTA banner linking to Workspace', () => {
+    const { container } = render(
       <MemoryRouter>
         <IntegrationCTA />
       </MemoryRouter>,
     )
 
+    expect(container.querySelector('.integration-cta-section')?.getAttribute('data-nav-theme')).toBe('dark')
     expect(
       screen.getByRole('heading', { name: 'Start Grounding Without Limits' }),
     ).toBeTruthy()
@@ -25,12 +26,14 @@ describe('IntegrationCTA and Footer redesign', () => {
     expect(ctaLink.getAttribute('href')).toBe('/chat')
   })
 
-  it('renders 4-column minimalist Footer with sitemap, resources, and newsletter form', () => {
-    render(
+  it('renders 4-column dark Footer with sitemap, resources, and newsletter form', () => {
+    const { container } = render(
       <MemoryRouter>
         <Footer />
       </MemoryRouter>,
     )
+
+    expect(container.querySelector('.site-footer')?.getAttribute('data-nav-theme')).toBe('dark')
 
     expect(screen.getByText('SITE MAP')).toBeTruthy()
     expect(screen.getByText('RESOURCES')).toBeTruthy()
