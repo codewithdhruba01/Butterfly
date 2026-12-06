@@ -6006,12 +6006,32 @@ dialog.chat-search-dialog::backdrop {
     width: min(760px, calc(100% - 28px)) !important;
   }
 
+  .chat-page .chat-canvas.utility-view {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .chat-page .embedded-data-center {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
   .chat-page .embedded-data-center .data-page {
-    width: min(1080px, calc(100% - 28px)) !important;
-    padding: 16px 0 64px !important;
+    width: calc(100% - 28px) !important;
+    padding: 14px 0 calc(44px + env(safe-area-inset-bottom)) !important;
   }
 
   .chat-page .embedded-plugins-view {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
     padding-top: 8px !important;
   }
 
@@ -6316,6 +6336,11 @@ dialog.chat-search-dialog::backdrop {
 
   .chat-page .chat-upload-progress-wrap {
     padding: 0 10px !important;
+  }
+
+  .chat-page .embedded-data-center .data-page {
+    width: calc(100% - 24px) !important;
+    padding: 10px 0 calc(36px + env(safe-area-inset-bottom)) !important;
   }
 }
 

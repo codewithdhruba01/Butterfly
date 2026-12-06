@@ -496,10 +496,6 @@ export default function KnowledgeBase({ onToast }) {
           </div>
 
           <div className="url-card-footer">
-            <div className="chip-row">
-              <span className="url-chip"><Link2 size={12} /> JavaScript Rendering</span>
-              <span className="url-chip"><Link2 size={12} /> Recursive Crawling</span>
-            </div>
             <div className="upload-privacy-note">
               <CircleDot size={12} className="upload-privacy-icon" />
               <span>Direct web extraction, auto-chunked</span>
@@ -560,7 +556,7 @@ export default function KnowledgeBase({ onToast }) {
           <div className="sources-box-header">
             <div className="sources-box-title-group">
               <div className="sources-box-icon-wrap" aria-hidden="true">
-                <FolderSync size={20} strokeWidth={2.2} className="sources-box-icon" />
+                <GoogleDrive width={22} height={22} className="sources-box-icon" />
               </div>
               <div>
                 <h2 className="sources-box-title">Active Sources</h2>
