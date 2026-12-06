@@ -11,11 +11,11 @@
 
 ## Public resources
 
-- [Homepage](https://butterfly.com/): Product overview.
-- [Documentation](https://butterfly.com/docs): Quickstart, supported sources, citations, self-hosting, and troubleshooting.
-- [Privacy policy](https://butterfly.com/privacy): Account and document data handling.
-- [Terms](https://butterfly.com/terms): Terms of use.
-- [Cookie policy](https://butterfly.com/cookies): Cookie information.
+- [Homepage](https://butterfly-ai.pages.dev/): Product overview.
+- [Documentation](https://butterfly-ai.pages.dev/docs): Quickstart, supported sources, citations, self-hosting, and troubleshooting.
+- [Privacy policy](https://butterfly-ai.pages.dev/privacy): Account and document data handling.
+- [Terms](https://butterfly-ai.pages.dev/terms): Terms of use.
+- [Cookie policy](https://butterfly-ai.pages.dev/cookies): Cookie information.
 - [Source repository](https://github.com/codewithdhruba01/Butterfly): Source code and contribution resources; Apache License 2.0.
 
 ## Scope

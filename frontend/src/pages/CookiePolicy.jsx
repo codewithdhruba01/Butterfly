@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../layout/Footer.jsx'
+import usePageSeo from '../lib/usePageSeo.js'
 import '../styles/cookie-policy.css'
 
 const updated = 'November 2026'
@@ -103,6 +104,14 @@ function GridCross({ className = '' }) {
 
 export default function CookiePolicy() {
   const [activeSectionId, setActiveSectionId] = useState('')
+  usePageSeo({
+    title: 'Cookie Policy - Butterfly',
+    description:
+      'Details on essential session cookies, anti-CSRF protection, and local preferences in Butterfly.',
+    path: '/cookies',
+    image: '/og/cookie.webp',
+    imageAlt: 'Butterfly Cookie Policy preview',
+  })
 
   const tocItems = useMemo(() => {
     const items = []

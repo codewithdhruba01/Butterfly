@@ -197,12 +197,40 @@
 /* Copyright Row */
 .footer-bottom-bar {
   margin-top: clamp(40px, 5.5vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
 }
 
 .footer-copyright {
   margin: 0;
   font-size: 0.8rem;
   color: #71717a;
+}
+
+.footer-meta-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footer-meta-link {
+  font-size: 0.8rem;
+  color: #71717a;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-meta-link:hover {
+  color: #ffffff;
+}
+
+.footer-meta-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Responsive */

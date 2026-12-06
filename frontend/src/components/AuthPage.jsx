@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, LoaderCircle } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { getCurrentUser, getGoogleLoginUrl, loginWithPassword, registerUser } from '../api.js'
+import usePageSeo from '../lib/usePageSeo.js'
 
 const initialForm = { firstName: '', lastName: '', name: '', email: '', password: '', termsAccepted: false }
 
@@ -16,6 +17,14 @@ export default function AuthPage({ onUserChange, onToast }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const signingUp = mode === 'signup'
+
+  usePageSeo({
+    title: signingUp ? 'Create Account - Butterfly' : 'Sign In - Butterfly',
+    description: 'Sign in or create a Butterfly account to manage your documents, Drive sources, and AI workspace.',
+    path: '/login',
+    noindex: true,
+    image: '/og/home.webp',
+  })
 
   useEffect(() => {
     let cancelled = false

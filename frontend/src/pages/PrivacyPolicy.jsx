@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../layout/Footer.jsx'
+import usePageSeo from '../lib/usePageSeo.js'
 import '../styles/privacy-policy.css'
 
 const updated = 'November 2026'
@@ -153,6 +154,14 @@ function GridCross({ className = '' }) {
 
 export default function PrivacyPolicy() {
   const [activeSectionId, setActiveSectionId] = useState('')
+  usePageSeo({
+    title: 'Privacy Policy - Butterfly',
+    description:
+      'How Butterfly handles your documents, Google Drive sync, vector embeddings, and session authentication.',
+    path: '/privacy',
+    image: '/og/privacy.webp',
+    imageAlt: 'Butterfly Privacy Policy preview',
+  })
 
   const tocItems = useMemo(() => {
     const items = []

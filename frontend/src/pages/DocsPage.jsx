@@ -12,6 +12,7 @@ import {
 import { GithubIcon } from '../components/icons/GithubIcon'
 import IssueIcon from '../components/icons/issue'
 import PenIcon from '../components/icons/pen'
+import usePageSeo from '../lib/usePageSeo.js'
 
 // Import MDX documentation files as raw text
 import introDoc from '../content/docs/introduction.mdx?raw'
@@ -177,6 +178,15 @@ export default function DocsPage() {
   const activeDoc = useMemo(() => {
     return DOCS.find((d) => d.id === currentDocId) || DOCS[0]
   }, [currentDocId])
+
+  usePageSeo({
+    title: `${activeDoc.title} - Documentation - Butterfly`,
+    description: activeDoc.subtitle,
+    path: activeDoc.id === 'introduction' ? '/docs' : `/docs?doc=${encodeURIComponent(activeDoc.id)}`,
+    ogType: 'article',
+    image: '/og/document.webp',
+    imageAlt: 'Butterfly documentation preview',
+  })
 
   const headings = useMemo(() => {
     return extractHeadings(activeDoc.content)

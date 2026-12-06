@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Footer from '../layout/Footer.jsx'
+import usePageSeo from '../lib/usePageSeo.js'
 import '../styles/terms-of-service.css'
 
 const updated = 'November 2026'
@@ -119,6 +120,14 @@ function GridCross({ className = '' }) {
 
 export default function TermsOfService() {
   const [activeSectionId, setActiveSectionId] = useState('')
+  usePageSeo({
+    title: 'Terms of Service - Butterfly',
+    description:
+      'Terms governing access to and use of the Butterfly AI knowledge workspace and retrieval services.',
+    path: '/terms',
+    image: '/og/terms.webp',
+    imageAlt: 'Butterfly Terms of Service preview',
+  })
 
   const tocItems = useMemo(() => {
     const items = []

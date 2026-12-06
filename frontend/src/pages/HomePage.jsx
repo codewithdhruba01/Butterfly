@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import useHomepageReveal from '../lib/useHomepageReveal.js'
+import usePageSeo from '../lib/usePageSeo.js'
 import HeroSection from '../components/landing/Hero/HeroSection.jsx'
 import ServicesSection from '../components/landing/Services/ServicesSection.jsx'
 import FeatureSection from '../components/landing/Features/FeatureSection.jsx'
@@ -11,6 +12,14 @@ import Footer from '../layout/Footer.jsx'
 export default function HomePage() {
   const homeRef = useRef(null)
   useHomepageReveal(homeRef)
+  usePageSeo({
+    title: 'Butterfly - AI Knowledge Workspace & Local Architecture',
+    description:
+      'Connect PDFs, DOCX files, Google Drive folders, and web URLs to chat with your private knowledge base using hybrid BM25 + vector search and inline citations.',
+    path: '/',
+    image: '/og/home.webp',
+    imageAlt: 'Butterfly homepage workspace preview',
+  })
 
   return (
     <div className="home-page" ref={homeRef}>

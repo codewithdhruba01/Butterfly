@@ -119,6 +119,10 @@ export default function Footer() {
 
         <div className="footer-bottom-bar">
           <p className="footer-copyright">© 2026 Butterfly. All rights reserved.</p>
+          <nav className="footer-meta-links" aria-label="Discovery files">
+            <a href="/sitemap.xml" className="footer-meta-link">Sitemap</a>
+            <a href="/llm.txt" className="footer-meta-link">llm.txt</a>
+          </nav>
         </div>
       </div>
     </footer>

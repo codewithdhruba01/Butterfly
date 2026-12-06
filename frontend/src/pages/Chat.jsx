@@ -46,6 +46,7 @@ import {
 } from '../api.js'
 import FeedbackModal from '../components/FeedbackModal.jsx'
 import useFeedbackInvitation from '../lib/useFeedbackInvitation.js'
+import usePageSeo from '../lib/usePageSeo.js'
 import UploadProgress from '../components/UploadProgress.jsx'
 import SettingsModal from '../components/SettingsModal.jsx'
 import { useI18n } from '../lib/i18n.jsx'
@@ -754,6 +755,22 @@ export default function Chat({ user, onUserChange, onToast }) {
     () => threads.find((thread) => thread.id === activeThreadId) || null,
     [threads, activeThreadId],
   )
+
+  usePageSeo({
+    title:
+      appView === 'data'
+        ? 'Data Center - Butterfly'
+        : appView === 'plugins'
+          ? 'Plugins - Butterfly'
+          : activeThread?.title
+            ? `${activeThread.title} - Butterfly`
+            : 'Workspace - Butterfly',
+    description: 'Private Butterfly AI workspace for chatting with indexed documents, Drive folders, and web sources.',
+    path: appView === 'data' ? '/chat/data' : appView === 'plugins' ? '/chat/plugins' : '/chat',
+    noindex: true,
+    image: '/og/chat.webp',
+    imageAlt: 'Butterfly AI chat workspace preview',
+  })
 
   const activeProject = useMemo(
     () => projectsState.projects.find((project) => project.id === projectsState.activeProjectId) || null,

@@ -41,6 +41,8 @@ describe('IntegrationCTA and Footer redesign', () => {
     expect(screen.getByRole('link', { name: 'Terms of Use' }).getAttribute('href')).toBe('/terms')
     expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe('/privacy')
     expect(screen.getByRole('link', { name: 'Cookie Policy' }).getAttribute('href')).toBe('/cookies')
+    expect(screen.getByRole('link', { name: 'Sitemap' }).getAttribute('href')).toBe('/sitemap.xml')
+    expect(screen.getByRole('link', { name: 'llm.txt' }).getAttribute('href')).toBe('/llm.txt')
     expect(screen.getByText('© 2026 Butterfly. All rights reserved.')).toBeTruthy()
 
     const emailInput = screen.getByLabelText('Email address')
