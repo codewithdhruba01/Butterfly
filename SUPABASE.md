@@ -6,9 +6,17 @@ Yeh guide aapko Butterfly project ko **Supabase (Managed PostgreSQL)** ke sath s
 
 ## Supabase Kyun?
 
-- **Zero Manual Migrations:** Butterfly backend (`src/database.py`) startup ke waqt saari 9 tables automatically Supabase ke andar create kar deta hai.
-- **Web Table Editor:** Feedback, messages, users aur threads ko Excel-style web UI me directly browse aur search kar sakte hain.
+- **Zero Manual Migrations:** Butterfly backend (`src/database.py` + `src/chroma_store.py`) startup ke waqt saari tables aur `document_chunks` (`pgvector`) automatically Supabase ke andar create/verify kar leta hai.
+- **Persistent Vectors (`pgvector`):** Document chunks aur Gemini embeddings Supabase Postgres me save rehte hain, isliye server restart ya free tier par data loss nahi hota.
+- **Web Table Editor:** Feedback, messages, users, threads aur chunks ko Excel-style web UI me directly browse aur search kar sakte hain.
 - **Free & Scalable:** 500 MB cloud database aur automated backups.
+
+> [!NOTE]
+> **pgvector Extension Enable Karein (Agar auto-enable na ho):**
+> Supabase Dashboard ➔ **Database** ➔ **Extensions** me `vector` enable karein, ya **SQL Editor** me chalayein:
+> ```sql
+> CREATE EXTENSION IF NOT EXISTS vector WITH SCHEMA extensions;
+> ```
 
 ---
 

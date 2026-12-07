@@ -572,53 +572,70 @@ def test_source_title_repairs_mojibake_en_dash():
     assert RAGSearch._repair_mojibake("Updated Draft Red Herring Prospectus â€“ I") == "Updated Draft Red Herring Prospectus – I"
 
 
-def test_query_embedding_retries_on_cpu_after_mps_oom(monkeypatch):
+def test_gemini_embedding_model_retries_on_429_and_normalizes(monkeypatch):
     import numpy as np
-    from src.chroma_store import ChromaVectorStore
+    import src.embedding as embedding_module
 
-    class FakeModel:
-        def __init__(self):
-            self.calls = []
-            self.moved_to = None
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-gemini-key")
+    monkeypatch.setattr(embedding_module.time, "sleep", lambda _s: None)
 
-        def encode(self, _texts, device=None):
-            self.calls.append(device)
-            if device == "mps":
-                raise RuntimeError("MPS backend out of memory")
-            return np.array([[0.1, 0.2]], dtype=np.float32)
+    calls = []
 
-        def to(self, device):
-            self.moved_to = device
+    class FakeResponse:
+        def __init__(self, status_code, payload=None, headers=None):
+            self.status_code = status_code
+            self._payload = payload or {}
+            self.headers = headers or {}
+            self.text = json.dumps(self._payload)
 
-    store = ChromaVectorStore.__new__(ChromaVectorStore)
-    store.model = FakeModel()
-    store.embedding_device = "mps"
-    monkeypatch.setattr(store, "search", lambda embedding, *_args: embedding)
+        def json(self):
+            return self._payload
 
-    assert store.query("question", 5, "alice") == [[0.10000000149011612, 0.20000000298023224]]
-    assert store.model.calls == ["mps", "cpu"]
-    assert store.model.moved_to == "cpu"
-    assert store.embedding_device == "cpu"
+    def fake_post(url, json=None, headers=None, timeout=None):
+        calls.append({"url": url, "json": json, "headers": headers, "timeout": timeout})
+        if len(calls) == 1:
+            return FakeResponse(429, {"error": {"message": "rate limited"}}, headers={"Retry-After": "1"})
+        return FakeResponse(200, {"embeddings": [{"values": [3.0, 4.0]} for _ in json["requests"]]})
+
+    monkeypatch.setattr(embedding_module.requests, "post", fake_post)
+    model = embedding_module.GeminiEmbeddingModel(dimensions=64)
+    vectors = model.encode(["hello world", "second chunk"], task_type="RETRIEVAL_DOCUMENT")
+
+    assert len(calls) == 2
+    assert calls[0]["headers"]["x-goog-api-key"] == "test-gemini-key"
+    assert calls[1]["json"]["requests"][0]["outputDimensionality"] == 64
+    assert calls[1]["json"]["requests"][0]["taskType"] == "RETRIEVAL_DOCUMENT"
+    assert vectors.shape == (2, 2)
+    assert np.allclose(vectors[0], [0.6, 0.8], atol=1e-5)
 
 
-def test_reranker_uses_configured_safe_device(monkeypatch):
+def test_lightweight_reranker_ranks_without_cross_encoder():
     from src.search import RAGSearch
 
-    captured = {}
-
-    class FakeCrossEncoder:
-        def __init__(self, model, device=None):
-            captured.update(model=model, device=device)
-
-    monkeypatch.setattr("src.search.CrossEncoder", FakeCrossEncoder)
     rag = RAGSearch.__new__(RAGSearch)
     rag.reranker = None
     rag._reranker_load_failed = False
-    rag.reranker_model = "test-reranker"
-    rag.reranker_device = "cpu"
 
-    assert isinstance(rag._ensure_reranker(), FakeCrossEncoder)
-    assert captured == {"model": "test-reranker", "device": "cpu"}
+    assert rag._ensure_reranker() is None
+    ranked = rag._rank_results(
+        "annual revenue policy",
+        [
+            {"id": "c1", "distance": 0.4, "hybrid_score": 0.01, "metadata": {"source": "a.pdf", "text": "Unrelated appendix text."}},
+            {"id": "c2", "distance": 0.1, "hybrid_score": 0.02, "metadata": {"source": "b.pdf", "text": "Annual revenue policy targets recurring SaaS growth."}},
+        ],
+    )
+    assert [item["id"] for item in ranked] == ["c2", "c1"]
+
+
+def test_oauth_verifier_persists_in_database_across_cache_clear(api):
+    from src.drive_loader import pop_oauth_verifier_with_user, save_oauth_verifier, _OAUTH_CODE_VERIFIERS
+
+    save_oauth_verifier("state-db-1", "verifier-xyz", user_id="alice")
+    _OAUTH_CODE_VERIFIERS.clear()
+    verifier, uid = pop_oauth_verifier_with_user("state-db-1")
+    assert verifier == "verifier-xyz"
+    assert uid == "alice"
+    assert pop_oauth_verifier_with_user("state-db-1") == (None, None)
 
 
 def test_long_sentence_is_bounded():
@@ -788,8 +805,8 @@ def test_synthetic_ingestion_to_scoped_cited_response(tmp_path, monkeypatch):
                 ])
             return np.asarray(rows, dtype=float)
 
-    monkeypatch.setattr(chroma_module, "SentenceTransformer", FakeEmbeddings)
-    monkeypatch.setattr(embedding_module, "SentenceTransformer", FakeEmbeddings)
+    monkeypatch.setattr(chroma_module, "GeminiEmbeddingModel", FakeEmbeddings)
+    monkeypatch.setattr(embedding_module, "GeminiEmbeddingModel", FakeEmbeddings)
 
     store = chroma_module.ChromaVectorStore(persist_dir=str(tmp_path / "chroma"), chunk_size=160, chunk_overlap=20)
     first = store.add_documents(
@@ -858,7 +875,7 @@ def test_fast_chunking_reuses_model_and_only_embeds_final_chunks(monkeypatch):
     model = Model()
     def forbidden(*args, **kwargs):
         raise AssertionError('Must reuse the loaded model')
-    monkeypatch.setattr(module, 'SentenceTransformer', forbidden)
+    monkeypatch.setattr(module, 'GeminiEmbeddingModel', forbidden)
     pipeline = module.EmbeddingPipeline(model=model)
     chunks = pipeline.chunk_documents([Document(page_content='A sentence about documents. ' * 200)])
     assert not model.calls, 'Chunking must not run sentence-level inference in the fast path'
@@ -1099,8 +1116,16 @@ def _make_sample_ppt_bytes() -> bytes:
     return bytes(header) + fat_sector + dir_sector + padded_stream
 
 
-def test_pptx_and_ppt_extraction_and_chat_ingestion(api):
+def test_pptx_and_ppt_extraction_and_chat_ingestion(api, monkeypatch):
+    import numpy as np
+    from src.embedding import GeminiEmbeddingModel
     from src.ingest import load_uploaded_file, SUPPORTED_EXTENSIONS
+
+    monkeypatch.setattr(
+        GeminiEmbeddingModel,
+        "encode",
+        lambda self, texts, **_kwargs: np.ones((len(texts), self.dimensions), dtype=np.float32),
+    )
 
     assert ".ppt" in SUPPORTED_EXTENSIONS
     assert ".pptx" in SUPPORTED_EXTENSIONS
@@ -1159,3 +1184,71 @@ def test_pptx_and_ppt_extraction_and_chat_ingestion(api):
     assert ctx == [] and "Which document" in err
     named_ctx, named_err = rag._summary_request_context("summarize Roadmap", user_id="alice", source_ids=None)
     assert named_err is None and named_ctx and any("Architecture Overview" in r["metadata"]["text"] for r in named_ctx)
+
+
+def test_pgvector_postgres_sql_generation_and_shared_rag_store(api, monkeypatch):
+    import numpy as np
+    from src.chroma_store import ChromaVectorStore
+
+    main, _client, _auth = api
+
+    executed_sql = []
+
+    class FakeResult:
+        def __init__(self, scalar_val=None, rows=None):
+            self._scalar = scalar_val
+            self._rows = rows or []
+
+        def scalar(self):
+            return self._scalar
+
+        def fetchall(self):
+            return self._rows
+
+    class FakeConn:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_args):
+            return False
+
+        def execute(self, stmt, params=None):
+            sql_str = str(stmt)
+            executed_sql.append((sql_str, params))
+            if "pg_extension" in sql_str:
+                return FakeResult(scalar_val="extensions")
+            if "FROM document_chunks WHERE user_id" in sql_str and "OPERATOR" in sql_str:
+                return FakeResult(
+                    rows=[("chk_1", "Supabase pgvector text", json.dumps({"user_id": "alice", "source": "doc.pdf"}), 0.05)]
+                )
+            return FakeResult(rows=[])
+
+    class FakeEngine:
+        def connect(self):
+            return FakeConn()
+
+        def begin(self):
+            return FakeConn()
+
+    fake_db = type("FakePgDb", (), {"is_postgres": True, "engine": FakeEngine()})()
+    store = ChromaVectorStore(load_model=False, database=fake_db, dimensions=768)
+
+    assert store.vector_schema == "extensions"
+    assert any("extensions.vector(768)" in sql for sql, _ in executed_sql)
+
+    hits = store.search(np.ones(768, dtype=np.float32), top_k=3, user_id="alice", source_ids=["src_1"])
+    assert len(hits) == 1
+    assert hits[0]["id"] == "chk_1"
+    assert hits[0]["distance"] == pytest.approx(0.05)
+    search_sql, search_params = executed_sql[-1]
+    assert "OPERATOR(extensions.<=>)" in search_sql
+    assert "CAST(:qvec AS extensions.vector)" in search_sql
+    assert search_params["uid"] == "alice"
+
+    # Backend _get_rag reuses _get_store instead of creating a second vector store.
+    monkeypatch.setenv("GOOGLE_API_KEY", "test-key")
+    monkeypatch.setattr("src.search.ChatGoogleGenerativeAI", lambda **_kwargs: object())
+    main._store_instance = store
+    main._rag_search_instance = None
+    rag = main._get_rag()
+    assert rag.vectorstore is store

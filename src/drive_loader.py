@@ -55,9 +55,7 @@ SUPPORTED_MIME_TYPES = {
     "image/webp": "webp",
 }
 
-# Persistent cache for OAuth PKCE verifier keyed by OAuth state.
-_DATA_ROOT = Path(os.getenv("BUTTERFLY_DATA_DIR", str(_PROJECT_ROOT))).expanduser()
-_VERIFIERS_FILE = _DATA_ROOT / "oauth_verifiers.json"
+# Database-backed cache for OAuth PKCE verifier keyed by OAuth state.
 _OAUTH_CODE_VERIFIERS: dict[str, tuple[str, float, str | None]] = {}
 _OAUTH_VERIFIER_TTL_SECONDS = 1800
 
@@ -66,17 +64,15 @@ def save_oauth_verifier(state: str, verifier: str, user_id: str | None = None) -
     now = time.time()
     _OAUTH_CODE_VERIFIERS[state] = (verifier, now, user_id)
     try:
-        _VERIFIERS_FILE.parent.mkdir(parents=True, exist_ok=True)
-        data = {}
-        if _VERIFIERS_FILE.exists():
-            try:
-                data = json.loads(_VERIFIERS_FILE.read_text())
-            except Exception:
-                data = {}
-        data[state] = [verifier, now, user_id]
-        _VERIFIERS_FILE.write_text(json.dumps(data))
+        from src.database import Database
+        Database.get_instance().save_oauth_verifier(
+            state,
+            verifier,
+            user_id=user_id,
+            ttl_seconds=_OAUTH_VERIFIER_TTL_SECONDS,
+        )
     except Exception as e:
-        print(f"[WARN] Failed to write OAuth verifier to disk: {e}")
+        print(f"[WARN] Failed to persist OAuth verifier in database: {e}")
 
 
 def pop_oauth_verifier_with_user(state: str) -> tuple[str | None, str | None]:
@@ -90,19 +86,12 @@ def pop_oauth_verifier_with_user(state: str) -> tuple[str | None, str | None]:
             user_id = entry[2] if len(entry) > 2 else None
 
     try:
-        if _VERIFIERS_FILE.exists():
-            data = json.loads(_VERIFIERS_FILE.read_text())
-            if state in data:
-                entry = data.pop(state)
-                if now - entry[1] <= _OAUTH_VERIFIER_TTL_SECONDS:
-                    verifier = verifier or entry[0]
-                    if not user_id and len(entry) > 2:
-                        user_id = entry[2]
-            # Clean up old entries
-            data = {k: v for k, v in data.items() if now - v[1] <= _OAUTH_VERIFIER_TTL_SECONDS}
-            _VERIFIERS_FILE.write_text(json.dumps(data))
+        from src.database import Database
+        db_verifier, db_uid = Database.get_instance().pop_oauth_verifier(state)
+        verifier = verifier or db_verifier
+        user_id = user_id or db_uid
     except Exception as e:
-        print(f"[WARN] Failed to read/pop OAuth verifier from disk: {e}")
+        print(f"[WARN] Failed to pop OAuth verifier from database: {e}")
 
     return verifier, user_id
 

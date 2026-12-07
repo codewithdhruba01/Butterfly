@@ -183,6 +183,15 @@ class Database:
                 PRIMARY KEY (request_id, user_id)
             );
             """,
+            f"""
+            CREATE TABLE IF NOT EXISTS oauth_verifiers (
+                state TEXT PRIMARY KEY,
+                verifier TEXT NOT NULL,
+                user_id TEXT,
+                expires_at REAL NOT NULL,
+                created_at {ts_def}
+            );
+            """,
         ]
 
         indexes = [
@@ -1040,3 +1049,51 @@ class Database:
                     SET rating = excluded.rating, updated_at = CURRENT_TIMESTAMP
                 """), params)
         return {"message_id": message_id, "rating": rating}
+
+    # -----------------------------------------------------------------------
+    # OAuth PKCE Verifier Storage
+    # -----------------------------------------------------------------------
+    def save_oauth_verifier(
+        self,
+        state: str,
+        verifier: str,
+        user_id: Optional[str] = None,
+        ttl_seconds: float = 1800.0,
+    ) -> None:
+        now = time.time()
+        expires_at = now + max(60.0, float(ttl_seconds))
+        with self.engine.begin() as conn:
+            conn.execute(text("DELETE FROM oauth_verifiers WHERE expires_at < :now"), {"now": now})
+            conn.execute(
+                text(
+                    """
+                    INSERT INTO oauth_verifiers (state, verifier, user_id, expires_at)
+                    VALUES (:state, :verifier, :user_id, :expires_at)
+                    ON CONFLICT (state) DO UPDATE SET
+                        verifier = EXCLUDED.verifier,
+                        user_id = EXCLUDED.user_id,
+                        expires_at = EXCLUDED.expires_at
+                    """
+                ),
+                {
+                    "state": str(state),
+                    "verifier": str(verifier),
+                    "user_id": str(user_id).strip() if user_id else None,
+                    "expires_at": expires_at,
+                },
+            )
+
+    def pop_oauth_verifier(self, state: str) -> tuple[Optional[str], Optional[str]]:
+        now = time.time()
+        with self.engine.begin() as conn:
+            row = conn.execute(
+                text("SELECT verifier, user_id, expires_at FROM oauth_verifiers WHERE state = :state"),
+                {"state": str(state)},
+            ).first()
+            conn.execute(text("DELETE FROM oauth_verifiers WHERE state = :state OR expires_at < :now"), {"state": str(state), "now": now})
+        if not row:
+            return None, None
+        verifier, user_id, expires_at = row[0], row[1], float(row[2] or 0)
+        if expires_at < now:
+            return None, None
+        return str(verifier), (str(user_id) if user_id else None)

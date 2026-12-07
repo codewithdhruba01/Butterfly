@@ -4,8 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=7860 \
     WEB_CONCURRENCY=1 \
-    BUTTERFLY_DATA_DIR=/data \
-    HF_HOME=/data/huggingface
+    BUTTERFLY_DATA_DIR=/data
 
 RUN pip install --no-cache-dir uv==0.11.14 \
     && useradd --create-home --uid 1000 butterfly \
@@ -16,7 +15,7 @@ WORKDIR /app
 
 COPY --chown=butterfly:butterfly pyproject.toml uv.lock README.md ./
 RUN uv sync --frozen --no-dev --no-install-project --no-cache \
-    && .venv/bin/python -c "import torch; assert torch.version.cuda is None, 'CPU-only PyTorch is required'"
+    && .venv/bin/python -c "import fastapi, sqlalchemy, numpy"
 
 COPY --chown=butterfly:butterfly backend ./backend
 COPY --chown=butterfly:butterfly src ./src

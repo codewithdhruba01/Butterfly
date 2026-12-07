@@ -13,7 +13,6 @@ from dotenv import load_dotenv
 from langchain_core.messages import AIMessage
 from langchain_openai import ChatOpenAI
 from langchain_google_genai import ChatGoogleGenerativeAI
-from sentence_transformers import CrossEncoder
 
 from src.chroma_store import ChromaVectorStore
 
@@ -28,9 +27,19 @@ EMPTY_ANSWER_MESSAGE = "I couldn’t finish this answer. Please try asking again
 DOCUMENT_SCOPE_MARKER = "BUTTERFLY_DOCUMENT_SCOPE"
 
 class RAGSearch:
-    def __init__(self, persist_dir: str = "chroma_store", embedding_model: str = "all-MiniLM-L6-v2", llm_model: str = "deepseek-v4-flash"):
-        self.vectorstore = ChromaVectorStore(persist_dir=persist_dir, embedding_model=embedding_model)
-        print(f"[INFO] RAGSearch using ChromaVectorStore at '{persist_dir}'")
+    def __init__(
+        self,
+        persist_dir: str = "chroma_store",
+        embedding_model: str = "gemini-embedding-001",
+        llm_model: str = "deepseek-v4-flash",
+        vectorstore: ChromaVectorStore | None = None,
+    ):
+        self.vectorstore = (
+            vectorstore
+            if vectorstore is not None
+            else ChromaVectorStore(persist_dir=persist_dir, embedding_model=embedding_model)
+        )
+        print(f"[INFO] RAGSearch using vector store at '{persist_dir}'")
 
         self.agentrouter_api_key = os.getenv("AGENTROUTER_API_KEY") or os.getenv("AGENT_ROUTER_API_KEY")
         self.agentrouter_base_url = os.getenv("AGENTROUTER_BASE_URL", "https://agentrouter.org/v1")
@@ -92,9 +101,9 @@ class RAGSearch:
                 "Neither AGENTROUTER_API_KEY nor GOOGLE_API_KEY is configured in your .env file."
             )
 
-        # Optional semantic reranker for domain-agnostic retrieval quality.
-        self.reranker_model = os.getenv("RAG_RERANKER_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
-        self.reranker_device = os.getenv("RAG_RERANKER_DEVICE", "cpu").strip().lower() or "cpu"
+        # Lightweight lexical + hybrid retrieval reranking runs with zero local PyTorch weights.
+        self.reranker_model = os.getenv("RAG_RERANKER_MODEL", "lightweight-hybrid")
+        self.reranker_device = "cpu"
         self.reranker_batch_size = max(1, min(32, int(os.getenv("RAG_RERANKER_BATCH_SIZE", "8"))))
         self.reranker = None
         self._reranker_load_failed = False
@@ -408,20 +417,8 @@ class RAGSearch:
         except requests.RequestException as error:
             raise RuntimeError(f"AgentRouter stream request failed: {error}") from error
 
-    def _ensure_reranker(self) -> CrossEncoder | None:
-        if self.reranker is not None:
-            return self.reranker
-        if self._reranker_load_failed:
-            return None
-
-        try:
-            self.reranker = CrossEncoder(self.reranker_model, device=self.reranker_device)
-            print(f"[INFO] Semantic reranker initialized: {self.reranker_model} on {self.reranker_device}")
-            return self.reranker
-        except Exception as err:
-            self._reranker_load_failed = True
-            print(f"[WARN] Reranker unavailable ({self.reranker_model}): {err}")
-            return None
+    def _ensure_reranker(self):
+        return getattr(self, "reranker", None)
 
     @staticmethod
     def _query_terms(query: str) -> list[str]:
@@ -669,17 +666,34 @@ class RAGSearch:
             return results
 
         reranker = self._ensure_reranker()
+        query_terms = self._query_terms(query)
+        texts_lower = [str((r.get("metadata") or {}).get("text", "") or "").lower() for r in results]
+        term_doc_freq = {
+            term: sum(1 for text in texts_lower if term in text)
+            for term in query_terms
+        }
+
         if reranker is None:
-            # Fallback to hybrid score first, then vector distance.
-            ordered = sorted(
-                results,
-                key=lambda r: (
-                    float(r.get("hybrid_score", 0.0)),
-                    -float(r.get("distance", 1e9)) if r.get("distance") not in (None, float("inf")) else -1e9,
-                ),
-                reverse=True,
-            )
-            return [{**item, "score": float(item.get("hybrid_score", 0.0))} for item in ordered]
+            ranked_lightweight = []
+            for r in results:
+                meta = r.get("metadata") or {}
+                text = str(meta.get("text", "") or "")
+                lower_text = text.lower()
+                hybrid_score = float(r.get("hybrid_score", 0.0))
+                raw_distance = r.get("distance")
+                distance = float(raw_distance) if raw_distance is not None and math.isfinite(float(raw_distance)) else 1.0
+                lexical = self._lexical_overlap_score(query_terms, text)
+                rare_boost = sum(
+                    0.35 for term in query_terms
+                    if term_doc_freq.get(term, 0) in {1, 2, 3} and term in lower_text
+                )
+                combined_score = (hybrid_score * 10.0) + (0.6 * lexical) + rare_boost - (0.08 * distance)
+                ranked_lightweight.append((combined_score, {**r, "score": combined_score}))
+
+            ranked_lightweight.sort(key=lambda item: item[0], reverse=True)
+            ordered = [item for _, item in ranked_lightweight]
+            diversified = self._diversify_results(ordered, max_per_source=2)
+            return diversified if diversified else ordered
 
         pairs = []
         for r in results:

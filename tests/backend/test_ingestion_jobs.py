@@ -58,6 +58,31 @@ def test_restart_resumes_interrupted_job(tmp_path):
         queue.stop()
 
 
+def test_repeatedly_crashing_job_stops_resuming_after_limit(tmp_path, monkeypatch):
+    monkeypatch.setenv('INGESTION_MAX_RESUME_ATTEMPTS', '2')
+    directory = tmp_path / 'crashloop'
+    directory.mkdir()
+    (directory / '0').write_bytes(b'big-upload')
+    (directory / 'status.json').write_text(json.dumps({
+        'job_id': 'crashloop',
+        'user_id': 'alice',
+        'status': 'running',
+        'resume_attempts': 2,
+        'created_at': time.time(),
+        'updated_at': time.time(),
+        'inputs': [{'file': '0'}],
+    }))
+    called = []
+    queue = IngestionJobs(tmp_path, lambda *args: called.append(args) or {'ok': True, 'source_count': 1})
+    try:
+        queue.start()
+        wait_until(lambda: queue.get('crashloop', 'alice')['status'] == 'failed')
+        assert not called
+        assert not (directory / '0').exists()
+    finally:
+        queue.stop()
+
+
 def test_failed_job_has_safe_error_and_removes_upload(tmp_path):
     def process(*args):
         raise RuntimeError('private internal details')
@@ -67,5 +92,30 @@ def test_failed_job_has_safe_error_and_removes_upload(tmp_path):
         wait_until(lambda: queue.get(job['job_id'], 'alice')['status'] == 'failed')
         assert 'private internal details' not in queue.get(job['job_id'], 'alice')['error']
         wait_until(lambda: not (tmp_path / job['job_id'] / '0').exists())
+    finally:
+        queue.stop()
+
+
+def test_repeatedly_crashing_job_stops_resuming_after_limit(tmp_path, monkeypatch):
+    monkeypatch.setenv('INGESTION_MAX_RESUME_ATTEMPTS', '2')
+    directory = tmp_path / 'crashloop'
+    directory.mkdir()
+    (directory / '0').write_bytes(b'big-upload')
+    (directory / 'status.json').write_text(json.dumps({
+        'job_id': 'crashloop',
+        'user_id': 'alice',
+        'status': 'running',
+        'resume_attempts': 2,
+        'created_at': time.time(),
+        'updated_at': time.time(),
+        'inputs': [{'file': '0'}],
+    }))
+    called = []
+    queue = IngestionJobs(tmp_path, lambda *args: called.append(args) or {'ok': True, 'source_count': 1})
+    try:
+        queue.start()
+        wait_until(lambda: queue.get('crashloop', 'alice')['status'] == 'failed')
+        assert not called
+        assert not (directory / '0').exists()
     finally:
         queue.stop()

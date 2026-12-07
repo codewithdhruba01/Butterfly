@@ -170,7 +170,7 @@ def _get_store() -> ChromaVectorStore:
     global _store_instance
     with _runtime_lock:
         if _store_instance is None:
-            _store_instance = ChromaVectorStore(persist_dir=STORE_DIR)
+            _store_instance = ChromaVectorStore(persist_dir=STORE_DIR, database=_db)
     return _store_instance
 
 
@@ -179,7 +179,7 @@ def _get_rag():
     with _runtime_lock:
         if _rag_search_instance is None:
             from src.search import RAGSearch
-            _rag_search_instance = RAGSearch(persist_dir=STORE_DIR)
+            _rag_search_instance = RAGSearch(persist_dir=STORE_DIR, vectorstore=_get_store())
         return _rag_search_instance
 
 

@@ -153,11 +153,25 @@ class IngestionJobs:
             if self._stop.is_set():
                 return
             try:
+                max_resumes = max(1, int(os.getenv('INGESTION_MAX_RESUME_ATTEMPTS', '2')))
                 for path in self.root.glob('*/status.json'):
                     job = json.loads(path.read_text())
                     if job['status'] == 'running':
-                        job.update(status='queued', phase='Resuming indexing', percent=0)
-                        self._write(path.parent, job)
+                        attempts = int(job.get('resume_attempts', 0) or 0) + 1
+                        if attempts > max_resumes:
+                            job.update(
+                                status='failed',
+                                phase='Indexing failed',
+                                resume_attempts=attempts,
+                                error='Document processing stopped after repeated server restarts. Please upload and try again.',
+                                updated_at=time.time(),
+                            )
+                            self._write(path.parent, job)
+                            for item in job.get('inputs') or []:
+                                (path.parent / item['file']).unlink(missing_ok=True)
+                        else:
+                            job.update(status='queued', phase='Resuming indexing', percent=0, resume_attempts=attempts, updated_at=time.time())
+                            self._write(path.parent, job)
                 while not self._stop.is_set():
                     paths = sorted(self.root.glob('*/status.json'), key=lambda path: path.parent.name)
                     jobs = [(path, json.loads(path.read_text())) for path in paths]
