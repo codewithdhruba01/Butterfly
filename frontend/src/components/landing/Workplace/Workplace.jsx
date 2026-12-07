@@ -44,8 +44,8 @@ const DEMO_USER = {
 
 const DEMO_PROJECTS = [
   {
-    id: 'proj-career',
-    name: 'Portfolio & Docs',
+    id: 'proj-engineering',
+    name: 'Engineering Specs',
     icon: 'folder',
     color: '#60a5fa',
   },
@@ -59,16 +59,10 @@ const DEMO_PROJECTS = [
 
 const DEMO_SOURCES = [
   {
-    key: 'Dhrubaraj_Pati_Resume.pdf',
-    source: 'Dhrubaraj_Pati_Resume.pdf',
-    type: 'upload',
-    chunkCount: 18,
-  },
-  {
-    key: 'Employee_Handbook.pdf',
-    source: 'Employee_Handbook.pdf',
+    key: 'Benchmark_Report_Q4.pdf',
+    source: 'Benchmark_Report_Q4.pdf',
     type: 'drive',
-    chunkCount: 42,
+    chunkCount: 31,
   },
   {
     key: 'Architecture_Review.md',
@@ -77,10 +71,16 @@ const DEMO_SOURCES = [
     chunkCount: 24,
   },
   {
-    key: 'Benchmark_Report_Q4.pdf',
-    source: 'Benchmark_Report_Q4.pdf',
+    key: 'Employee_Handbook.pdf',
+    source: 'Employee_Handbook.pdf',
     type: 'drive',
-    chunkCount: 31,
+    chunkCount: 42,
+  },
+  {
+    key: 'Security_Compliance_2026.pdf',
+    source: 'Security_Compliance_2026.pdf',
+    type: 'upload',
+    chunkCount: 19,
   },
 ]
 
@@ -131,40 +131,47 @@ const initialPinnedThreads = [
 
 const initialRecentThreads = [
   {
-    id: 'who-is-dhrubaraj',
-    label: 'who is the dhrubaraj pati',
-    projectId: 'proj-career',
+    id: 'q4-architecture-audit',
+    label: 'Q4 system reliability & RAG audit',
+    projectId: 'proj-engineering',
     turns: [
       {
-        id: 'who-t1',
-        question: 'who is the dhrubaraj pati',
+        id: 'audit-t1',
+        question: 'Summarize our Q4 latency bottlenecks and fixes',
         userTime: '03:36 PM',
         assistantTime: '03:36 PM',
-        intro: 'Dhrubaraj Pati is a developer and technical writer with the following verified details from his documents:',
+        intro: 'Based on your Q4 reliability audit and architecture specifications, here are the key findings and fixes:',
         bullets: [
           {
-            title: 'Education',
-            text: 'Pursuing a BCA at Swami Vivekananda University in Kolkata, India (YGPA 8.11), and completed 12th grade at Khatra High School (WBCHSE, 88.08%).',
+            title: 'Vector Indexing Latency',
+            text: 'Moving dense similarity search into PostgreSQL HNSW cosine indexing reduced p95 lookup latency to 28ms across 50,000 chunks.',
             citations: [1],
           },
           {
-            title: 'Experience',
-            text: 'Full Stack Developer Intern at SpaceECE India Foundation and Open Source Technical Writer at Recode Hive.',
-            citations: [1],
+            title: 'Memory Footprint',
+            text: 'Replacing local transformer weights with batched embedding requests lowered peak container memory usage by over 70%.',
+            citations: [2],
           },
           {
-            title: 'Core Stack',
-            text: 'React.js, Next.js, FastAPI, Python, Supabase PostgreSQL (pgvector), and hybrid RAG retrieval.',
-            citations: [1],
+            title: 'Tenant Isolation & Resilience',
+            text: 'Enforced per-user filtering on vector queries with exponential retry backoff for upstream API rate limits.',
+            citations: [1, 2],
           },
         ],
         sources: [
           {
             index: 1,
-            title: 'Dhrubaraj_Pati_Resume.pdf',
-            source: 'Dhrubaraj_Pati_Resume.pdf',
+            title: 'Benchmark_Report_Q4.pdf',
+            source: 'Benchmark_Report_Q4.pdf',
+            type: 'drive',
+            preview: 'Cosine HNSW vector search across 50,000 chunks maintained 28.4ms p95 latency under concurrent load.',
+          },
+          {
+            index: 2,
+            title: 'Architecture_Review.md',
+            source: 'Architecture_Review.md',
             type: 'upload',
-            preview: 'Dhrubaraj Pati — Full Stack Developer & Open Source Technical Writer. Portfolio: www.codewithdhruba.in',
+            preview: 'Moving embeddings to batched API calls keeps API container memory comfortably below 150 MB.',
           },
         ],
       },
@@ -219,10 +226,10 @@ export default function Workplace() {
   const [compactSidebarOpen, setCompactSidebarOpen] = useState(false)
   const [pinnedThreads, setPinnedThreads] = useState(initialPinnedThreads)
   const [recentThreads, setRecentThreads] = useState(initialRecentThreads)
-  const [activeId, setActiveId] = useState('who-is-dhrubaraj')
+  const [activeId, setActiveId] = useState('q4-architecture-audit')
   const [pinnedCollapsed, setPinnedCollapsed] = useState(false)
   const [projectsCollapsed, setProjectsCollapsed] = useState(false)
-  const [expandedProjectIds, setExpandedProjectIds] = useState(() => new Set(['proj-career']))
+  const [expandedProjectIds, setExpandedProjectIds] = useState(() => new Set(['proj-engineering']))
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const [sidebarSearchOpen, setSidebarSearchOpen] = useState(false)
   const [sidebarFilter, setSidebarFilter] = useState('')

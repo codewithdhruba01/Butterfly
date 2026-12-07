@@ -28,14 +28,15 @@ describe('Workplace Hero Chat Demo', () => {
     expect(container.querySelector('.chat-sidebar')).toBeTruthy()
 
     // Active thread renders user bubble, citation pills, source pill, and action buttons
-    expect(screen.getAllByText('who is the dhrubaraj pati').length).toBeGreaterThanOrEqual(2)
+    expect(screen.getAllByText('Q4 system reliability & RAG audit').length).toBeGreaterThanOrEqual(2)
+    expect(screen.getByText('Summarize our Q4 latency bottlenecks and fixes')).toBeTruthy()
     expect(container.querySelector('.citation-pill')).toBeTruthy()
-    expect(screen.getByRole('button', { name: '1 source' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '2 sources' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Like response' })).toBeTruthy()
 
     // Expand sources pill to view document list
-    fireEvent.click(screen.getByRole('button', { name: '1 source' }))
-    expect(screen.getByText('Dhrubaraj_Pati_Resume.pdf')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '2 sources' }))
+    expect(screen.getAllByText('Benchmark_Report_Q4.pdf').length).toBeGreaterThanOrEqual(1)
 
     // Switch to New chat greeting view
     fireEvent.click(container.querySelector('.new-chat-pill'))
