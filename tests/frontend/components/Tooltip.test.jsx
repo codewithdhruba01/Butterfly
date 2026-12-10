@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import Sidebar from '../../../frontend/src/components/ui/Sidebar.jsx'
+import ResponseActions from '../../../frontend/src/components/ResponseActions.jsx'
+import UserMessageMeta from '../../../frontend/src/components/ui/UserMessageMeta.jsx'
 import Tooltip from '../../../frontend/src/components/ui/Tooltip.jsx'
 
 afterEach(() => {
@@ -131,5 +133,22 @@ describe('Tooltip', () => {
     fireEvent.focus(screen.getByRole('button', { name: 'Data Center' }))
     expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('right')
     expect(screen.getByRole('tooltip').textContent).toContain('Data Center')
+  })
+
+  it('wires bottom tooltips on Chat message actions', () => {
+    render(
+      <>
+        <UserMessageMeta text="Query text" ts="12:00" />
+        <ResponseActions text="Answer text" rating={null} canRate onRate={vi.fn()} />
+      </>,
+    )
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Copy query' }))
+    expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('bottom')
+    expect(screen.getByRole('tooltip').textContent).toContain('Copy')
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Like response' }))
+    expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('bottom')
+    expect(screen.getByRole('tooltip').textContent).toContain('Like')
   })
 })

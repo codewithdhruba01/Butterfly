@@ -62,6 +62,7 @@ import InlineCitation from '../components/InlineCitation.jsx'
 import MessageSources from '../components/MessageSources.jsx'
 import ProjectModal from '../components/ui/ProjectModal.jsx'
 import { ProjectIcon } from '../components/ui/SidebarProjects.jsx'
+import Tooltip from '../components/ui/Tooltip.jsx'
 import UserMessageMeta from '../components/ui/UserMessageMeta.jsx'
 import {
   assignThreadToProject,
@@ -1744,23 +1745,24 @@ export default function Chat({ user, onUserChange, onToast }) {
         className={compactMode ? 'source-dropdown chat-mobile-source-dropdown' : 'source-dropdown'}
         ref={compactMode ? topSourceDropdownRef : sourceDropdownRef}
       >
-        <button
-          type="button"
-          className={compactMode ? 'source-dropdown-btn chat-mobile-source-btn' : 'source-dropdown-btn'}
-          onClick={() => {
-            setSourceMenuOpen((prev) => !prev)
-            if (!sourceMenuOpen) void refreshIndexedSources()
-          }}
-          title="Sources selector"
-          aria-expanded={sourceMenuOpen}
-        >
-          <span>
-            {selectedSourceKeys.size > 0
-              ? `${selectedSourceKeys.size} Sources`
-              : (t('sources') || 'Sources')}
-          </span>
-          <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
-        </button>
+        <Tooltip content="Sources selector" position={compactMode ? 'bottom' : 'top'} disabled={sourceMenuOpen}>
+          <button
+            type="button"
+            className={compactMode ? 'source-dropdown-btn chat-mobile-source-btn' : 'source-dropdown-btn'}
+            onClick={() => {
+              setSourceMenuOpen((prev) => !prev)
+              if (!sourceMenuOpen) void refreshIndexedSources()
+            }}
+            aria-expanded={sourceMenuOpen}
+          >
+            <span>
+              {selectedSourceKeys.size > 0
+                ? `${selectedSourceKeys.size} Sources`
+                : (t('sources') || 'Sources')}
+            </span>
+            <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
+          </button>
+        </Tooltip>
         {showPopover && (
           <div className="source-dropdown-menu" aria-busy={sourcesBusy} role="dialog" aria-label="Sources selector">
             <div className="source-gemini-header">
@@ -1786,16 +1788,17 @@ export default function Chat({ user, onUserChange, onToast }) {
                     {selectedSourceKeys.size === indexedSources.length ? 'Clear' : 'Select all'}
                   </button>
                 )}
-                <button
-                  type="button"
-                  className="source-gemini-refresh-btn"
-                  onClick={refreshIndexedSources}
-                  disabled={sourcesBusy}
-                  title={sourcesUnindexing ? 'Unindexing sources…' : 'Refresh sources'}
-                  aria-label={sourcesUnindexing ? 'Unindexing sources' : 'Refresh sources'}
-                >
-                  <RefreshCw size={12} className={sourcesBusy ? 'spin' : ''} />
-                </button>
+                <Tooltip content={sourcesUnindexing ? 'Unindexing sources…' : 'Refresh sources'} position="left">
+                  <button
+                    type="button"
+                    className="source-gemini-refresh-btn"
+                    onClick={refreshIndexedSources}
+                    disabled={sourcesBusy}
+                    aria-label={sourcesUnindexing ? 'Unindexing sources' : 'Refresh sources'}
+                  >
+                    <RefreshCw size={12} className={sourcesBusy ? 'spin' : ''} />
+                  </button>
+                </Tooltip>
               </div>
             </div>
 
@@ -2084,20 +2087,21 @@ export default function Chat({ user, onUserChange, onToast }) {
       <section className={`chat-canvas ${appView !== 'chat' ? 'utility-view' : ''} ${appView === 'chat' && messages.length === 0 ? 'is-empty' : ''}`}>
         <header className="chat-mobile-topbar">
           <div className="chat-mobile-topbar-left">
-            <button
-              className={`compact-sidebar-open-btn ${compactSidebarOpen ? 'is-hidden' : ''}`}
-              type="button"
-              onClick={() => {
-                setSidebarCollapsed(false)
-                setCompactSidebarOpen(true)
-              }}
-              aria-label="Open sidebar"
-              aria-expanded={compactSidebarOpen}
-              aria-controls="chat-navigation-sidebar"
-              title="Open sidebar"
-            >
-              <Menu size={20} strokeWidth={1.8} />
-            </button>
+            <Tooltip content="Open sidebar" position="bottom" disabled={compactSidebarOpen}>
+              <button
+                className={`compact-sidebar-open-btn ${compactSidebarOpen ? 'is-hidden' : ''}`}
+                type="button"
+                onClick={() => {
+                  setSidebarCollapsed(false)
+                  setCompactSidebarOpen(true)
+                }}
+                aria-label="Open sidebar"
+                aria-expanded={compactSidebarOpen}
+                aria-controls="chat-navigation-sidebar"
+              >
+                <Menu size={20} strokeWidth={1.8} />
+              </button>
+            </Tooltip>
 
             {appView === 'chat' ? (
               <div className="chat-mobile-brand-source">
@@ -2112,36 +2116,39 @@ export default function Chat({ user, onUserChange, onToast }) {
           </div>
 
           <div className="chat-mobile-topbar-right">
-            <button
-              type="button"
-              className="chat-mobile-icon-btn"
-              onClick={startNewChat}
-              aria-label={t('newChat') || 'New chat'}
-              title={t('newChat') || 'New chat'}
-            >
-              <WrittingIcon size={18} />
-            </button>
-            {appView === 'chat' && messages.length > 0 && activeThread ? (
+            <Tooltip content={t('newChat') || 'New chat'} position="bottom">
               <button
                 type="button"
                 className="chat-mobile-icon-btn"
-                onClick={(event) => openThreadMenu(event, activeThread)}
-                aria-label={`Options for ${activeThread.title || 'New Chat'}`}
-                aria-expanded={threadMenu?.id === activeThread.id}
-                title="Chat options"
+                onClick={startNewChat}
+                aria-label={t('newChat') || 'New chat'}
               >
-                <MoreVertical size={18} />
+                <WrittingIcon size={18} />
               </button>
+            </Tooltip>
+            {appView === 'chat' && messages.length > 0 && activeThread ? (
+              <Tooltip content="Chat options" position="bottom" disabled={threadMenu?.id === activeThread.id}>
+                <button
+                  type="button"
+                  className="chat-mobile-icon-btn"
+                  onClick={(event) => openThreadMenu(event, activeThread)}
+                  aria-label={`Options for ${activeThread.title || 'New Chat'}`}
+                  aria-expanded={threadMenu?.id === activeThread.id}
+                >
+                  <MoreVertical size={18} />
+                </button>
+              </Tooltip>
             ) : (
-              <button
-                type="button"
-                className="chat-mobile-avatar-btn"
-                onClick={() => openSettingsModal('general')}
-                aria-label="Open settings"
-                title={user?.name || displayName}
-              >
-                <UserAvatar user={user} displayName={displayName} maxInitials={2} className="chat-mobile-avatar-inner" />
-              </button>
+              <Tooltip content={user?.name || displayName} position="bottom">
+                <button
+                  type="button"
+                  className="chat-mobile-avatar-btn"
+                  onClick={() => openSettingsModal('general')}
+                  aria-label="Open settings"
+                >
+                  <UserAvatar user={user} displayName={displayName} maxInitials={2} className="chat-mobile-avatar-inner" />
+                </button>
+              </Tooltip>
             )}
           </div>
         </header>
@@ -2177,13 +2184,15 @@ export default function Chat({ user, onUserChange, onToast }) {
                       <div className="chat-empty-project-pill">
                         <ProjectIcon icon={activeProject.icon} color={activeProject.color} size={15} />
                         <span>{activeProject.name}</span>
-                        <button
-                          type="button"
-                          aria-label={`Exit ${activeProject.name} project`}
-                          onClick={() => updateProjectsState((prev) => ({ ...prev, activeProjectId: null }))}
-                        >
-                          <X size={13} />
-                        </button>
+                        <Tooltip content={`Exit ${activeProject.name}`} position="right">
+                          <button
+                            type="button"
+                            aria-label={`Exit ${activeProject.name} project`}
+                            onClick={() => updateProjectsState((prev) => ({ ...prev, activeProjectId: null }))}
+                          >
+                            <X size={13} />
+                          </button>
+                        </Tooltip>
                       </div>
                     )}
                     <h1>How can I help, {firstName}?</h1>
@@ -2272,15 +2281,16 @@ export default function Chat({ user, onUserChange, onToast }) {
 
             <div className="chat-composer-container">
               {showScrollBottom && (
-                <button
-                  type="button"
-                  className="scroll-to-bottom-btn"
-                  onClick={scrollToBottom}
-                  aria-label="Scroll to bottom"
-                  title="Scroll to bottom"
-                >
-                  <ArrowDown size={15} strokeWidth={2.2} />
-                </button>
+                <Tooltip content="Scroll to bottom" position="top">
+                  <button
+                    type="button"
+                    className="scroll-to-bottom-btn"
+                    onClick={scrollToBottom}
+                    aria-label="Scroll to bottom"
+                  >
+                    <ArrowDown size={15} strokeWidth={2.2} />
+                  </button>
+                </Tooltip>
               )}
               {isExpanded && (
                 <div
@@ -2297,18 +2307,19 @@ export default function Chat({ user, onUserChange, onToast }) {
                 onSubmit={sendMessage}
               >
                 <div className="prompt-tool-wrap" ref={addSourceMenuRef}>
-                  <button
-                    type="button"
-                    className={`prompt-tool-btn ${sourceModalOpen ? 'active' : ''}`}
-                    aria-label={sourceModalOpen ? 'Close add source' : 'Add source'}
-                    onClick={() => {
-                      setSourceModalOpen((prev) => !prev)
-                      setMoreUploadsOpen(false)
-                    }}
-                    title={sourceModalOpen ? 'Close' : 'Add documents or links'}
-                  >
-                    {sourceModalOpen ? <X size={20} /> : <Plus size={20} />}
-                  </button>
+                  <Tooltip content={sourceModalOpen ? 'Close' : 'Add documents or links'} position="top">
+                    <button
+                      type="button"
+                      className={`prompt-tool-btn ${sourceModalOpen ? 'active' : ''}`}
+                      aria-label={sourceModalOpen ? 'Close add source' : 'Add source'}
+                      onClick={() => {
+                        setSourceModalOpen((prev) => !prev)
+                        setMoreUploadsOpen(false)
+                      }}
+                    >
+                      {sourceModalOpen ? <X size={20} /> : <Plus size={20} />}
+                    </button>
+                  </Tooltip>
 
                   {sourceModalOpen && (
                     <div className="add-source-popover" role="dialog" aria-label="Add source menu">
@@ -2402,53 +2413,60 @@ export default function Chat({ user, onUserChange, onToast }) {
                     rows={1}
                   />
                   {(isMultiline || isExpanded) && (
-                    <button
-                      type="button"
-                      className="chat-expand-btn"
-                      aria-label={isExpanded ? 'Collapse prompt' : 'Expand prompt'}
-                      title={isExpanded ? 'Collapse' : 'Expand'}
-                      onClick={() => setIsExpanded((prev) => !prev)}
-                    >
-                      {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
-                    </button>
+                    <Tooltip content={isExpanded ? 'Collapse' : 'Expand'} position={isExpanded ? 'left' : 'top'}>
+                      <button
+                        type="button"
+                        className="chat-expand-btn"
+                        aria-label={isExpanded ? 'Collapse prompt' : 'Expand prompt'}
+                        onClick={() => setIsExpanded((prev) => !prev)}
+                      >
+                        {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+                      </button>
+                    </Tooltip>
                   )}
                 </div>
                 <div className="chat-input-right-tools">
                   {renderSourcesSelector(false)}
 
-                  <button
-                    type="button"
-                    className={`chat-web-search-btn ${webSearchEnabled ? 'active' : ''}`}
-                    onClick={() => setWebSearchEnabled((prev) => !prev)}
-                    title={webSearchEnabled ? 'Live Web Search: ON (combines web results with docs)' : 'Live Web Search: OFF (documents only)'}
-                    aria-label={webSearchEnabled ? 'Web search enabled' : 'Web search disabled'}
-                    aria-pressed={webSearchEnabled}
+                  <Tooltip
+                    content={webSearchEnabled ? 'Live Web Search: ON (combines web results with docs)' : 'Live Web Search: OFF (documents only)'}
+                    position="top"
                   >
-                    <Globe size={15} />
-                    <span className="web-search-label">Web</span>
-                  </button>
+                    <button
+                      type="button"
+                      className={`chat-web-search-btn ${webSearchEnabled ? 'active' : ''}`}
+                      onClick={() => setWebSearchEnabled((prev) => !prev)}
+                      aria-label={webSearchEnabled ? 'Web search enabled' : 'Web search disabled'}
+                      aria-pressed={webSearchEnabled}
+                    >
+                      <Globe size={15} />
+                      <span className="web-search-label">Web</span>
+                    </button>
+                  </Tooltip>
 
-                  <button
-                    type="button"
-                    className={`chat-mic-btn ${isListening ? 'listening' : ''}`}
-                    onClick={toggleVoiceInput}
-                    title={isListening ? 'Stop listening' : 'Voice input'}
-                    aria-label={isListening ? 'Stop listening' : 'Voice input'}
-                  >
-                    <Mic size={20} />
-                  </button>
+                  <Tooltip content={isListening ? 'Stop listening' : 'Voice input'} position="top">
+                    <button
+                      type="button"
+                      className={`chat-mic-btn ${isListening ? 'listening' : ''}`}
+                      onClick={toggleVoiceInput}
+                      aria-label={isListening ? 'Stop listening' : 'Voice input'}
+                    >
+                      <Mic size={20} />
+                    </button>
+                  </Tooltip>
 
                   {(input.trim() || loading) && (
-                    <button
-                      type={loading ? 'button' : 'submit'}
-                      className={`send-btn ${loading ? 'is-stop' : ''}`}
-                      disabled={!loading && !input.trim()}
-                      onClick={loading ? () => abortRef.current?.abort() : undefined}
-                      title={loading ? 'Stop response' : 'Send message'}
-                      aria-label={loading ? 'Stop response' : 'Send message'}
-                    >
-                      {loading ? <span className="stop-square" /> : <ArrowUp size={18} strokeWidth={2.4} />}
-                    </button>
+                    <Tooltip content={loading ? 'Stop response' : 'Send message'} position="top">
+                      <button
+                        type={loading ? 'button' : 'submit'}
+                        className={`send-btn ${loading ? 'is-stop' : ''}`}
+                        disabled={!loading && !input.trim()}
+                        onClick={loading ? () => abortRef.current?.abort() : undefined}
+                        aria-label={loading ? 'Stop response' : 'Send message'}
+                      >
+                        {loading ? <span className="stop-square" /> : <ArrowUp size={18} strokeWidth={2.4} />}
+                      </button>
+                    </Tooltip>
                   )}
                 </div>
               </form>

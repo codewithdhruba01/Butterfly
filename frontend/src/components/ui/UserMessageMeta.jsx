@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Check, Copy } from 'lucide-react'
+import Tooltip from './Tooltip.jsx'
 
 export default function UserMessageMeta({ text, ts, onError }) {
   const [copied, setCopied] = useState(false)
@@ -22,15 +23,16 @@ export default function UserMessageMeta({ text, ts, onError }) {
   return (
     <div className="user-message-meta">
       {copied && <span className="user-copy-status" role="status">Copied!</span>}
-      <button
-        type="button"
-        className={`user-copy-btn ${copied ? 'is-copied' : ''}`}
-        aria-label={copied ? 'Query copied' : 'Copy query'}
-        title={copied ? 'Copied!' : 'Copy'}
-        onClick={() => void handleCopy()}
-      >
-        {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-      </button>
+      <Tooltip content={copied ? 'Copied!' : 'Copy'} position="bottom">
+        <button
+          type="button"
+          className={`user-copy-btn ${copied ? 'is-copied' : ''}`}
+          aria-label={copied ? 'Query copied' : 'Copy query'}
+          onClick={() => void handleCopy()}
+        >
+          {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
+        </button>
+      </Tooltip>
       <span className="user-message-time">{ts}</span>
     </div>
   )
