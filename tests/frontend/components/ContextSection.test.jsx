@@ -9,7 +9,7 @@ describe('ContextSection', () => {
     cleanup()
   })
 
-  it('renders the hub architecture and all 4 frosted context cards', () => {
+  it('renders the 3-branch hub architecture and 3 distinct dark node-wire context cards', () => {
     render(<ContextSection />)
 
     expect(
@@ -17,9 +17,15 @@ describe('ContextSection', () => {
     ).toBeTruthy()
     expect(screen.getByText('Butterfly chat')).toBeTruthy()
     expect(screen.getByText('rag — pipeline')).toBeTruthy()
-    expect(screen.getByText('Knowledge Base')).toBeTruthy()
+    expect(screen.queryByText('Knowledge Base')).toBeNull()
     expect(screen.getByText('Live Web & AI')).toBeTruthy()
-    expect(document.querySelectorAll('.context-win-card').length).toBe(4)
-    expect(document.querySelectorAll('.context-win-surface').length).toBe(4)
+    expect(screen.getByText('What cut our Q4 latency?')).toBeTruthy()
+    expect(screen.getByText('Hybrid RAG')).toBeTruthy()
+    expect(screen.getByText('DuckDuckGo')).toBeTruthy()
+    expect(document.querySelectorAll('.context-win-card').length).toBe(3)
+    expect(document.querySelectorAll('.context-branch-path').length).toBe(3)
+    expect(document.querySelector('.context-stage-chat')).toBeTruthy()
+    expect(document.querySelector('.context-stage-rag')).toBeTruthy()
+    expect(document.querySelector('.context-stage-web')).toBeTruthy()
   })
 })

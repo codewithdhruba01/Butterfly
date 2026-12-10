@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Context Section — Architectural Hub & 4-Card Branch Layout
+   Context Section — 3-Card Hub & Distinct Dark Node-Wire Card Layouts
    ========================================================================== */
 
 .context-section {
@@ -7,7 +7,7 @@
   max-width: 100%;
   margin: 0;
   background-color: #131314;
-  padding: clamp(24px, 3vw, 36px) clamp(20px, 4vw, 48px) clamp(24px, 3vw, 36px);
+  padding: clamp(28px, 3.5vw, 44px) clamp(20px, 4vw, 48px) clamp(28px, 3.5vw, 44px);
   position: relative;
   overflow: hidden;
   color: #ffffff;
@@ -83,7 +83,7 @@
   filter: brightness(0) invert(1);
 }
 
-/* Dashed Tree Connector SVG */
+/* Symmetrical 3-Way Dashed Tree Connector SVG */
 .context-tree-svg {
   display: block;
   width: 100%;
@@ -101,33 +101,35 @@
   stroke-dasharray: 4 4;
 }
 
-/* 4-Card Horizontal Row */
+/* Larger 3-Card Row (1120px = 360 + 20 + 360 + 20 + 360) */
 .context-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
   position: relative;
   z-index: 2;
 }
 
-/* Shared Bento Frame Card — matching ServicesSection outer card styling */
+/* Larger Outer Bento Frame Card */
 .context-win-card {
-  min-height: 268px;
-  border-radius: 18px;
+  min-height: 316px;
+  border-radius: 20px;
   background: #17171a;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72);
-  padding: 10px;
+  padding: 11px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
 }
 
-/* Inner Frosted Gradient Stage matching ServicesSection */
+/* Inner Dark Architectural Stage */
 .context-win-surface {
   flex: 1 1 auto;
-  border-radius: 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: #0b0c10;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -135,36 +137,24 @@
 }
 
 .context-surface-ocean {
-  background:
-    radial-gradient(circle at 82% 20%, rgba(214, 219, 224, 0.7) 0%, transparent 52%),
-    linear-gradient(145deg, #1b5c74 0%, #3a768a 44%, #7ea0ac 76%, #c7cdd1 100%);
+  background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 66%);
 }
 
 .context-surface-ember {
-  background:
-    radial-gradient(circle at 50% 62%, rgba(246, 238, 228, 0.92) 0%, rgba(246, 212, 180, 0.62) 46%, transparent 74%),
-    linear-gradient(168deg, #b90c00 0%, #eb4305 32%, #f18330 62%, #d84304 100%);
-}
-
-.context-surface-sage {
-  background:
-    radial-gradient(circle at 18% 72%, rgba(214, 224, 212, 0.72) 0%, transparent 52%),
-    radial-gradient(circle at 86% 24%, rgba(169, 198, 178, 0.78) 0%, transparent 50%),
-    linear-gradient(145deg, #c2cec3 0%, #6f957a 50%, #4b7459 100%);
+  background-image: radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.14) 0%, transparent 66%);
 }
 
 .context-surface-dusk {
-  background:
-    radial-gradient(circle at 80% 78%, rgba(226, 232, 240, 0.62) 0%, transparent 50%),
-    linear-gradient(145deg, #243b55 0%, #416080 48%, #8ea4bc 85%, #ccd6e0 100%);
+  background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 66%);
 }
 
 /* Window Title Bar */
 .context-win-bar {
   display: grid;
-  grid-template-columns: 44px 1fr 44px;
+  grid-template-columns: 48px 1fr 48px;
   align-items: center;
-  padding: 10px 12px 6px;
+  padding: 11px 14px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   flex-shrink: 0;
 }
 
@@ -178,278 +168,510 @@
   width: 6.5px;
   height: 6.5px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.24);
 }
 
 .context-win-title {
   text-align: center;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.94);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.74);
   letter-spacing: -0.01em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
 }
 
-/* Card 1: Butterfly Chat */
-.context-card-chat-body {
-  position: relative;
+/* Shared Dark Node Primitives */
+.context-stage {
   flex: 1;
-  padding: 12px;
+  padding: 16px 15px 17px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-}
-
-.context-chat-glow {
-  position: absolute;
-  inset: auto 10px 8px 10px;
-  height: 96px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse 75% 75% at 50% 60%,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.08) 55%,
-    transparent 80%
-  );
-  filter: blur(12px);
-  pointer-events: none;
-}
-
-.context-chat-prompt-box {
-  position: relative;
-  z-index: 1;
-  border-radius: 11px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  padding: 12px 12px 10px;
-  box-shadow: 0 12px 26px rgba(10, 25, 36, 0.22);
-}
-
-.context-chat-placeholder {
-  margin: 0 0 18px;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: #52525b;
-  line-height: 1.35;
-}
-
-.context-chat-prompt-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.context-chat-mini-icons {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #71717a;
-}
-
-.context-send-square {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: #18181b;
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.context-send-square.is-muted {
-  background: #e4e4e7;
-  color: #18181b;
-}
-
-/* Card 2, 3, 4: Crisp White Architectural Flow Cards inside Frosted Surfaces */
-.context-card-rag-body,
-.context-card-kb-body {
-  flex: 1;
-  padding: 8px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.context-rag-node {
-  border-radius: 9px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #ffffff;
-  color: #18181b;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
   box-sizing: border-box;
 }
 
-.context-rag-node.is-entry {
+.context-node-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.context-node-copy strong {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.context-node-copy span {
+  font-size: 0.62rem;
+  color: #71717a;
+  line-height: 1.18;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Square Icon Tiles */
+.context-node-icon,
+.context-row-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 5px 11px;
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #18181b;
-}
-
-.context-rag-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #eb4305;
   flex-shrink: 0;
 }
 
-.context-surface-dusk .context-rag-dot {
-  background: #2563eb;
+.context-row-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
 }
 
-.context-rag-connector {
+.context-node-icon.is-brand {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #ffffff;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.context-node-icon.is-brand img {
   width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.context-node-icon.is-indigo,
+.context-row-icon.is-indigo {
+  background: rgba(99, 102, 241, 0.22);
+  color: #818cf8;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+
+.context-node-icon.is-sky,
+.context-row-icon.is-sky {
+  background: rgba(56, 189, 248, 0.18);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.24);
+}
+
+.context-node-icon.is-emerald,
+.context-row-icon.is-emerald {
+  background: rgba(52, 211, 153, 0.18);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+}
+
+.context-node-icon.is-orange,
+.context-row-icon.is-orange {
+  background: rgba(249, 115, 22, 0.18);
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.25);
+}
+
+.context-node-icon.is-amber,
+.context-row-icon.is-amber {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.24);
+}
+
+.context-node-icon.is-teal,
+.context-row-icon.is-teal {
+  background: rgba(20, 184, 166, 0.18);
+  color: #2dd4bf;
+  border: 1px solid rgba(45, 212, 191, 0.24);
+}
+
+.context-node-icon.is-rose,
+.context-row-icon.is-rose {
+  background: rgba(244, 63, 94, 0.2);
+  color: #fb7185;
+  border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+/* Square Port Connector Pins (□) */
+.context-port {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #0b0c10;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-sizing: border-box;
+  z-index: 3;
+}
+
+.context-port.is-bottom {
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.context-port.is-top {
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.context-port.is-right {
+  right: -3px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.context-port.is-left-upper {
+  left: -3px;
+  top: 39%;
+  transform: translateY(-50%);
+}
+
+.context-port.is-left-lower {
+  left: -3px;
+  top: 61%;
+  transform: translateY(-50%);
+}
+
+.context-port.is-top-center {
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.context-port.is-bottom-right {
+  bottom: -3px;
+  left: 72%;
+  transform: translateX(-50%);
+}
+
+.context-port.is-bottom-left {
+  bottom: -3px;
+  left: 28%;
+  transform: translateX(-50%);
+}
+
+/* ==========================================================================
+   Card 1 Design: Prompt -> Source Strip -> Answer with [1] [2] Citations
+   ========================================================================== */
+
+.context-prompt-node,
+.context-verify-strip,
+.context-answer-node {
+  position: relative;
+  border-radius: 6px;
+  background: #131418;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+}
+
+.context-prompt-node {
+  padding: 9px 11px;
+}
+
+.context-prompt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.62rem;
+  color: #8e8e93;
+  margin-bottom: 4px;
+}
+
+.context-mini-badge {
+  width: 15px;
   height: 15px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #d4d4d8;
+  font-size: 0.54rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.context-prompt-text {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f4f4f5;
+  line-height: 1.25;
+}
+
+.context-straight-wire {
+  display: block;
+  width: 20px;
+  height: 14px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.context-straight-wire path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.1;
+}
+
+.context-verify-strip {
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.context-verify-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.context-check-mark {
+  color: #a1a1aa;
+  flex-shrink: 0;
+}
+
+.context-answer-node {
+  overflow: hidden;
+}
+
+.context-answer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.context-answer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  color: #ffffff;
+}
+
+.context-writing-tag {
+  font-size: 0.6rem;
+  color: #71717a;
+}
+
+.context-answer-body {
+  margin: 0;
+  padding: 9px 11px 10px;
+  font-size: 0.66rem;
+  line-height: 1.5;
+  color: #d4d4d8;
+}
+
+.context-cite-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f4f5;
+  font-size: 0.56rem;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   Card 2 Design: Horizontal Left-to-Right Hub-and-Spoke Matrix
+   ========================================================================== */
+
+.context-horiz-hub {
+  display: grid;
+  grid-template-columns: 112px 24px minmax(0, 1fr);
+  align-items: center;
+  width: 100%;
+}
+
+.context-left-spokes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.context-spoke-node {
+  position: relative;
+  min-width: 0;
+  padding: 9px 9px;
+  border-radius: 6px;
+  background: #131418;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.context-horiz-wire {
+  width: 100%;
+  height: 124px;
   display: block;
   overflow: visible;
 }
 
-.context-rag-connector.is-short {
-  height: 10px;
-}
-
-.context-rag-connector path {
+.context-horiz-wire path {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.72);
-  stroke-width: 1.35;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.15;
 }
 
-.context-rag-split {
+.context-stack-card {
+  position: relative;
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  border-radius: 6px;
+  background: #131418;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
 }
 
-.context-rag-node.is-branch {
-  padding: 7px 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 2px;
-}
-
-.context-rag-node.is-branch strong {
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #18181b;
-  line-height: 1.15;
-}
-
-.context-rag-node.is-branch span {
-  font-size: 0.58rem;
-  color: #71717a;
-  line-height: 1.15;
-}
-
-.context-rag-node.is-rerank {
-  width: 100%;
-  padding: 5px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.06);
-  font-size: 0.64rem;
-  font-weight: 600;
-  color: #18181b;
-}
-
-.context-rag-arrow {
-  color: #71717a;
-}
-
-.context-rag-output {
-  width: 100%;
-  padding: 6px 8px 6px 11px;
-  border-radius: 9px;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+.context-stack-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
+  padding: 9px 10px;
+  font-size: 0.66rem;
+  color: #e4e4e7;
+}
+
+.context-stack-row + .context-stack-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.context-stack-row.is-head {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.context-stack-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.context-stack-brand {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.context-row-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #e4e4e7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.context-stack-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+.context-stack-meta {
+  font-size: 0.59rem;
+  font-weight: 500;
+  color: #71717a;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Card 3 Design: Stepped Cascade Waterfall
+   ========================================================================== */
+
+.context-cascade-row {
+  display: flex;
+  width: 100%;
+}
+
+.context-cascade-row.is-left {
+  justify-content: flex-start;
+}
+
+.context-cascade-row.is-right {
+  justify-content: flex-end;
+}
+
+.context-cascade-node {
+  position: relative;
+  width: 68%;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: #131418;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
   gap: 8px;
   box-sizing: border-box;
 }
 
-.context-rag-output-text {
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #18181b;
-  letter-spacing: -0.01em;
+.context-cascade-node.is-output {
+  width: 72%;
+  justify-content: flex-start;
+  border-color: rgba(129, 140, 248, 0.26);
 }
 
-.context-rag-sse-badge {
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #18181b;
-  color: #ffffff;
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.3;
+.context-cascade-node.is-output .context-node-copy {
+  flex: 1;
 }
 
-.context-kb-scope-pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: 9px;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  background: #ffffff;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-  color: #18181b;
-  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-  font-size: 0.63rem;
-  font-weight: 600;
+.context-step-wire {
+  display: block;
+  width: 100%;
+  height: 20px;
+  overflow: visible;
 }
 
-.context-kb-lock-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #16a34a;
-  flex-shrink: 0;
+.context-step-wire path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 1.15;
 }
 
-.context-kb-scope-badge {
+.context-live-badge {
   padding: 2px 6px;
-  border-radius: 6px;
-  background: #dcfce7;
-  border: 1px solid #bbf7d0;
-  color: #15803d;
+  border-radius: 4px;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  color: #a5b4fc;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  line-height: 1.3;
-}
-
-.context-surface-dusk .context-kb-scope-badge {
-  background: #dbeafe;
-  border-color: #bfdbfe;
-  color: #1d4ed8;
+  flex-shrink: 0;
 }
 
 /* Responsive Breakpoints */
@@ -463,7 +685,8 @@
   }
 
   .context-cards-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 460px);
+    justify-content: center;
   }
 }
 
@@ -477,23 +700,25 @@
   }
 
   .context-win-card {
-    min-height: 220px;
+    min-height: 270px;
+  }
+
+  .context-horiz-hub {
+    grid-template-columns: 98px 20px minmax(0, 1fr);
   }
 }
 
 @media (forced-colors: active) {
   .context-hub-badge,
   .context-win-card,
-  .context-chat-prompt-box,
-  .context-rag-node,
-  .context-rag-output,
-  .context-kb-scope-pill,
-  .context-kb-scope-badge {
+  .context-prompt-node,
+  .context-verify-strip,
+  .context-answer-node,
+  .context-spoke-node,
+  .context-stack-card,
+  .context-cascade-node,
+  .context-port {
     border: 1px solid CanvasText;
     box-shadow: none;
-  }
-
-  .context-chat-glow {
-    display: none;
   }
 }
