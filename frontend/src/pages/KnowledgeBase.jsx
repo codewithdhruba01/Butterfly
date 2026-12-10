@@ -823,22 +823,16 @@ export default function KnowledgeBase({ onToast }) {
               This will remove all indexed embeddings for this source from your vector database. You can re-upload or sync it again anytime.
             </p>
 
-            {unindexProgress && (
+            {unindexProgress && unindexProgress.stage !== 'removing' && (
               <div className={`unindex-dialog-progress is-${unindexProgress.stage}`}>
                 <div className="unindex-dialog-progress-row">
                   <span role="status">
-                    {unindexProgress.stage === 'removing'
-                      ? 'Removing from vector database…'
-                      : unindexProgress.stage === 'error'
-                        ? 'Unindex failed'
-                        : 'Unindexed from knowledge base'}
+                    {unindexProgress.stage === 'error'
+                      ? 'Unindex failed'
+                      : 'Unindexed from knowledge base'}
                   </span>
                   <span className="unindex-dialog-progress-pct">
-                    {unindexProgress.stage === 'removing'
-                      ? 'Working...'
-                      : unindexProgress.stage === 'done'
-                        ? '100%'
-                        : 'Error'}
+                    {unindexProgress.stage === 'done' ? '100%' : 'Error'}
                   </span>
                 </div>
                 <div className="unindex-status-track" aria-hidden="true">
@@ -877,11 +871,16 @@ export default function KnowledgeBase({ onToast }) {
                     disabled={unindexProgress?.stage === 'removing'}
                     onClick={() => confirmUnindex(pendingUnindexItem)}
                   >
-                    {unindexProgress?.stage === 'removing'
-                      ? 'Unindexing...'
-                      : unindexProgress?.stage === 'error'
-                        ? 'Retry Unindex'
-                        : 'Confirm Unindex'}
+                    {unindexProgress?.stage === 'removing' ? (
+                      <>
+                        <RefreshCw size={14} className="spin" aria-hidden="true" />
+                        <span>Unindexing...</span>
+                      </>
+                    ) : unindexProgress?.stage === 'error' ? (
+                      'Retry Unindex'
+                    ) : (
+                      'Confirm Unindex'
+                    )}
                   </button>
                 </>
               )}

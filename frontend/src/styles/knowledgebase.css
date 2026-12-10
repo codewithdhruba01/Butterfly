@@ -1287,6 +1287,10 @@ dialog.unindex-confirm-dialog::backdrop {
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .unindex-dialog-btn.primary {

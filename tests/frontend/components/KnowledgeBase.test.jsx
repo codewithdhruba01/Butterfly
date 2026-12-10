@@ -66,7 +66,12 @@ describe('KnowledgeBase Data Center', () => {
     expect(sourcesIcon.getAttribute('viewBox')).toBe('0 0 192 192')
   })
 
-  it('shows confirmation dialog card with unindex progress above buttons and not inside Already Indexed', async () => {
+  it('shows button loading while unindexing and shows Done state after completion', async () => {
+    let resolveUnindex
+    unindexSource.mockImplementationOnce(() => new Promise((resolve) => {
+      resolveUnindex = resolve
+    }))
+
     const { container } = render(
       <MemoryRouter initialEntries={['/chat/data']}>
         <div className="embedded-data-center">
@@ -82,6 +87,13 @@ describe('KnowledgeBase Data Center', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Confirm Unindex' }))
 
     expect(unindexSource).toHaveBeenCalledWith('https://docs.example.com/database-internals')
+    expect(container.querySelector('dialog.unindex-confirm-dialog .unindex-dialog-progress')).toBeNull()
+    const dialogUnindexBtn = container.querySelector('dialog.unindex-confirm-dialog .unindex-dialog-btn.danger')
+    expect(dialogUnindexBtn?.textContent).toContain('Unindexing...')
+    expect(dialogUnindexBtn?.disabled).toBe(true)
+
+    resolveUnindex({ message: 'Source unindexed successfully.' })
+
     expect(await screen.findByText('Unindexed from knowledge base')).toBeTruthy()
     expect(container.querySelector('.indexed-sources-box .unindex-status-card')).toBeNull()
     expect(container.querySelector('dialog.unindex-confirm-dialog .unindex-dialog-progress')).toBeTruthy()
