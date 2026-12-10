@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import KnowledgeBase from '../../../frontend/src/pages/KnowledgeBase.jsx'
-import { unindexSource } from '../../../frontend/src/api.js'
+import { ingestFiles, unindexSource } from '../../../frontend/src/api.js'
 
 vi.mock('../../../frontend/src/api.js', () => ({
   disconnectDrive: vi.fn(),
@@ -38,6 +38,7 @@ vi.mock('../../../frontend/src/api.js', () => ({
 
 describe('KnowledgeBase Data Center', () => {
   afterEach(() => {
+    vi.useRealTimers()
     cleanup()
     vi.clearAllMocks()
   })
@@ -100,5 +101,39 @@ describe('KnowledgeBase Data Center', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Done' }))
     expect(screen.queryByText('Unindexed from knowledge base')).toBeNull()
+  })
+
+  it('auto-removes upload progress card shortly after upload completes', async () => {
+    ingestFiles.mockResolvedValueOnce({
+      message: 'Indexed 1 uploaded file(s).',
+      sources: [{ display_name: 'notes.pdf' }],
+    })
+
+    const { container } = render(
+      <MemoryRouter initialEntries={['/chat/data']}>
+        <div className="embedded-data-center">
+          <KnowledgeBase onToast={vi.fn()} />
+        </div>
+      </MemoryRouter>,
+    )
+
+    await screen.findByText('https://docs.example.com/database-internals')
+    vi.useFakeTimers()
+
+    const fileInput = container.querySelector('.upload-panel input[type="file"]')
+    const file = new File(['hello'], 'notes.pdf', { type: 'application/pdf' })
+    fireEvent.change(fileInput, { target: { files: [file] } })
+
+    await act(async () => {
+      await Promise.resolve()
+    })
+
+    expect(screen.getByText('Ready to ask questions')).toBeTruthy()
+
+    await act(async () => {
+      vi.advanceTimersByTime(1850)
+    })
+
+    expect(screen.queryByLabelText('Document upload progress')).toBeNull()
   })
 })

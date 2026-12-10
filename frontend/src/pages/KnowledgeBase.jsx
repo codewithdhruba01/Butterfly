@@ -71,6 +71,14 @@ export default function KnowledgeBase({ onToast }) {
   }, [])
 
   useEffect(() => {
+    if (uploadProgress?.stage !== 'done') return undefined
+    const timer = window.setTimeout(() => {
+      setUploadProgress((current) => (current?.stage === 'done' ? null : current))
+    }, 1800)
+    return () => window.clearTimeout(timer)
+  }, [uploadProgress?.stage])
+
+  useEffect(() => {
     const controller = new AbortController()
     let resumed = false
     void (async () => {
