@@ -39,21 +39,26 @@
   gap: 10px;
   text-decoration: none;
   margin-bottom: 14px;
+  line-height: 1;
 }
 
 .footer-brand-logo {
-  width: 24px;
-  height: 24px;
+  height: 34px;
+  width: auto;
   object-fit: contain;
   display: block;
+  flex-shrink: 0;
 }
 
 .footer-brand-name {
   font-family: 'OpenRunde-Semibold', 'Open Runde Semibold', 'Open Runde', 'Inter', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.025em;
   color: #ffffff;
+  display: inline-flex;
+  align-items: center;
 }
 
 .footer-brand-tagline {
