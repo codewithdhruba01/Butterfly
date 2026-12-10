@@ -663,18 +663,19 @@
   .url-input-wrap {
     flex: 0 0 auto;
     width: 100%;
-    height: 42px;
-    min-height: 42px;
+    height: 48px;
+    min-height: 48px;
   }
   .url-input-wrap input {
     width: 100%;
     min-width: 0;
     height: 100%;
+    font-size: 1rem;
   }
   .url-add-btn {
     flex: 0 0 auto;
     width: 100%;
-    height: 40px;
+    height: 46px;
   }
   .url-card-footer {
     flex-direction: column;
@@ -1428,8 +1429,8 @@
 @media (max-width: 920px) {
   .data-page,
   .embedded-data-center .data-page {
-    width: calc(100% - 28px);
-    padding: 14px 0 48px;
+    width: calc(100% - 24px);
+    padding: 18px 0 56px;
   }
 
   .data-header,
@@ -1439,13 +1440,13 @@
 
   .data-header h1,
   .embedded-data-center .data-header h1 {
-    font-size: 1.48rem;
-    margin-bottom: 6px;
+    font-size: 1.85rem;
+    margin-bottom: 8px;
   }
 
   .data-header-content p,
   .embedded-data-center .data-header-content p {
-    font-size: 0.84rem;
+    font-size: 0.94rem;
     line-height: 1.45;
     margin-bottom: 12px;
   }
@@ -1462,25 +1463,25 @@
   }
 
   .connect-drive {
-    min-height: 220px !important;
-    padding: 26px 20px 28px !important;
+    min-height: 268px !important;
+    padding: 30px 24px 32px !important;
     justify-content: center !important;
   }
 
   .upload-panel {
-    min-height: 220px !important;
-    padding: 22px 18px 14px !important;
+    min-height: 268px !important;
+    padding: 26px 22px 18px !important;
   }
 
   .url-panel {
     min-height: 0 !important;
     height: auto !important;
-    padding: 18px !important;
+    padding: 24px 22px !important;
   }
 
   .indexed-sources-box,
   .sources-box {
-    padding: 18px !important;
+    padding: 24px 22px !important;
   }
 
   .connect-drive,
@@ -1506,72 +1507,73 @@
 @media (max-width: 620px) {
   .data-page,
   .embedded-data-center .data-page {
-    width: calc(100% - 24px);
-    padding: 10px 0 36px;
+    width: calc(100% - 20px);
+    padding: 16px 0 44px;
   }
 
   .data-header,
   .embedded-data-center .data-header {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
 
   .data-header h1,
   .embedded-data-center .data-header h1 {
-    font-size: 1.26rem;
-    margin-bottom: 5px;
+    font-size: 1.65rem;
+    margin-bottom: 8px;
   }
 
   .data-header-content p,
   .embedded-data-center .data-header-content p {
-    font-size: 0.78rem;
-    line-height: 1.42;
-    margin-bottom: 10px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
   }
 
   .data-header-pills,
   .embedded-data-center .data-header-pills {
-    gap: 5px;
+    gap: 8px;
   }
 
   .data-header-pill,
   .embedded-data-center .data-header-pill {
-    font-size: 0.66rem;
-    padding: 3px 8px;
-    gap: 4px;
+    font-size: 0.78rem;
+    padding: 6px 12px;
+    gap: 6px;
   }
 
-  .data-header-pill svg {
-    width: 11px;
-    height: 11px;
+  .data-header-pill svg,
+  .embedded-data-center .data-header-pill svg {
+    width: 13px;
+    height: 13px;
   }
 
   .data-grid,
   .embedded-data-center .data-grid {
-    gap: 10px;
+    gap: 16px;
   }
 
   .connect-drive {
-    min-height: 208px !important;
+    min-height: 270px !important;
     height: auto !important;
-    padding: 24px 16px 28px !important;
+    padding: 30px 20px 32px !important;
     justify-content: center !important;
   }
 
   .upload-panel {
-    min-height: 208px !important;
+    min-height: 270px !important;
     height: auto !important;
-    padding: 20px 14px 13px !important;
+    padding: 28px 20px 20px !important;
   }
 
   .url-panel {
     min-height: 0 !important;
     height: auto !important;
-    padding: 16px 14px !important;
+    padding: 24px 20px !important;
   }
 
   .indexed-sources-box,
   .sources-box {
-    padding: 14px 13px !important;
+    padding: 22px 20px !important;
   }
 
   .connect-drive,
@@ -1584,51 +1586,51 @@
   .embedded-data-center .url-panel,
   .embedded-data-center .indexed-sources-box,
   .embedded-data-center .sources-box {
-    border-radius: 14px !important;
-    box-shadow: inset 0 0 0 3px #171717, inset 0 0 0 4px #28282c !important;
+    border-radius: 18px !important;
+    box-shadow: inset 0 0 0 5px #171717, inset 0 0 0 6px #28282c !important;
   }
 
   .connect-drive-icon-wrap {
-    width: 44px;
-    height: 40px;
-    margin-bottom: 10px;
+    width: 54px;
+    height: 50px;
+    margin-bottom: 14px;
   }
 
   .connect-drive-icon {
-    width: 40px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
   }
 
   .upload-cards-stack {
-    width: 64px;
-    height: 38px;
-    margin-bottom: 8px;
+    width: 78px;
+    height: 46px;
+    margin-bottom: 12px;
   }
 
   .upload-stack-card.left,
   .upload-stack-card.right {
-    width: 26px;
-    height: 34px;
-    border-radius: 7px;
+    width: 32px;
+    height: 42px;
+    border-radius: 9px;
   }
 
   .upload-stack-card.left {
-    transform: rotate(-12deg) translate(-10px, 1px);
+    transform: rotate(-12deg) translate(-12px, 1px);
   }
 
   .upload-stack-card.right {
-    transform: rotate(12deg) translate(10px, 1px);
+    transform: rotate(12deg) translate(12px, 1px);
   }
 
   .upload-stack-card.center {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
 
   .upload-stack-card.center svg {
-    width: 15px;
-    height: 15px;
+    width: 18px;
+    height: 18px;
   }
 
   .connect-drive-title,
@@ -1636,72 +1638,75 @@
   .url-panel-title,
   .indexed-box-title,
   .sources-box-title {
-    font-size: 0.94rem !important;
+    font-size: 1.18rem !important;
   }
 
   .connect-drive-subtitle {
-    font-size: 0.77rem !important;
-    line-height: 1.4 !important;
-    margin: 4px 0 15px !important;
-    max-width: 260px;
+    font-size: 0.9rem !important;
+    line-height: 1.48 !important;
+    margin: 6px 0 18px !important;
+    max-width: 300px;
   }
 
   .upload-subtitle {
-    font-size: 0.75rem !important;
-    line-height: 1.38 !important;
-    margin: 4px 0 12px !important;
-    max-width: 260px;
+    font-size: 0.88rem !important;
+    line-height: 1.45 !important;
+    margin: 6px 0 16px !important;
+    max-width: 300px;
   }
 
   .url-panel-subtitle,
   .indexed-box-subtitle,
   .sources-box-subtitle {
-    font-size: 0.73rem !important;
-    line-height: 1.35 !important;
+    font-size: 0.86rem !important;
+    line-height: 1.45 !important;
   }
 
   .connect-drive-btn {
-    font-size: 0.78rem;
-    padding: 8px 22px;
-    margin-bottom: 2px;
+    font-size: 0.92rem;
+    min-height: 44px;
+    padding: 11px 26px;
+    margin-bottom: 4px;
   }
 
   .upload-choose-btn {
-    font-size: 0.76rem;
-    padding: 7px 18px;
+    font-size: 0.9rem;
+    min-height: 44px;
+    padding: 10px 24px;
   }
 
   .connect-drive-actions {
-    gap: 6px;
+    gap: 8px;
   }
 
   .connect-drive-btn.secondary {
-    font-size: 0.72rem;
-    padding: 6px 12px;
+    font-size: 0.84rem;
+    min-height: 40px;
+    padding: 8px 16px;
   }
 
   .upload-card-footer {
     flex-direction: column;
     align-items: center;
-    gap: 4px;
-    padding-top: 10px;
-    margin-top: 12px;
+    gap: 6px;
+    padding-top: 14px;
+    margin-top: 16px;
     text-align: center;
   }
 
   .upload-formats-note,
   .upload-privacy-note {
     white-space: normal;
-    font-size: 0.67rem;
-    line-height: 1.35;
+    font-size: 0.78rem;
+    line-height: 1.4;
     justify-content: center;
   }
 
   .url-panel-top {
     flex-direction: row;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 16px;
   }
 
   .url-panel-text {
@@ -1712,32 +1717,32 @@
   .url-panel-icon-wrap,
   .indexed-box-icon-wrap,
   .sources-box-icon-wrap {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
   }
 
   .url-panel-icon-wrap svg,
   .indexed-box-icon-wrap svg,
   .sources-box-icon-wrap svg {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
   }
 
   .url-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
+    gap: 12px;
     width: 100%;
   }
 
   .url-input-wrap {
     flex: 0 0 auto;
     width: 100%;
-    height: 42px;
-    min-height: 42px;
-    padding: 0 14px;
-    gap: 9px;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 16px;
+    gap: 10px;
     border-color: #2c2d35;
     box-sizing: border-box;
   }
@@ -1747,39 +1752,40 @@
     width: 100%;
     min-width: 0;
     height: 100%;
-    font-size: 0.84rem;
+    font-size: 1rem;
     line-height: 1.25;
   }
 
   .url-add-btn {
     flex: 0 0 auto;
     width: 100%;
-    height: 40px;
-    font-size: 0.8rem;
-    padding: 0 16px;
+    height: 46px;
+    min-height: 46px;
+    font-size: 0.92rem;
+    padding: 0 18px;
   }
 
   .url-card-footer {
     flex-direction: column;
     align-items: flex-start;
-    padding-top: 11px;
-    margin-top: 14px;
-    gap: 8px;
+    padding-top: 14px;
+    margin-top: 16px;
+    gap: 10px;
   }
 
   .chip-row {
-    gap: 5px;
+    gap: 7px;
   }
 
   .url-chip {
-    padding: 3px 8px;
-    font-size: 0.66rem;
-    gap: 4px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    gap: 5px;
   }
 
   .data-page .indexed-section,
   .data-page .sources-section {
-    margin-top: 12px;
+    margin-top: 18px;
   }
 
   .indexed-box-header {
@@ -1787,117 +1793,119 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding-bottom: 10px;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
   }
 
   .sources-box-header {
-    gap: 10px;
-    margin-bottom: 10px;
-    padding-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 14px;
   }
 
   .indexed-box-title-group,
   .sources-box-title-group {
-    gap: 10px;
+    gap: 12px;
     min-width: 0;
   }
 
   .indexed-count-badge {
-    font-size: 0.66rem;
-    padding: 3px 9px;
+    font-size: 0.76rem;
+    padding: 5px 11px;
   }
 
   .sources-actions {
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: 8px;
   }
 
   .source-action-btn,
   .source-action-btn.primary {
     width: 100%;
+    min-height: 44px;
     justify-content: center;
-    font-size: 0.7rem;
-    padding: 6px 10px;
+    font-size: 0.82rem;
+    padding: 9px 10px;
   }
 
   .indexed-empty-state,
   .sources-empty-state {
-    padding: 16px 10px;
-    font-size: 0.75rem;
+    padding: 22px 14px;
+    font-size: 0.88rem;
   }
 
   .notice {
-    padding: 8px 10px;
-    font-size: 0.74rem;
-    margin: 8px 0;
+    padding: 11px 14px;
+    font-size: 0.86rem;
+    margin: 10px 0;
   }
 
   .indexed-sources-list,
   .source-list {
-    max-height: 260px;
-    gap: 6px;
+    max-height: 320px;
+    gap: 10px;
   }
 
   .indexed-sources-list li {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 10px;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
   }
 
   .indexed-item-main {
-    gap: 7px;
+    gap: 9px;
   }
 
   .indexed-type {
-    font-size: 0.6rem;
-    padding: 2px 6px;
+    font-size: 0.72rem;
+    padding: 4px 8px;
   }
 
   .indexed-name {
-    font-size: 0.76rem;
+    font-size: 0.9rem;
   }
 
   .indexed-remove {
     align-self: center;
-    padding: 4px 10px;
-    font-size: 0.68rem;
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
   }
 
   .source-row {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 10px;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 12px;
   }
 
   .source-main {
-    gap: 8px;
+    gap: 10px;
   }
 
   .source-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
   }
 
   .source-icon svg {
-    width: 14px;
-    height: 14px;
+    width: 18px;
+    height: 18px;
   }
 
   .source-info strong,
   .source-main strong {
     max-width: 100%;
-    font-size: 0.76rem;
+    font-size: 0.9rem;
   }
 
   .source-info small,
@@ -1907,11 +1915,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.66rem;
+    font-size: 0.78rem;
   }
 
   .status {
-    font-size: 0.6rem;
-    padding: 2px 7px;
+    font-size: 0.72rem;
+    padding: 4px 9px;
   }
 }
