@@ -21,11 +21,6 @@ function ContextWindowFrame({ meta, children }) {
     <div className={`context-win-card ${meta.className}`}>
       <div className={`context-win-surface ${meta.surface}`}>
         <div className="context-win-bar">
-          <div className="context-win-dots">
-            <span />
-            <span />
-            <span />
-          </div>
           <span className="context-win-title">{meta.title}</span>
         </div>
         {children}

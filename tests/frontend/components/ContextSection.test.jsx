@@ -24,6 +24,7 @@ describe('ContextSection', () => {
     expect(screen.getByText('DuckDuckGo')).toBeTruthy()
     expect(document.querySelectorAll('.context-win-card').length).toBe(3)
     expect(document.querySelectorAll('.context-branch-path').length).toBe(3)
+    expect(document.querySelector('.context-win-dots')).toBeNull()
     expect(document.querySelector('.context-stage-chat')).toBeTruthy()
     expect(document.querySelector('.context-stage-rag')).toBeTruthy()
     expect(document.querySelector('.context-stage-web')).toBeTruthy()
