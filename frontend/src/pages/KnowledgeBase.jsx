@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
+  Check,
   CircleDot,
   Cloud,
   Database,
@@ -11,7 +12,9 @@ import {
   Plus,
   RefreshCw,
   Shield,
+  Trash2,
   Upload,
+  X,
 } from 'lucide-react'
 import UploadProgress from '../components/UploadProgress.jsx'
 import GoogleDrive from '../components/icons/GoogleDrive.jsx'
@@ -45,9 +48,12 @@ export default function KnowledgeBase({ onToast }) {
   const [uploadProgress, setUploadProgress] = useState(null)
   const [addingUrl, setAddingUrl] = useState(false)
   const [removingKey, setRemovingKey] = useState('')
+  const [pendingUnindexItem, setPendingUnindexItem] = useState(null)
+  const [unindexProgress, setUnindexProgress] = useState(null)
   const [notice, setNotice] = useState('')
   const [urlInput, setUrlInput] = useState('')
   const fileInputRef = useRef(null)
+  const unindexDialogRef = useRef(null)
 
   function showError(message, retryAction) {
     const text = String(message || 'Request failed.')
@@ -292,20 +298,117 @@ export default function KnowledgeBase({ onToast }) {
     }
   }
 
-  async function removeIndexedSource(item) {
-    if (!item?.key) {
-      return
+  useEffect(() => {
+    const dialog = unindexDialogRef.current
+    if (!dialog) return undefined
+
+    if (pendingUnindexItem) {
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal()
+        } else {
+          dialog.setAttribute('open', '')
+        }
+      }
+    } else if (dialog.open || dialog.hasAttribute('open')) {
+      if (typeof dialog.close === 'function') {
+        dialog.close()
+      } else {
+        dialog.removeAttribute('open')
+      }
     }
 
-    const confirmed = window.confirm(`Unindex this source?\n\n${item.source}`)
-    if (!confirmed) {
+    const handleCancel = (event) => {
+      if (unindexProgress?.stage === 'removing') {
+        event.preventDefault()
+      }
+    }
+
+    const handleClose = () => {
+      dialog.returnValue = ''
+      setPendingUnindexItem(null)
+      setUnindexProgress(null)
+    }
+
+    dialog.addEventListener('cancel', handleCancel)
+    dialog.addEventListener('close', handleClose)
+
+    let removeLightDismiss = () => {}
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      let pressedOutside = false
+      const isOutside = (event) => {
+        const rect = dialog.getBoundingClientRect()
+        return (
+          event.clientX < rect.left
+          || event.clientX > rect.right
+          || event.clientY < rect.top
+          || event.clientY > rect.bottom
+        )
+      }
+      const onPointerDown = (event) => { pressedOutside = isOutside(event) }
+      const onPointerUp = (event) => {
+        if (unindexProgress?.stage === 'removing') return
+        if (pressedOutside && isOutside(event)) {
+          if (typeof dialog.close === 'function') dialog.close()
+          else handleClose()
+        }
+      }
+      dialog.addEventListener('pointerdown', onPointerDown)
+      dialog.addEventListener('pointerup', onPointerUp)
+      removeLightDismiss = () => {
+        dialog.removeEventListener('pointerdown', onPointerDown)
+        dialog.removeEventListener('pointerup', onPointerUp)
+      }
+    }
+
+    return () => {
+      dialog.removeEventListener('cancel', handleCancel)
+      dialog.removeEventListener('close', handleClose)
+      removeLightDismiss()
+    }
+  }, [pendingUnindexItem, unindexProgress?.stage])
+
+  function requestUnindex(item) {
+    if (!item?.key || removingKey) {
+      return
+    }
+    setUnindexProgress(null)
+    setPendingUnindexItem(item)
+  }
+
+  function closeUnindexDialog() {
+    if (unindexProgress?.stage === 'removing') {
+      return
+    }
+    setPendingUnindexItem(null)
+    setUnindexProgress(null)
+  }
+
+  async function confirmUnindex(item) {
+    if (!item?.key || unindexProgress?.stage === 'removing') {
       return
     }
 
     setRemovingKey(item.key)
+    setUnindexProgress({
+      key: item.key,
+      name: item.source,
+      type: item.type,
+      stage: 'removing',
+      error: '',
+      item,
+    })
     setNotice('')
     try {
       const result = await unindexSource(item.key)
+      setUnindexProgress({
+        key: item.key,
+        name: item.source,
+        type: item.type,
+        stage: 'done',
+        error: '',
+        item,
+      })
       await refreshIndexedSources()
       if (connected) {
         await refreshFiles()
@@ -313,7 +416,15 @@ export default function KnowledgeBase({ onToast }) {
       setNotice(result.message || 'Source unindexed successfully.')
       onToast?.({ type: 'info', message: result.message || 'Source unindexed successfully.' })
     } catch (error) {
-      showError(error.message, () => removeIndexedSource(item))
+      setUnindexProgress({
+        key: item.key,
+        name: item.source,
+        type: item.type,
+        stage: 'error',
+        error: error.message || 'Failed to unindex source.',
+        item,
+      })
+      showError(error.message, () => confirmUnindex(item))
     } finally {
       setRemovingKey('')
     }
@@ -539,7 +650,7 @@ export default function KnowledgeBase({ onToast }) {
                   <button
                     type="button"
                     className="indexed-remove"
-                    onClick={() => removeIndexedSource(item)}
+                    onClick={() => requestUnindex(item)}
                     disabled={removingKey === item.key}
                   >
                     {removingKey === item.key ? 'Unindexing...' : 'Unindex'}
@@ -658,6 +769,126 @@ export default function KnowledgeBase({ onToast }) {
           )}
         </div>
       </section>
+
+      <dialog
+        ref={unindexDialogRef}
+        className="unindex-confirm-dialog"
+        closedby={unindexProgress?.stage === 'removing' ? 'none' : 'any'}
+        aria-labelledby="unindex-dialog-title"
+      >
+        {pendingUnindexItem && (
+          <div className="unindex-dialog-card">
+            <div className="unindex-dialog-head">
+              <div
+                className={`unindex-dialog-icon ${unindexProgress?.stage === 'done' ? 'is-done' : ''}`}
+                aria-hidden="true"
+              >
+                {unindexProgress?.stage === 'done' ? <Check size={18} /> : <Trash2 size={18} />}
+              </div>
+              <div className="unindex-dialog-heading">
+                <h2 id="unindex-dialog-title" className="unindex-dialog-title">
+                  {unindexProgress?.stage === 'removing'
+                    ? 'Unindexing source...'
+                    : unindexProgress?.stage === 'done'
+                      ? 'Source unindexed'
+                      : unindexProgress?.stage === 'error'
+                        ? 'Unindex failed'
+                        : 'Unindex source?'}
+                </h2>
+                <p className="unindex-dialog-subtitle">
+                  {unindexProgress?.stage === 'done'
+                    ? 'Vector embeddings removed cleanly'
+                    : 'Remove stored vectors and chunks'}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="unindex-dialog-close"
+                aria-label="Close unindex dialog"
+                disabled={unindexProgress?.stage === 'removing'}
+                onClick={closeUnindexDialog}
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="unindex-dialog-source">
+              <span className="indexed-type">{pendingUnindexItem.type}</span>
+              <span className="unindex-dialog-source-name" title={pendingUnindexItem.source}>
+                {pendingUnindexItem.source}
+              </span>
+            </div>
+
+            <p className="unindex-dialog-desc">
+              This will remove all indexed embeddings for this source from your vector database. You can re-upload or sync it again anytime.
+            </p>
+
+            {unindexProgress && (
+              <div className={`unindex-dialog-progress is-${unindexProgress.stage}`}>
+                <div className="unindex-dialog-progress-row">
+                  <span role="status">
+                    {unindexProgress.stage === 'removing'
+                      ? 'Removing from vector database…'
+                      : unindexProgress.stage === 'error'
+                        ? 'Unindex failed'
+                        : 'Unindexed from knowledge base'}
+                  </span>
+                  <span className="unindex-dialog-progress-pct">
+                    {unindexProgress.stage === 'removing'
+                      ? 'Working...'
+                      : unindexProgress.stage === 'done'
+                        ? '100%'
+                        : 'Error'}
+                  </span>
+                </div>
+                <div className="unindex-status-track" aria-hidden="true">
+                  <div className="unindex-status-fill" />
+                </div>
+                {unindexProgress.error && (
+                  <p className="unindex-status-error">{unindexProgress.error}</p>
+                )}
+              </div>
+            )}
+
+            <div className="unindex-dialog-actions">
+              {unindexProgress?.stage === 'done' ? (
+                <button
+                  type="button"
+                  className="unindex-dialog-btn primary"
+                  autoFocus
+                  onClick={closeUnindexDialog}
+                >
+                  Done
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="unindex-dialog-btn secondary"
+                    autoFocus
+                    disabled={unindexProgress?.stage === 'removing'}
+                    onClick={closeUnindexDialog}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    className="unindex-dialog-btn danger"
+                    disabled={unindexProgress?.stage === 'removing'}
+                    onClick={() => confirmUnindex(pendingUnindexItem)}
+                  >
+                    {unindexProgress?.stage === 'removing'
+                      ? 'Unindexing...'
+                      : unindexProgress?.stage === 'error'
+                        ? 'Retry Unindex'
+                        : 'Confirm Unindex'}
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </dialog>
 
     </section>
   )

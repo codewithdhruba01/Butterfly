@@ -1066,6 +1066,282 @@
   cursor: wait;
 }
 
+.unindex-status-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: #232632;
+  overflow: hidden;
+}
+
+.unindex-status-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  background: #6094ff;
+  transition: width 0.25s ease, background-color 0.2s ease;
+}
+
+.unindex-status-error {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: #fca5a5;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+dialog.unindex-confirm-dialog {
+  padding: 0;
+  border: 1px solid #2c2d35;
+  border-radius: 20px;
+  background: #0e0e10;
+  color: #f4f4f6;
+  width: min(440px, calc(100vw - 28px));
+  max-width: 440px;
+  box-shadow:
+    inset 0 0 0 5px #17171a,
+    inset 0 0 0 6px #282830,
+    0 24px 60px rgba(0, 0, 0, 0.65);
+  overflow: hidden;
+}
+
+dialog.unindex-confirm-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.unindex-confirm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.unindex-dialog-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.unindex-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.unindex-dialog-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  color: #f87171;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.unindex-dialog-icon.is-done {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.34);
+  color: #4ade80;
+}
+
+.unindex-dialog-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #14151a;
+  border: 1px solid #252730;
+}
+
+.unindex-dialog-progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.unindex-dialog-progress-row [role="status"] {
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+.unindex-dialog-progress.is-removing .unindex-dialog-progress-row [role="status"] {
+  color: #60a5fa;
+}
+
+.unindex-dialog-progress.is-done .unindex-dialog-progress-row [role="status"] {
+  color: #34d399;
+}
+
+.unindex-dialog-progress.is-error .unindex-dialog-progress-row [role="status"] {
+  color: #f87171;
+}
+
+.unindex-dialog-progress-pct {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+}
+
+.unindex-dialog-progress.is-removing .unindex-status-fill {
+  width: 45%;
+  animation: document-indexing 1.2s ease-in-out infinite;
+}
+
+.unindex-dialog-progress.is-done .unindex-status-fill {
+  width: 100%;
+  background: #22c55e;
+}
+
+.unindex-dialog-progress.is-error .unindex-status-fill {
+  width: 100%;
+  background: #ef4444;
+}
+
+.unindex-dialog-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.unindex-dialog-title {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.unindex-dialog-subtitle {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: #8c8c96;
+}
+
+.unindex-dialog-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid #2b2d36;
+  background: #17181d;
+  color: #a1a1aa;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.unindex-dialog-close:hover {
+  color: #ffffff;
+  background: #23252d;
+}
+
+.unindex-dialog-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #14151a;
+  border: 1px solid #252730;
+  min-width: 0;
+}
+
+.unindex-dialog-source-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #f4f4f6;
+}
+
+.unindex-dialog-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #9ca3af;
+}
+
+.unindex-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.unindex-dialog-btn {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unindex-dialog-btn.primary {
+  background: #ffffff;
+  color: #09090b;
+  border: 1px solid #ffffff;
+}
+
+.unindex-dialog-btn.primary:hover {
+  background: #e4e4e7;
+}
+
+.unindex-dialog-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.unindex-dialog-close:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+
+.unindex-dialog-btn.secondary {
+  background: #181920;
+  color: #e4e4e7;
+  border: 1px solid #2e303a;
+}
+
+.unindex-dialog-btn.secondary:hover {
+  background: #22242d;
+}
+
+.unindex-dialog-btn.danger {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1px solid #ef4444;
+}
+
+.unindex-dialog-btn.danger:hover {
+  background: #ef4444;
+}
+
+@media (max-width: 620px) {
+  .unindex-dialog-card {
+    padding: 20px 18px;
+  }
+  .unindex-dialog-actions {
+    flex-direction: column-reverse;
+  }
+  .unindex-dialog-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
 @media (max-width: 600px) {
   .indexed-box-header {
     flex-direction: column;

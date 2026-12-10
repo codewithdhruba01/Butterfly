@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import KnowledgeBase from '../../../frontend/src/pages/KnowledgeBase.jsx'
+import { unindexSource } from '../../../frontend/src/api.js'
 
 vi.mock('../../../frontend/src/api.js', () => ({
   disconnectDrive: vi.fn(),
@@ -31,7 +32,7 @@ vi.mock('../../../frontend/src/api.js', () => ({
   ingestFiles: vi.fn(),
   ingestUrl: vi.fn(),
   syncDrive: vi.fn(),
-  unindexSource: vi.fn(),
+  unindexSource: vi.fn().mockResolvedValue({ message: 'Source unindexed successfully.' }),
   watchIngestionJob: vi.fn(),
 }))
 
@@ -63,5 +64,29 @@ describe('KnowledgeBase Data Center', () => {
     const sourcesIcon = document.querySelector('.sources-box-icon-wrap svg.sources-box-icon')
     expect(sourcesIcon).toBeTruthy()
     expect(sourcesIcon.getAttribute('viewBox')).toBe('0 0 192 192')
+  })
+
+  it('shows confirmation dialog card with unindex progress above buttons and not inside Already Indexed', async () => {
+    const { container } = render(
+      <MemoryRouter initialEntries={['/chat/data']}>
+        <div className="embedded-data-center">
+          <KnowledgeBase onToast={vi.fn()} />
+        </div>
+      </MemoryRouter>,
+    )
+
+    const unindexButton = await screen.findByRole('button', { name: 'Unindex' })
+    fireEvent.click(unindexButton)
+
+    expect(screen.getByRole('heading', { name: 'Unindex source?' })).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm Unindex' }))
+
+    expect(unindexSource).toHaveBeenCalledWith('https://docs.example.com/database-internals')
+    expect(await screen.findByText('Unindexed from knowledge base')).toBeTruthy()
+    expect(container.querySelector('.indexed-sources-box .unindex-status-card')).toBeNull()
+    expect(container.querySelector('dialog.unindex-confirm-dialog .unindex-dialog-progress')).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }))
+    expect(screen.queryByText('Unindexed from knowledge base')).toBeNull()
   })
 })
