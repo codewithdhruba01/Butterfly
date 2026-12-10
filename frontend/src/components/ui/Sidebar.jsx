@@ -23,6 +23,7 @@ import SearchIcon from '../icons/Search.jsx'
 import SidebarIcon from '../icons/Sidebar.jsx'
 import WrittingIcon from '../icons/Writting.jsx'
 import SidebarProjects from './SidebarProjects.jsx'
+import Tooltip from './Tooltip.jsx'
 import UserAvatar from './UserAvatar.jsx'
 
 export default function Sidebar({
@@ -102,62 +103,68 @@ export default function Sidebar({
             }
           }}
         >
-          <button
-            className="rail-logo"
-            type="button"
-            onClick={() => setSidebarCollapsed(false)}
-            aria-label="Open sidebar"
-            title="Open sidebar"
-          >
-            <img src="/butterflylogo.png" alt="Butterfly logo" className="rail-logo-img" />
-            <SidebarIcon size={18} className="rail-open-icon" style={{ transform: 'scaleX(-1)' }} />
-          </button>
+          <Tooltip content="Open sidebar" position="right">
+            <button
+              className="rail-logo"
+              type="button"
+              onClick={() => setSidebarCollapsed(false)}
+              aria-label="Open sidebar"
+            >
+              <img src="/butterflylogo.png" alt="Butterfly logo" className="rail-logo-img" />
+              <SidebarIcon size={18} className="rail-open-icon" style={{ transform: 'scaleX(-1)' }} />
+            </button>
+          </Tooltip>
 
-          <button
-            className={`rail-icon-btn ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
-            type="button"
-            onClick={startNewChat}
-            aria-label={t('newChat') || 'New chat'}
-            title={t('newChat') || 'New chat'}
-          >
-            <WrittingIcon size={17} />
-          </button>
+          <Tooltip content={t('newChat') || 'New chat'} position="right">
+            <button
+              className={`rail-icon-btn ${appView === 'chat' && !activeThreadId ? 'active' : ''}`}
+              type="button"
+              onClick={startNewChat}
+              aria-label={t('newChat') || 'New chat'}
+            >
+              <WrittingIcon size={17} />
+            </button>
+          </Tooltip>
 
-          <button
-            className="rail-icon-btn"
-            type="button"
-            onClick={() => onOpenSearch?.()}
-            aria-label="Search chats"
-            title="Search chats (Ctrl+K)"
-          >
-            <SearchIcon size={17} />
-          </button>
+          <Tooltip content="Search chats (Ctrl+K)" position="right">
+            <button
+              className="rail-icon-btn"
+              type="button"
+              onClick={() => onOpenSearch?.()}
+              aria-label="Search chats"
+            >
+              <SearchIcon size={17} />
+            </button>
+          </Tooltip>
 
-          <button
-            className={`rail-icon-btn ${appView === 'data' ? 'active' : ''}`}
-            type="button"
-            onClick={() => navigate('/chat/data')}
-            aria-label="Data Center"
-            title="Data Center"
-          >
-            <DatabaseIcon size={17} />
-          </button>
+          <Tooltip content="Data Center" position="right">
+            <button
+              className={`rail-icon-btn ${appView === 'data' ? 'active' : ''}`}
+              type="button"
+              onClick={() => navigate('/chat/data')}
+              aria-label="Data Center"
+            >
+              <DatabaseIcon size={17} />
+            </button>
+          </Tooltip>
 
-          <button
-            className={`rail-icon-btn ${appView === 'plugins' ? 'active' : ''}`}
-            type="button"
-            onClick={() => navigate('/chat/plugins')}
-            aria-label={t('plugins') || 'Plugins'}
-            title={t('plugins') || 'Plugins'}
-          >
-            <PluginsIcon size={17} />
-          </button>
+          <Tooltip content={t('plugins') || 'Plugins'} position="right">
+            <button
+              className={`rail-icon-btn ${appView === 'plugins' ? 'active' : ''}`}
+              type="button"
+              onClick={() => navigate('/chat/plugins')}
+              aria-label={t('plugins') || 'Plugins'}
+            >
+              <PluginsIcon size={17} />
+            </button>
+          </Tooltip>
 
-          <div
-            className="rail-spacer"
-            onClick={() => setSidebarCollapsed(false)}
-            title="Click to open sidebar"
-          />
+          <Tooltip content="Click to open sidebar" position="right">
+            <div
+              className="rail-spacer"
+              onClick={() => setSidebarCollapsed(false)}
+            />
+          </Tooltip>
 
           <div className="rail-profile-wrap">
             {profileMenuOpen && (
@@ -175,16 +182,17 @@ export default function Sidebar({
                 </div>
               </div>
             )}
-            <button
-              className="rail-profile-btn"
-              type="button"
-              onClick={() => setProfileMenuOpen((open) => !open)}
-              aria-label="Account menu"
-              title={displayName}
-              aria-expanded={profileMenuOpen}
-            >
-              <UserAvatar user={user} displayName={displayName} />
-            </button>
+            <Tooltip content={displayName || 'Account menu'} position="right" disabled={profileMenuOpen}>
+              <button
+                className="rail-profile-btn"
+                type="button"
+                onClick={() => setProfileMenuOpen((open) => !open)}
+                aria-label="Account menu"
+                aria-expanded={profileMenuOpen}
+              >
+                <UserAvatar user={user} displayName={displayName} />
+              </button>
+            </Tooltip>
           </div>
         </aside>
       )}
@@ -198,24 +206,26 @@ export default function Sidebar({
               <span>Butterfly</span>
             </Link>
             <div className="chat-sidebar-header-actions">
-              <button
-                className="sidebar-action-icon-btn"
-                type="button"
-                onClick={() => onOpenSearch?.()}
-                aria-label="Search chats"
-                title="Search chats (Ctrl+K)"
-              >
-                <SearchIcon size={18} />
-              </button>
-              <button
-                className="sidebar-toggle-btn"
-                type="button"
-                onClick={collapseOrCloseSidebar}
-                aria-label="Collapse sidebar"
-                title="Collapse sidebar"
-              >
-                <SidebarIcon size={18} />
-              </button>
+              <Tooltip content="Search chats (Ctrl+K)" position="bottom">
+                <button
+                  className="sidebar-action-icon-btn"
+                  type="button"
+                  onClick={() => onOpenSearch?.()}
+                  aria-label="Search chats"
+                >
+                  <SearchIcon size={18} />
+                </button>
+              </Tooltip>
+              <Tooltip content="Collapse sidebar" position="bottom">
+                <button
+                  className="sidebar-toggle-btn"
+                  type="button"
+                  onClick={collapseOrCloseSidebar}
+                  aria-label="Collapse sidebar"
+                >
+                  <SidebarIcon size={18} />
+                </button>
+              </Tooltip>
             </div>
           </div>
 
@@ -259,27 +269,30 @@ export default function Sidebar({
                         >
                           <span className="history-title-text">{thread.title || 'New Chat'}</span>
                         </button>
-                        <button
-                          type="button"
-                          className="history-pin-btn"
-                          title="Unpin"
-                          aria-label={`Unpin ${thread.title || 'chat'}`}
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            togglePinThread(thread.id)
-                          }}
-                        >
-                          <Pin size={14} fill="currentColor" />
-                        </button>
-                        <button
-                          className="history-options-btn"
-                          aria-label={`Chat options for ${thread.title || 'New Chat'}`}
-                          aria-haspopup="menu"
-                          aria-expanded={threadMenu?.id === thread.id}
-                          onClick={(event) => openThreadMenu(event, thread)}
-                        >
-                          <MoreHorizontal size={16} />
-                        </button>
+                        <Tooltip content="Unpin" position="top">
+                          <button
+                            type="button"
+                            className="history-pin-btn"
+                            aria-label={`Unpin ${thread.title || 'chat'}`}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              togglePinThread(thread.id)
+                            }}
+                          >
+                            <Pin size={14} fill="currentColor" />
+                          </button>
+                        </Tooltip>
+                        <Tooltip content="Chat options" position="right" disabled={threadMenu?.id === thread.id}>
+                          <button
+                            className="history-options-btn"
+                            aria-label={`Chat options for ${thread.title || 'New Chat'}`}
+                            aria-haspopup="menu"
+                            aria-expanded={threadMenu?.id === thread.id}
+                            onClick={(event) => openThreadMenu(event, thread)}
+                          >
+                            <MoreHorizontal size={16} />
+                          </button>
+                        </Tooltip>
                       </div>
                     ))}
                   </div>
@@ -308,15 +321,16 @@ export default function Sidebar({
 
             <div className="chat-sidebar-section-title all-chats-section-title">
               <span>{t('yourChats') || 'All'}</span>
-              <button
-                type="button"
-                className="sidebar-filter-btn"
-                title="Filter chats"
-                aria-label="Filter chats"
-                onClick={() => onToast?.('Filter chats')}
-              >
-                <Filter size={14} />
-              </button>
+              <Tooltip content="Filter chats" position="top">
+                <button
+                  type="button"
+                  className="sidebar-filter-btn"
+                  aria-label="Filter chats"
+                  onClick={() => onToast?.('Filter chats')}
+                >
+                  <Filter size={14} />
+                </button>
+              </Tooltip>
             </div>
 
             {unpinnedThreads
@@ -330,15 +344,17 @@ export default function Sidebar({
                 >
                   <span className="history-title-text">{thread.title || 'New Chat'}</span>
                 </button>
-                <button
-                  className="history-options-btn"
-                  aria-label={`Chat options for ${thread.title || 'New Chat'}`}
-                  aria-haspopup="menu"
-                  aria-expanded={threadMenu?.id === thread.id}
-                  onClick={(event) => openThreadMenu(event, thread)}
-                >
-                  <MoreHorizontal size={16} />
-                </button>
+                <Tooltip content="Chat options" position="right" disabled={threadMenu?.id === thread.id}>
+                  <button
+                    className="history-options-btn"
+                    aria-label={`Chat options for ${thread.title || 'New Chat'}`}
+                    aria-haspopup="menu"
+                    aria-expanded={threadMenu?.id === thread.id}
+                    onClick={(event) => openThreadMenu(event, thread)}
+                  >
+                    <MoreHorizontal size={16} />
+                  </button>
+                </Tooltip>
               </div>
             ))}
           </div>
@@ -360,30 +376,32 @@ export default function Sidebar({
               </div>
             )}
             <div className="sidebar-user-row">
-              <button
-                className="user-pill-btn"
-                type="button"
-                onClick={() => setProfileMenuOpen((open) => !open)}
-                aria-expanded={profileMenuOpen}
-                title="Account menu"
-              >
-                <div className="user-avatar-badge">
-                  <UserAvatar user={user} displayName={displayName} />
-                </div>
-                <div className="user-info-text">
-                  <span className="user-display-name">{user?.name || displayName}</span>
-                  <span className="user-plan-badge">Free</span>
-                </div>
-              </button>
-              <button
-                className="sidebar-settings-gear-btn"
-                type="button"
-                onClick={() => openSettingsModal('general')}
-                aria-label={t('settings') || 'Settings'}
-                title={t('settings') || 'Settings'}
-              >
-                <Settings size={18} />
-              </button>
+              <Tooltip content="Account menu" position="top" disabled={profileMenuOpen}>
+                <button
+                  className="user-pill-btn"
+                  type="button"
+                  onClick={() => setProfileMenuOpen((open) => !open)}
+                  aria-expanded={profileMenuOpen}
+                >
+                  <div className="user-avatar-badge">
+                    <UserAvatar user={user} displayName={displayName} />
+                  </div>
+                  <div className="user-info-text">
+                    <span className="user-display-name">{user?.name || displayName}</span>
+                    <span className="user-plan-badge">Free</span>
+                  </div>
+                </button>
+              </Tooltip>
+              <Tooltip content={t('settings') || 'Settings'} position="top">
+                <button
+                  className="sidebar-settings-gear-btn"
+                  type="button"
+                  onClick={() => openSettingsModal('general')}
+                  aria-label={t('settings') || 'Settings'}
+                >
+                  <Settings size={18} />
+                </button>
+              </Tooltip>
             </div>
           </div>
         </aside>

@@ -170,16 +170,18 @@ export default function SidebarProjects({
                           <Plus size={14} />
                         </button>
                       </Tooltip>
-                      <button
-                        type="button"
-                        className="project-action-icon-btn"
-                        aria-label={`Project options for ${project.name}`}
-                        aria-haspopup="menu"
-                        aria-expanded={projectMenu?.id === project.id}
-                        onClick={(event) => onOpenProjectMenu?.(event, project)}
-                      >
-                        <MoreHorizontal size={15} />
-                      </button>
+                      <Tooltip content="Project options" position="right" disabled={projectMenu?.id === project.id}>
+                        <button
+                          type="button"
+                          className="project-action-icon-btn"
+                          aria-label={`Project options for ${project.name}`}
+                          aria-haspopup="menu"
+                          aria-expanded={projectMenu?.id === project.id}
+                          onClick={(event) => onOpenProjectMenu?.(event, project)}
+                        >
+                          <MoreHorizontal size={15} />
+                        </button>
+                      </Tooltip>
                     </div>
                   </div>
 
@@ -198,16 +200,18 @@ export default function SidebarProjects({
                           >
                             <span className="history-title-text">{thread.title || 'New Chat'}</span>
                           </button>
-                          <button
-                            type="button"
-                            className="history-options-btn"
-                            aria-label={`Chat options for ${thread.title || 'New Chat'}`}
-                            aria-haspopup="menu"
-                            aria-expanded={threadMenu?.id === thread.id}
-                            onClick={(event) => openThreadMenu?.(event, thread)}
-                          >
-                            <MoreHorizontal size={16} />
-                          </button>
+                          <Tooltip content="Chat options" position="right" disabled={threadMenu?.id === thread.id}>
+                            <button
+                              type="button"
+                              className="history-options-btn"
+                              aria-label={`Chat options for ${thread.title || 'New Chat'}`}
+                              aria-haspopup="menu"
+                              aria-expanded={threadMenu?.id === thread.id}
+                              onClick={(event) => openThreadMenu?.(event, thread)}
+                            >
+                              <MoreHorizontal size={16} />
+                            </button>
+                          </Tooltip>
                         </div>
                       ))}
                     </div>

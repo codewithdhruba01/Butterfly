@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import '../../styles/tooltip.css'
 
 const VALID_POSITIONS = new Set(['top', 'bottom', 'left', 'right'])
+const TOOLTIP_OPEN_EVENT = 'butterfly:tooltip-open'
 const OPPOSITE_POSITION = {
   top: 'bottom',
   bottom: 'top',
@@ -137,15 +138,21 @@ export default function Tooltip({
       return
     }
     openTimerRef.current = window.setTimeout(() => {
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent(TOOLTIP_OPEN_EVENT, { detail: tooltipId }))
+      }
       setOpen(true)
     }, delay)
-  }, [clearTimers, content, delay, disabled])
+  }, [clearTimers, content, delay, disabled, tooltipId])
 
   const showNow = useCallback(() => {
     if (disabled || !content) return
     clearTimers()
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent(TOOLTIP_OPEN_EVENT, { detail: tooltipId }))
+    }
     setOpen(true)
-  }, [clearTimers, content, disabled])
+  }, [clearTimers, content, disabled, tooltipId])
 
   const hideWithGrace = useCallback(() => {
     clearTimers()
@@ -187,14 +194,24 @@ export default function Tooltip({
 
   useEffect(() => {
     if (!open) return undefined
+    const handleOtherOpen = (event) => {
+      if (event.detail !== tooltipId) {
+        clearTimers()
+        setOpen(false)
+      }
+    }
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         hideNow()
       }
     }
+    window.addEventListener(TOOLTIP_OPEN_EVENT, handleOtherOpen)
     document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [hideNow, open])
+    return () => {
+      window.removeEventListener(TOOLTIP_OPEN_EVENT, handleOtherOpen)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [clearTimers, hideNow, open, tooltipId])
 
   if (!React.isValidElement(children)) {
     return children ?? null

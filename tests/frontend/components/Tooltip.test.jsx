@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import React from 'react'
+import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import Sidebar from '../../../frontend/src/components/ui/Sidebar.jsx'
 import Tooltip from '../../../frontend/src/components/ui/Tooltip.jsx'
 
 afterEach(() => {
@@ -60,5 +62,74 @@ describe('Tooltip', () => {
       vi.advanceTimersByTime(100)
     })
     expect(screen.queryByRole('tooltip')).toBeNull()
+  })
+
+  it('wires position-wise tooltips across expanded and collapsed Sidebar icons', () => {
+    const baseProps = {
+      sidebarCollapsed: false,
+      setSidebarCollapsed: vi.fn(),
+      compactSidebarOpen: false,
+      setCompactSidebarOpen: vi.fn(),
+      appView: 'chat',
+      activeThreadId: null,
+      activeThread: null,
+      sortedThreads: [{ id: 't1', title: 'Test Thread' }],
+      pinnedThreads: [],
+      unpinnedThreads: [{ id: 't1', title: 'Test Thread' }],
+      pinnedThreadIds: new Set(),
+      pinnedCollapsed: false,
+      setPinnedCollapsed: vi.fn(),
+      projects: [],
+      threadProjectMap: {},
+      projectsCollapsed: false,
+      setProjectsCollapsed: vi.fn(),
+      expandedProjectIds: new Set(),
+      startNewChat: vi.fn(),
+      openThread: vi.fn(),
+      togglePinThread: vi.fn(),
+      openThreadMenu: vi.fn(),
+      user: { name: 'Dhrubaraj', email: 'dhruba@example.com' },
+      displayName: 'Dhrubaraj',
+      profileMenuOpen: false,
+      setProfileMenuOpen: vi.fn(),
+      openSettingsModal: vi.fn(),
+      setSettingsModalOpen: vi.fn(),
+      setFeedbackModalOpen: vi.fn(),
+      handleLogout: vi.fn(),
+      collapseOrCloseSidebar: vi.fn(),
+      navigateFromSidebar: vi.fn(),
+      navigate: vi.fn(),
+      onOpenSearch: vi.fn(),
+      onToast: vi.fn(),
+      t: (key) => ({ newChat: 'New chat', plugins: 'Plugins', settings: 'Settings', yourChats: 'All' }[key] || key),
+    }
+
+    const { rerender } = render(
+      <MemoryRouter>
+        <Sidebar {...baseProps} />
+      </MemoryRouter>,
+    )
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Search chats' }))
+    expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('bottom')
+    expect(screen.getByRole('tooltip').textContent).toContain('Search chats')
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Settings' }))
+    expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('top')
+    expect(screen.getByRole('tooltip').textContent).toContain('Settings')
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Chat options for Test Thread' }))
+    expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('right')
+    expect(screen.getByRole('tooltip').textContent).toContain('Chat options')
+
+    rerender(
+      <MemoryRouter>
+        <Sidebar {...baseProps} sidebarCollapsed />
+      </MemoryRouter>,
+    )
+
+    fireEvent.focus(screen.getByRole('button', { name: 'Data Center' }))
+    expect(screen.getByRole('tooltip').getAttribute('data-position')).toBe('right')
+    expect(screen.getByRole('tooltip').textContent).toContain('Data Center')
   })
 })
