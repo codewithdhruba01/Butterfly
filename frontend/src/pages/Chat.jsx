@@ -1740,29 +1740,35 @@ export default function Chat({ user, onUserChange, onToast }) {
 
   const renderSourcesSelector = (compactMode = false) => {
     const showPopover = sourceMenuOpen && (compactMode ? isCompactViewport : !isCompactViewport)
+    const triggerButton = (
+      <button
+        type="button"
+        className={compactMode ? 'source-dropdown-btn chat-mobile-source-btn' : 'source-dropdown-btn'}
+        onClick={() => {
+          setSourceMenuOpen((prev) => !prev)
+          if (!sourceMenuOpen) void refreshIndexedSources()
+        }}
+        aria-expanded={sourceMenuOpen}
+      >
+        <span>
+          {selectedSourceKeys.size > 0
+            ? `${selectedSourceKeys.size} Sources`
+            : (t('sources') || 'Sources')}
+        </span>
+        <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
+      </button>
+    )
+
     return (
       <div
         className={compactMode ? 'source-dropdown chat-mobile-source-dropdown' : 'source-dropdown'}
         ref={compactMode ? topSourceDropdownRef : sourceDropdownRef}
       >
-        <Tooltip content="Sources selector" position={compactMode ? 'bottom' : 'top'} disabled={sourceMenuOpen}>
-          <button
-            type="button"
-            className={compactMode ? 'source-dropdown-btn chat-mobile-source-btn' : 'source-dropdown-btn'}
-            onClick={() => {
-              setSourceMenuOpen((prev) => !prev)
-              if (!sourceMenuOpen) void refreshIndexedSources()
-            }}
-            aria-expanded={sourceMenuOpen}
-          >
-            <span>
-              {selectedSourceKeys.size > 0
-                ? `${selectedSourceKeys.size} Sources`
-                : (t('sources') || 'Sources')}
-            </span>
-            <ChevronDown size={14} className={`source-chevron ${sourceMenuOpen ? 'open' : ''}`} />
-          </button>
-        </Tooltip>
+        {compactMode ? (
+          <Tooltip content="Sources selector" position="bottom" disabled={sourceMenuOpen}>
+            {triggerButton}
+          </Tooltip>
+        ) : triggerButton}
         {showPopover && (
           <div className="source-dropdown-menu" aria-busy={sourcesBusy} role="dialog" aria-label="Sources selector">
             <div className="source-gemini-header">
@@ -2428,21 +2434,16 @@ export default function Chat({ user, onUserChange, onToast }) {
                 <div className="chat-input-right-tools">
                   {renderSourcesSelector(false)}
 
-                  <Tooltip
-                    content={webSearchEnabled ? 'Live Web Search: ON (combines web results with docs)' : 'Live Web Search: OFF (documents only)'}
-                    position="top"
+                  <button
+                    type="button"
+                    className={`chat-web-search-btn ${webSearchEnabled ? 'active' : ''}`}
+                    onClick={() => setWebSearchEnabled((prev) => !prev)}
+                    aria-label={webSearchEnabled ? 'Web search enabled' : 'Web search disabled'}
+                    aria-pressed={webSearchEnabled}
                   >
-                    <button
-                      type="button"
-                      className={`chat-web-search-btn ${webSearchEnabled ? 'active' : ''}`}
-                      onClick={() => setWebSearchEnabled((prev) => !prev)}
-                      aria-label={webSearchEnabled ? 'Web search enabled' : 'Web search disabled'}
-                      aria-pressed={webSearchEnabled}
-                    >
-                      <Globe size={15} />
-                      <span className="web-search-label">Web</span>
-                    </button>
-                  </Tooltip>
+                    <Globe size={15} />
+                    <span className="web-search-label">Web</span>
+                  </button>
 
                   <Tooltip content={isListening ? 'Stop listening' : 'Voice input'} position="top">
                     <button
