@@ -1,4 +1,5 @@
 import React from 'react'
+import Tooltip from './Tooltip.jsx'
 import {
   Asterisk,
   BarChart2,
@@ -115,15 +116,16 @@ export default function SidebarProjects({
           />
         </button>
 
-        <button
-          type="button"
-          className="sidebar-projects-add-btn"
-          onClick={() => onOpenCreateProject?.()}
-          aria-label="Create project"
-          title="New project"
-        >
-          <Plus size={15} />
-        </button>
+        <Tooltip content="New project" position="top">
+          <button
+            type="button"
+            className="sidebar-projects-add-btn"
+            onClick={() => onOpenCreateProject?.()}
+            aria-label="Create project"
+          >
+            <Plus size={15} />
+          </button>
+        </Tooltip>
       </div>
 
       {!projectsCollapsed && projects.length > 0 && (
@@ -155,18 +157,19 @@ export default function SidebarProjects({
                     </button>
 
                     <div className="project-folder-actions">
-                      <button
-                        type="button"
-                        className="project-action-icon-btn"
-                        aria-label={`New chat in ${project.name}`}
-                        title={`New chat in ${project.name}`}
-                        onClick={(event) => {
-                          event.stopPropagation()
-                          onNewChatInProject?.(project.id)
-                        }}
-                      >
-                        <Plus size={14} />
-                      </button>
+                      <Tooltip content={`New chat in ${project.name}`} position="top">
+                        <button
+                          type="button"
+                          className="project-action-icon-btn"
+                          aria-label={`New chat in ${project.name}`}
+                          onClick={(event) => {
+                            event.stopPropagation()
+                            onNewChatInProject?.(project.id)
+                          }}
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </Tooltip>
                       <button
                         type="button"
                         className="project-action-icon-btn"

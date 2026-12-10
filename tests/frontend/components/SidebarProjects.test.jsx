@@ -16,8 +16,12 @@ describe('SidebarProjects', () => {
 
     expect(screen.getByText('Projects')).toBeTruthy()
     expect(screen.queryByRole('button', { name: 'New project' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Create project' }))
+    const createBtn = screen.getByRole('button', { name: 'Create project' })
+    fireEvent.focus(createBtn)
+    expect(screen.getByRole('tooltip').textContent).toContain('New project')
+    fireEvent.click(createBtn)
     expect(onOpenCreateProject).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('tooltip')).toBeNull()
   })
 
   it('renders project folders, nested chats, active pill, and triggers project actions', () => {
