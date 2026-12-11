@@ -23,6 +23,8 @@ describe('FrequentlyAskedQuestions', () => {
 
     expect(firstTrigger.getAttribute('aria-expanded')).toBe('false')
     expect(secondTrigger.getAttribute('aria-expanded')).toBe('false')
+    expect(firstTrigger.querySelector('.faq-icon-plus')).toBeTruthy()
+    expect(firstTrigger.querySelector('path[d="M2.5 4.25L6 7.75L9.5 4.25H2.5Z"]')).toBeNull()
 
     fireEvent.click(secondTrigger)
     expect(firstTrigger.getAttribute('aria-expanded')).toBe('false')
