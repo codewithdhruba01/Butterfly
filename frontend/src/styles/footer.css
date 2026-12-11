@@ -69,6 +69,33 @@
   color: #9ca3af;
 }
 
+.footer-brand-credit {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #8e929b;
+  letter-spacing: -0.01em;
+}
+
+.footer-brand-credit-link {
+  color: #e4e4e7;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-brand-credit-link:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-brand-credit-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 /* Column 2 & 3: Navigation Lists */
 .footer-nav-col,
 .footer-join-col {
