@@ -1048,17 +1048,6 @@ export default function Chat({ user, onUserChange, onToast }) {
     return () => document.removeEventListener('keydown', closeOnEscape)
   }, [deleteDialog, threadActionPending])
 
-  function getSourceIcon(type) {
-    const t = String(type || '').toLowerCase()
-    if (t.includes('web') || t.includes('url') || t.includes('http')) {
-      return <Globe size={13} />
-    }
-    if (t.includes('drive') || t.includes('google')) {
-      return <Cloud size={13} />
-    }
-    return <FileText size={13} />
-  }
-
   function formatSourceSubtitle(type) {
     const t = String(type || '').toLowerCase()
     if (t.includes('pdf')) return 'PDF document'
@@ -1186,11 +1175,6 @@ export default function Chat({ user, onUserChange, onToast }) {
     setProfileMenuOpen(false)
     onUserChange?.(null)
     navigate('/login', { replace: true })
-  }
-
-  function updateActiveThread(updater) {
-    if (!activeThreadId) return
-    updateThreadById(activeThreadId, updater)
   }
 
   function updateThreadById(threadId, updater) {
@@ -1679,12 +1663,6 @@ export default function Chat({ user, onUserChange, onToast }) {
     } finally {
       setThreadActionPending(false)
     }
-  }
-
-  async function resetCurrentChatMemory() {
-    if (!activeThread?.id) return
-    await deleteThread(activeThread.id)
-    startNewChat()
   }
 
   async function deleteThread(threadId) {

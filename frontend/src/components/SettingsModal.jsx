@@ -48,7 +48,7 @@ export default function SettingsModal({
   onClearHistory,
   onToast,
   onNavigateData,
-  onSampleQuestion,
+  onSampleQuestion: _onSampleQuestion,
   onLogout,
   onOpenFeedback,
   conversationData = [],
