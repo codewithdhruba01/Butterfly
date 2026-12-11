@@ -730,12 +730,13 @@ flowchart TB
 8. Update Google OAuth callback URLs.
 9. Verify health endpoints and application functionality.
 
-### Deployment Documentation
+### Deployment & Setup Documentation
 
-For detailed deployment instructions, refer to:
+For detailed setup and deployment instructions, refer to:
 
-- [AWS Deployment Guide](docs/AWS_DEPLOYMENT.md)
-- [Hugging Face Deployment Guide](docs/DEPLOYMENT.md)
+- [Setup Guide](docs/SETUP_GUIDE.md)
+- [Supabase Database Setup Guide](docs/SUPABASE.md)
+- [Deployment Guide](docs/DEPLOYMENT.md)
 
 ---
 
