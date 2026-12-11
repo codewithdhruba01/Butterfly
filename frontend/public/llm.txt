@@ -1,23 +1,53 @@
 # Butterfly
 
-> Butterfly is an open-source retrieval-augmented generation workspace for asking questions about documents, public web pages, and Google Drive files, with streamed answers and source citations.
+> Butterfly is an open-source, citation-grounded Retrieval-Augmented Generation (RAG) workspace for querying private documents, public web pages, and Google Drive files with real-time streamed answers and inspectable source citations.
 
-## Product
+## Overview
 
-- Upload PDF, DOCX, and TXT documents, add public web pages, or import supported Google Drive content.
-- Select sources for a question, retrieve relevant passages, and inspect citations alongside the answer.
-- Manage conversations and indexed sources in an authenticated, user-scoped workspace.
-- Answers may be incomplete or inaccurate; verify important claims against the cited sources.
+- **Website**: https://butterfly-ai.pages.dev/
+- **Source Repository**: https://github.com/codewithdhruba01/Butterfly
+- **License**: Apache License 2.0
+- **Primary Capabilities**: Multi-format document ingestion, selective source scoping, hybrid dense + lexical retrieval, live web search toggle, project folders, and verifiable inline citations (`[1]`, `[2]`) rendered alongside streamed responses.
 
-## Public resources
+## Core Features
 
-- [Homepage](https://butterfly-ai.pages.dev/): Product overview.
-- [Documentation](https://butterfly-ai.pages.dev/docs): Quickstart, supported sources, citations, self-hosting, and troubleshooting.
-- [Privacy policy](https://butterfly-ai.pages.dev/privacy): Account and document data handling.
-- [Terms](https://butterfly-ai.pages.dev/terms): Terms of use.
-- [Cookie policy](https://butterfly-ai.pages.dev/cookies): Cookie information.
-- [Source repository](https://github.com/codewithdhruba01/Butterfly): Source code and contribution resources; Apache License 2.0.
+- **Knowledge Base & Ingestion**: Upload `PDF`, `DOCX`, `PPT`, `PPTX`, `TXT`, and image files (`PNG`, `JPG`, `JPEG`, `WEBP`), crawl public web URLs, or connect Google Drive via OAuth for selective file syncing.
+- **Hybrid Retrieval & Grounding**: Combines dense vector similarity (Supabase `pgvector` + Gemini embeddings) with BM25 lexical matching and Reciprocal Rank Fusion (RRF), keeping responses grounded in user-selected sources.
+- **Streaming Workspace**: Real-time SSE streamed chat answers with inline clickable citation pills, hover/modal passage previews, source management (Data Center), project organization, pinned chats, and optional live web search blending.
+- **Extensibility**: Model Context Protocol (MCP) and Plugin integrations surfaced inside the workspace directory.
+- **Reliability & Verification**: Generated answers may occasionally be incomplete or omit nuance; verify critical claims directly against the linked citations and source excerpts.
 
-## Scope
+## Architecture Summary
 
-This file describes public product information. Login pages, chats, uploaded documents, indexed sources, and authenticated API responses are not public reference material. Access to private workspace data requires authentication and authorization.
+- **Frontend**: React 18, React Router v7, Vite (hosted at `https://butterfly-ai.pages.dev/`).
+- **Backend**: Python FastAPI service with signed session cookies, CSRF protection, background ingestion job tracking, and SSE answer streaming.
+- **Storage & Embeddings**: PostgreSQL + `pgvector` (Supabase) for multi-tenant user-scoped chunks, threads, projects, and OAuth state, paired with Gemini API embeddings and generation.
+
+## Public Pages
+
+- [Homepage](https://butterfly-ai.pages.dev/): Product overview, interactive workspace demo, workflow architecture, and FAQ.
+- [Documentation](https://butterfly-ai.pages.dev/docs): Complete guides, quickstart, architecture, API reference, and changelog.
+- [Sitemap](https://butterfly-ai.pages.dev/sitemap.xml): Canonical list of public indexable URLs.
+- [Privacy Policy](https://butterfly-ai.pages.dev/privacy): Account, cookie, and document handling policy.
+- [Terms of Service](https://butterfly-ai.pages.dev/terms): Usage terms and responsibilities.
+- [Cookie Policy](https://butterfly-ai.pages.dev/cookies): Essential session and preference cookie disclosures.
+
+## Documentation Guides
+
+- [Introduction](https://butterfly-ai.pages.dev/docs?doc=introduction): Overview of Butterfly's grounded Q&A workflow.
+- [Installation](https://butterfly-ai.pages.dev/docs?doc=installation): Local backend and frontend setup instructions.
+- [Quickstart](https://butterfly-ai.pages.dev/docs?doc=quickstart): Launching the workspace, ingesting sources, and querying with citations.
+- [Architecture](https://butterfly-ai.pages.dev/docs?doc=architecture): Ingestion loop, hybrid retrieval pipeline, and streaming UI design.
+- [Knowledge Base](https://butterfly-ai.pages.dev/docs?doc=knowledge-base): Uploading documents, indexing URLs, and unindexing stored sources.
+- [Hybrid Search](https://butterfly-ai.pages.dev/docs?doc=hybrid-search): Dense vector search, BM25Okapi lexical scoring, and RRF fusion details.
+- [Google Drive](https://butterfly-ai.pages.dev/docs?doc=google-drive): Connecting Google Drive and selectively syncing files.
+- [MCP](https://butterfly-ai.pages.dev/docs?doc=mcp): Connecting external context servers via the Model Context Protocol.
+- [Plugins](https://butterfly-ai.pages.dev/docs?doc=plugins): Extending Butterfly with external connectors and workspace tools.
+- [API Reference](https://butterfly-ai.pages.dev/docs?doc=api-reference): FastAPI endpoints, authentication, ingestion jobs, and streaming schema.
+- [Changelog](https://butterfly-ai.pages.dev/docs?doc=changelog): Release notes and platform updates.
+
+## Crawling, Privacy & Indexing Scope
+
+- **Public Material Only**: This file and the URLs listed under `Public Pages` and `Documentation Guides` describe public Butterfly documentation and product details.
+- **Private & Restricted Routes**: Authentication pages (`/login`), private workspaces (`/chat`, `/chat/data`, `/chat/plugins`), API endpoints (`/api/*`), user-uploaded files, indexed chunks, and chat histories are private, user-scoped, and marked `noindex` / disallowed in `robots.txt`.
+- **Canonical Reference**: Refer to `https://butterfly-ai.pages.dev/llm.txt` and `https://github.com/codewithdhruba01/Butterfly` for authoritative public specifications.
